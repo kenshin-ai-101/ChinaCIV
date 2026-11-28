@@ -1,5 +1,6 @@
 """Acceptance checks for the five M1 products, runnable without downloading raw data."""
 import json
+import math
 import unittest
 from pathlib import Path
 
@@ -50,6 +51,29 @@ class M1BundleTest(unittest.TestCase):
             self.assertTrue(all(owners[i] == city["id"] for i in city["hex_ids"]))
             self.assertEqual(self.world["st"][h], city["prov_adcode"])
             self.assertEqual((city["x"], city["y"]), (self.world["x"][h], self.world["y"][h]))
+
+    def test_published_25_km_lattice(self):
+        spacing = 25
+        row_spacing = spacing * math.sqrt(3) / 2
+        radius = spacing / math.sqrt(3)
+        self.assertAlmostEqual(self.meta["hex_radius_km"], radius)
+        inset = self.meta["insets"]["SCS"]
+        cells = set()
+        for x, y, region, draw_radius in zip(*(self.world[k] for k in ("x", "y", "reg", "r"))):
+            scale = 1
+            if region == inset["region_id"]:
+                scale = inset["scale"]
+                x = (x - inset["origin_x"]) / scale + inset["native_min_x"]
+                y = (y - inset["origin_y"]) / scale + inset["native_min_y"]
+            r = round(y / row_spacing)
+            q = round(x / spacing - r / 2)
+            # Public centers are rounded to 0.1 km, inset offsets to 0.01 km.
+            tolerance = 0.055 / scale + 0.005
+            self.assertAlmostEqual(x, spacing * (q + r / 2), delta=tolerance)
+            self.assertAlmostEqual(y, r * row_spacing, delta=tolerance)
+            self.assertAlmostEqual(draw_radius, radius * scale, delta=0.005)
+            cells.add((q, r))
+        self.assertEqual(len(cells), self.world["n"])
 
     def test_island_coverage(self):
         w = self.world

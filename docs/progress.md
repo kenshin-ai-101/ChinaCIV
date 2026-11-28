@@ -32,6 +32,8 @@ TypeScript 类型检查、Vite 生产构建和产物回归检查通过。在 160
 
 全国行政区划文件来自阿里云 DataV.GeoAtlas 的 `areas_v3/bound/100000_full.json`。重新读取该端点得到的 SHA-256 与本地相同，为 `99adfeded5223848bbe37a0a12f8023e11ee12161c7800521c27db42fdeac275`。来源页标注数据来自高德开放平台，更新于 2021 年 5 月，仅供学习交流，署名 © 2026 AutoNavi，图号 GS(2025)5996号。《坤舆百科》已展示出处、原图图号和项目成图的待核验状态。[DataV 来源页](https://datav.aliyun.com/portal/school/atlas/atlas_publish) · [全国边界文件](https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json)
 
+2026-11-28 复验时，正常包入口通过了 45 份输入检查，重建后的五份前端 JSON 与已验收版本逐字节一致。新增回归检查从发布坐标还原主图和南海插图的全部 18,361 个格心，核对 25 km 格心距、半径及格位唯一性。Chrome 生产页复验通过双主题、口径切换、三沙搜索和地图拾取。按设计验收公开版底图，仍缺自然资源部标准地图或天地图审图矢量与项目边界的对照记录，以及项目成图的授权与审图凭据。[设计依据](design_plan.md#11-合规红线架构级硬约束) · [格网验收测试](../pipeline/tests/test_m1_bundle.py)
+
 ## 后续里程碑
 
 ### M2：24 种视角与国家大动脉
