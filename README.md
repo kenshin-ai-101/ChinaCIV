@@ -41,3 +41,27 @@ npm run dev
 打开浏览器访问 `http://localhost:5175` 即可体验。快捷键：`T` 切换墨青鎏金 / 千里江山青绿双主题，`L` 切换数据视角，`WASD`/方向键平移，`+`/`-` 或双击缩放，`/` 搜索 34 省与 345 城。
 
 构建与浏览器验收记录、两套主题全景及三张地貌局部图见[项目进度](docs/progress.md)。
+
+
+## M2 · 七普分县人口与县域格网
+
+[县域格网交叉表](pipeline/data_products/m2/hex_county_crosswalk.parquet)可直接用 Polars 或 DuckDB 读取。`hex_id` 对应 M1 的 `world_hex.json` 数组下标，`county_code` 为六位字符串，可关联[七普种子表](pipeline/data_seed/census7_county/residents_2020.csv)。县界沿用 M1 的 DataV areas_v3（2021 年 5 月版）。首批按代码与名称核对了京津 32 区，统计时点为 2020 年 11 月 1 日零时。
+
+| 字段 | 口径 |
+| --- | --- |
+| `area_km2` | 县界与完整六边形在 China Albers 投影下的实际交集面积，南海使用原始坐标 |
+| `fraction_of_hex`、`fraction_of_county` | 交集面积除以完整六边形面积、完整县界面积 |
+| `share_of_mapped_hex`、`share_of_covered_county` | 按格、按县分别在已覆盖交集面积内归一化，组内和为 1 |
+| `worldpop_mass`、`county_pop_weight` | 交片内 WorldPop 2020 估算人口及其在本县有效交片中的占比，边缘像元按相交比例计入 |
+| `residents_2020_allocated` | 以交片人口权重分配的七普人数，采用最大余数法取整，逐县回加等于公报原数 |
+
+未接入七普的县保留几何记录，人口相关字段为 `null`。滨海新区有两个交片缺少有效人口像元，人口分配限于本区有观测的交片。跨京津与河北的格子目前只能汇总已覆盖部分的人口。原始县界在部分地方轻微重叠，单格原始面积比例之和最高为 1.0179。需要格内相对面积时使用 `share_of_mapped_hex`。[覆盖报告](pipeline/data_products/m2/coverage.json)
+
+在完成 M1 数据构建后，运行以下命令可重建交叉表并验证逐县人口守恒。
+
+```bash
+cd pipeline
+uv run python -m chinaciv_etl.fetch_counties
+uv run python -m chinaciv_etl.build_census7
+uv run python -m unittest discover -s tests
+```

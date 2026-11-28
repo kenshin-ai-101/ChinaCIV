@@ -1,0 +1,26 @@
+{
+  "census_at": "2020-11-01T00:00:00+08:00",
+  "csv_sha256": "1eb0f02815916176b0458f6a9b9263bc9877bb1fd183a42923da89a45e7fd0b3",
+  "sources": {
+    "bj_census7_02": {
+      "publisher": "北京市统计局",
+      "url": "https://tjj.beijing.gov.cn/zt/bjsdqcqgrkpc/qrpbjjd/202105/P020210519368891545195.pdf",
+      "pdf_page": 2,
+      "table": "各区常住人口",
+      "pdf_sha256": "bab5a74d757fee56546016f88777c6ea201c35317fc9a2077f28c1f34bf111b2",
+      "region_code": "110000",
+      "county_count": 16,
+      "resident_total": 21893095
+    },
+    "tj_census7_02": {
+      "publisher": "天津市统计局",
+      "url": "https://stats.tj.gov.cn/ztzl_52045/wqhg/rkpchg/zk/html/fu0102.pdf",
+      "pdf_page": 1,
+      "table": "表1 分地区常住人口",
+      "pdf_sha256": "3fac7cb13898403ec652fffcef5cf76cec10d54e952277d434a156f0208a64e3",
+      "region_code": "120000",
+      "county_count": 16,
+      "resident_total": 13866009
+    }
+  }
+}
