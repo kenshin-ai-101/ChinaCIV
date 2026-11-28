@@ -1,6 +1,6 @@
 {
   "census_at": "2020-11-01T00:00:00+08:00",
-  "csv_sha256": "1eb0f02815916176b0458f6a9b9263bc9877bb1fd183a42923da89a45e7fd0b3",
+  "csv_sha256": "99a33ad2e904c519ea82da886b7c420586f6b5a358f99258033c0f614b8cdedb",
   "sources": {
     "bj_census7_02": {
       "publisher": "北京市统计局",
@@ -21,6 +21,17 @@
       "region_code": "120000",
       "county_count": 16,
       "resident_total": 13866009
+    },
+    "hebei_census7_counties": {
+      "publisher": "City Population（据国家统计局及河北各地统计局）",
+      "url": "https://www.citypopulation.de/en/china/hebei/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "html_sha256": "6279dde549ccc2d8e1484f350daf3cc89fb6a5f91868679b11abe47451eeddb3",
+      "scope": "依七普县级区划，开发区、管理区人口按来源表归入所属区县。按六位县级代码取数，排除地级市和省合计。",
+      "control_url": "https://www.stats.gov.cn/zt_18555/zdtjgz/zgrkpc/dqcrkpc/ggl/202302/t20230215_1903999.html",
+      "region_code": "130000",
+      "county_count": 167,
+      "resident_total": 74610235
     }
   }
 }

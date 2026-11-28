@@ -3,7 +3,7 @@
   "grid_input_digest": "8603ca99b2ade0e2b4083ecd118a8711c2aee29b34db85e2d43f4809cfa1c9f1",
   "county_child_inputs_sha256": "63dfc5bdcbde17c7d7ceb12a0455da258cda9f50e82d0b85c5853fef978e6597",
   "worldpop_sha256": "48cdcd7217cd88e877b2de2cdae027cafe1b12684ecd90c0053cdd4bdbb54f83",
-  "census_csv_sha256": "1eb0f02815916176b0458f6a9b9263bc9877bb1fd183a42923da89a45e7fd0b3",
+  "census_csv_sha256": "99a33ad2e904c519ea82da886b7c420586f6b5a358f99258033c0f614b8cdedb",
   "max_summed_fraction_of_hex": 1.0178718294274667,
   "county_boundaries": 2844,
   "counties_on_grid": 2844,
@@ -16,10 +16,18 @@
   },
   "intersections": 37186,
   "hexes_with_county": 18257,
-  "census_counties": 32,
-  "seed_residents": 35759104,
-  "allocated_residents": 35759104,
-  "min_seed_county_area_coverage": 0.9999999999999979,
-  "seed_pieces_without_raster": 2,
-  "parquet_sha256": "c2fdc31023af594690c4a4e2b9fc6a463b5ea7bf73536b7ab29658266642bf2f"
+  "census_counties": 199,
+  "seed_residents": 110369339,
+  "allocated_residents": 110369339,
+  "min_seed_county_area_coverage": 0.9970037835259433,
+  "seed_pieces_without_raster": 5,
+  "parquet_sha256": "f55aec4de89a7049aa149f40a54d8e8e64fb3a2d0eb878bad5924908eabe62ea",
+  "jingjinji": {
+    "hexes": 473,
+    "allocated_residents": 110369339,
+    "hexes_touching_outside_region": 127,
+    "hexes_with_missing_raster_pieces": 3,
+    "hexes_without_raster": 2,
+    "parquet_sha256": "c4579e4d17016698027c9c81ea7888b477545fa54d01f931bd13770e00c5e301"
+  }
 }

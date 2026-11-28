@@ -45,7 +45,11 @@ npm run dev
 
 ## M2 · 七普分县人口与县域格网
 
-[县域格网交叉表](pipeline/data_products/m2/hex_county_crosswalk.parquet)可直接用 Polars 或 DuckDB 读取。`hex_id` 对应 M1 的 `world_hex.json` 数组下标，`county_code` 为六位字符串，可关联[七普种子表](pipeline/data_seed/census7_county/residents_2020.csv)。县界沿用 M1 的 DataV areas_v3（2021 年 5 月版）。首批按代码与名称核对了京津 32 区，统计时点为 2020 年 11 月 1 日零时。
+2020 年 11 月 1 日零时，京津冀 199 个县级单元共有 110,369,339 名常住人口。按六位县级代码和名称匹配 M1 所用的 DataV areas_v3 县界（2021 年 5 月版），再按 WorldPop 权重将各县人口分配到 25 km 格网。[七普种子表](pipeline/data_seed/census7_county/residents_2020.csv) · [来源清单](pipeline/data_seed/census7_county/manifest.json)
+
+[京津冀格网人口表](pipeline/data_products/m2/jingjinji_hex_population.parquet) 每格一行，共 473 格，`hex_id` 对应 M1 的 `world_hex.json` 数组下标。`beijing_residents`、`tianjin_residents`、`hebei_residents` 分列三地分配到该格的人数，`region_residents` 汇总其中有权重的交片。127 格同时与区外县界相交（`touches_outside_region`），这些格子只计入京津冀一侧。省份与格子没有交集时贡献为 0。区域内缺少有效权重的交片数记入 `missing_raster_pieces`，某省或全区域在该格的交片全部缺测时，对应人数留空。
+
+[全国县域格网交叉表](pipeline/data_products/m2/hex_county_crosswalk.parquet) 每行对应一个县与一个格子的交集，支持用 Polars 或 DuckDB 按 `hex_id` 或 `county_code` 查询。
 
 | 字段 | 口径 |
 | --- | --- |
@@ -53,9 +57,9 @@ npm run dev
 | `fraction_of_hex`、`fraction_of_county` | 交集面积除以完整六边形面积、完整县界面积 |
 | `share_of_mapped_hex`、`share_of_covered_county` | 按格、按县分别在已覆盖交集面积内归一化，组内和为 1 |
 | `worldpop_mass`、`county_pop_weight` | 交片内 WorldPop 2020 估算人口及其在本县有效交片中的占比，边缘像元按相交比例计入 |
-| `residents_2020_allocated` | 以交片人口权重分配的七普人数，采用最大余数法取整，逐县回加等于公报原数 |
+| `residents_2020_allocated` | 以交片人口权重分配的七普人数，采用最大余数法取整，逐县回加等于种子表人数 |
 
-未接入七普的县保留几何记录，人口相关字段为 `null`。滨海新区有两个交片缺少有效人口像元，人口分配限于本区有观测的交片。跨京津与河北的格子目前只能汇总已覆盖部分的人口。原始县界在部分地方轻微重叠，单格原始面积比例之和最高为 1.0179。需要格内相对面积时使用 `share_of_mapped_hex`。[覆盖报告](pipeline/data_products/m2/coverage.json)
+未接入七普的县保留几何记录，人口字段为 `null`。京津冀有 5 个交片缺少有效人口像元，涉及滨海新区、黄骅市、滦南县和乐亭县。各县总人口按本县有观测的交片分配。原始县界局部重叠，单格原始面积比例之和最高为 1.0179。需要格内相对面积时使用 `share_of_mapped_hex`。[覆盖报告](pipeline/data_products/m2/coverage.json)
 
 在完成 M1 数据构建后，运行以下命令可重建交叉表并验证逐县人口守恒。
 

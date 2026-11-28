@@ -69,6 +69,37 @@ class CountyCrosswalkTest(unittest.TestCase):
             self.assertAlmostEqual(pixel_mass(raster, strip(116.005, 116.02)), 450, delta=0.05)
             self.assertIsNone(pixel_mass(raster, strip(116.021, 116.029)))
 
+    def test_jingjinji_hex_population(self):
+        path = OUTPUT / "jingjinji_hex_population.parquet"
+        grid = pl.read_parquet(path)
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), self.report["jingjinji"]["parquet_sha256"])
+        controls = {"11": ("beijing_residents", 16, 21893095), "12": ("tianjin_residents", 16, 13866009),
+                    "13": ("hebei_residents", 167, 74610235)}
+        inside, outside = {}, set()
+        for h, code, pop in self.frame.select("hex_id", "county_code", "residents_2020_allocated").iter_rows():
+            prov = code[:2]
+            if prov in controls:
+                inside.setdefault(h, {}).setdefault(prov, []).append(pop)
+            else:
+                outside.add(h)
+        self.assertEqual(grid["hex_id"].to_list(), sorted(inside))
+        seed = load_seed()
+        for prov, (column, count, total) in controls.items():
+            self.assertEqual(seed.filter(pl.col("county_code").str.starts_with(prov)).height, count)
+            self.assertEqual(grid[column].sum(), total)
+        for row in grid.iter_rows(named=True):
+            h = row["hex_id"]
+            observed, missing = [], 0
+            for prov, (column, _, _) in controls.items():
+                pieces = inside[h].get(prov, [])
+                counts = [n for n in pieces if n is not None]
+                self.assertEqual(row[column], None if pieces and not counts else sum(counts))
+                observed.extend(counts)
+                missing += len(pieces) - len(counts)
+            self.assertEqual(row["region_residents"], sum(observed) if observed else None)
+            self.assertEqual(row["missing_raster_pieces"], missing)
+            self.assertEqual(row["touches_outside_region"], h in outside)
+
     def test_integer_rounding(self):
         self.assertEqual(allocate(3, [1, 1, 0]).tolist(), [2, 1, 0])
         with self.assertRaises(ValueError):

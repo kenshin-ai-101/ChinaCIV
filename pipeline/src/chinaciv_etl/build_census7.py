@@ -21,6 +21,7 @@ from .grid.hex_grid import CRS_CHINA, HEX_AREA_KM2, HEX_RADIUS_KM, grid_input_di
 
 SEED = PIPELINE_ROOT / "data_seed/census7_county"
 OUTPUT = PIPELINE_ROOT / "data_products/m2"
+JINGJINJI = {"11": "beijing", "12": "tianjin", "13": "hebei"}
 TO_WGS = pyproj.Transformer.from_crs(CRS_CHINA, "EPSG:4326", always_xy=True)
 
 
@@ -134,6 +135,26 @@ def load_hexes():
     return hexes, tree, meta["input_digest"]
 
 
+def jingjinji_grid(crosswalk):
+    province = pl.col("county_code").str.slice(0, 2)
+    in_region = province.is_in(list(JINGJINJI))
+    pieces = crosswalk.with_columns((~in_region).any().over("hex_id").alias("touches_outside_region")).filter(in_region)
+    pop = pl.col("residents_2020_allocated")
+    contributions = []
+    for code, name in JINGJINJI.items():
+        local = pop.filter(province == code)
+        # A province outside the hex contributes zero. An intersecting province
+        # with no observed raster cells has an unknown contribution.
+        value = pl.when((local.len() == 0) | (local.count() > 0)).then(local.sum())
+        contributions.append(value.alias(f"{name}_residents"))
+    return pieces.group_by("hex_id").agg(
+        *contributions,
+        pl.when(pop.count() > 0).then(pop.sum()).alias("region_residents"),
+        pop.null_count().alias("missing_raster_pieces"),
+        pl.col("touches_outside_region").first(),
+    ).sort("hex_id")
+
+
 def build():
     seed = {r["county_code"]: r for r in load_seed().to_dicts()}
     counties, city_leaves, boundary_digest = load_counties()
@@ -141,6 +162,8 @@ def build():
     for code, entry in seed.items():
         if names.get(code) != entry["county_name"]:
             raise ValueError(f"Census and boundary code/name mismatch: {entry}")
+    if any(c[:2] in JINGJINJI and c not in seed for c in names):
+        raise ValueError("Incomplete census coverage for the Beijing-Tianjin-Hebei grid")
 
     hexes, tree, grid_digest = load_hexes()
     records, coverage, missing = [], {}, {}
@@ -175,6 +198,7 @@ def build():
         "worldpop_mass": pl.Float64, "county_pop_weight": pl.Float64, "residents_2020_allocated": pl.Int64})
     hex_area = pl.col("area_km2").sum().over("hex_id")
     crosswalk = crosswalk.with_columns((pl.col("area_km2") / hex_area).alias("share_of_mapped_hex"))
+    regional_grid = jingjinji_grid(crosswalk)
     max_hex_fraction = crosswalk.group_by("hex_id").agg(pl.col("fraction_of_hex").sum())["fraction_of_hex"].max()
     report = {"boundary_version": "DataV areas_v3", "grid_input_digest": grid_digest,
               "county_child_inputs_sha256": boundary_digest, "worldpop_sha256": sha256_file(raster),
@@ -193,9 +217,20 @@ def build():
         path = Path(tmp) / "hex_county_crosswalk.parquet"
         crosswalk.write_parquet(path)
         report["parquet_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        region_path = Path(tmp) / "jingjinji_hex_population.parquet"
+        regional_grid.write_parquet(region_path)
+        report["jingjinji"] = {
+            "hexes": regional_grid.height,
+            "allocated_residents": regional_grid["region_residents"].sum(),
+            "hexes_touching_outside_region": regional_grid["touches_outside_region"].sum(),
+            "hexes_with_missing_raster_pieces": regional_grid.filter(pl.col("missing_raster_pieces") > 0).height,
+            "hexes_without_raster": regional_grid["region_residents"].null_count(),
+            "parquet_sha256": sha256_file(region_path),
+        }
         stats = Path(tmp) / "coverage.json"
         stats.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
         path.replace(OUTPUT / path.name)
+        region_path.replace(OUTPUT / region_path.name)
         stats.replace(OUTPUT / stats.name)
     print(json.dumps(report, ensure_ascii=False))
 
