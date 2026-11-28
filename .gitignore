@@ -1,0 +1,17 @@
+# Node & Web
+node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+
+# Python & Pipeline caches
+pipeline/.venv/
+pipeline/__pycache__/
+**/__pycache__/
+*.pyc
+pipeline/data_raw/
+pipeline/data_work/
+.DS_Store
+
+# Generated large web bundles (optional: keep or rebuild)
+# web/public/data/*.json

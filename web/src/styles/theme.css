@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+ * 《坤舆九州志 · TERRA SINICA》双主题设计系统
+ * 1. ink_gold        — 墨青鎏金暗夜海图（默认：深海墨青、赤金古铜细框、玄墨磨砂、石绿赭石地貌）
+ * 2. celadon_scroll  — 千里江山·青绿宣纸舆图（日光切换：温润熟宣米黄、石青石绿矿物山水、熟褐描金）
+ */
+
+:root,
+html[data-theme="ink_gold"],
+[data-theme="ink_gold"] {
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", "Fraunces", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --surface-sea-light: #1a4366;
+  --surface-sea-deep: #0c243c;
+  --surface-paper: #101b27;
+  --surface-paper-elev: rgba(14, 24, 36, 0.93);
+  --surface-paper-subtle: #182636;
+  --surface-paper-hover: #213449;
+
+  --ink-primary: #f2ead8;
+  --ink-secondary: #bcc8d0;
+  --ink-muted: #7f919e;
+
+  --brass: #c9a252;
+  --brass-bright: #e8c574;
+  --brass-soft: rgba(201, 162, 82, 0.16);
+  --cinnabar: #c84b3e;
+  --jade: #3e9965;
+  --border-hairline: rgba(201, 162, 82, 0.24);
+  --border-strong: rgba(232, 197, 116, 0.54);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.54), 0 1px 4px rgba(0, 0, 0, 0.36);
+
+  --y-food: #7ec868;
+  --y-prod: #eb9348;
+  --y-gold: #f0c954;
+  --y-science: #5eb2f5;
+  --y-culture: #c97ee8;
+  --y-heritage: #56c2b8;
+}
+
+html[data-theme="celadon_scroll"],
+[data-theme="celadon_scroll"] {
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", "Fraunces", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --surface-sea-light: #e6e2d3;
+  --surface-sea-deep: #c8d6d2;
+  --surface-paper: #f6f1e5;
+  --surface-paper-elev: rgba(246, 241, 229, 0.95);
+  --surface-paper-subtle: #ece4d2;
+  --surface-paper-hover: #e3d8c2;
+
+  --ink-primary: #1f2622;
+  --ink-secondary: #4a544e;
+  --ink-muted: #767468;
+
+  --brass: #9a7638;
+  --brass-bright: #8a6220;
+  --brass-soft: rgba(154, 118, 56, 0.16);
+  --cinnabar: #b23b30;
+  --jade: #2b7a58;
+  --border-hairline: rgba(94, 78, 48, 0.20);
+  --border-strong: rgba(154, 118, 56, 0.54);
+  --shadow-card: 0 10px 28px rgba(38, 34, 24, 0.14), 0 1px 3px rgba(38, 34, 24, 0.08);
+
+  --y-food: #3f8236;
+  --y-prod: #b8562b;
+  --y-gold: #b37f1c;
+  --y-science: #276496;
+  --y-culture: #873e66;
+  --y-heritage: #2b7a78;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background: var(--surface-sea-deep);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-panel {
+  background: var(--surface-paper-elev);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-primary);
+}
+
+.atlas-panel-brass {
+  background: var(--surface-paper-elev);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-primary);
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+.dock-btn:hover {
+  background: var(--surface-paper-hover);
+  border-color: var(--border-hairline);
+}
+.dock-btn.active {
+  background: linear-gradient(180deg, rgba(201, 162, 82, 0.28), rgba(164, 122, 48, 0.18));
+  border-color: var(--brass);
+  color: var(--brass-bright);
+}
+html[data-theme="celadon_scroll"] .dock-btn.active {
+  background: #9a7638;
+  border-color: #826129;
+  color: #fdf9ef;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brass);
+}

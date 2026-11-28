@@ -1,0 +1,377 @@
+# 《坤舆九州志 · TERRA SINICA》全量 30 项公开数据源清单
+# 采集纪律：
+#   - fetch_mode: auto_direct    -> A 类：由 pipeline/fetch_all.py 从公开直链/API 全自动下载
+#   - fetch_mode: seed_verified  -> B 类：源自官方统计公报/年鉴或开源学术仓，固化至 pipeline/data_seed/ 并附出处、年份与 SHA-256 校验和
+# 合规红线：
+#   1. 国界与海疆严格遵循自然资源部标准地图口径（含完整 34 省、台湾、钓鱼岛及南海九段线）
+#   2. 严禁接入任何现役军事基地、靶场或驻军涉密数据；以公开航天发射场、大科学装置与历史关隘替代
+
+sources:
+  # ==================== 1. 标准地理底图、地形与覆被 (7 项) ====================
+  - id: mnr_standard_boundaries
+    category: geo
+    fetch_mode: auto_direct
+    granularity: province_and_prefecture
+    title: "DataV.GeoAtlas 行政区划边界与南海断续线"
+    title_en: "DataV.GeoAtlas Administrative Boundaries and South China Sea Dashes"
+    publisher: "阿里云 DataV.GeoAtlas / 高德开放平台"
+    homepage: "https://datav.aliyun.com/portal/school/atlas/atlas_publish"
+    vintage: "areas_v3（2021-05）"
+    license: "来源页标注仅供学习交流"
+    used_for: "M1 六边形陆地裁剪、省界、地市归属与南海插图"
+    compliance_note: "来源页标注 © 2026 AutoNavi，GS(2025)5996号。项目成图公开发布授权与审图状态待核验。"
+
+  - id: etopo_copernicus_dem
+    category: geo
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "ETOPO 2022 / Copernicus GLO-90 全球数字高程模型"
+    title_en: "ETOPO 2022 / Copernicus DEM (China Subset)"
+    publisher: "NOAA NCEI / ESA Copernicus"
+    homepage: "https://www.ncei.noaa.gov/products/etopo-global-relief-model"
+    vintage: "2022"
+    license: "Public Domain / Open License"
+    used_for: "三级阶梯海拔高度、NW 山体阴影、青藏雪峰雪线与地形起伏分级"
+
+  - id: whu_clcd
+    category: geo
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "武汉大学 30m 中国年度土地覆被数据集（CLCD）/ ESA WorldCover 10m"
+    title_en: "Wuhan University 30m Annual China Land Cover Dataset (CLCD)"
+    publisher: "武汉大学（Zenodo 开源学术数据）/ ESA"
+    homepage: "https://zenodo.org/records/8176941"
+    vintage: "2023"
+    license: "CC BY 4.0"
+    used_for: "12 类地表覆被着色（森林/耕地/草地/灌木/湿地/荒漠/冰川/建成区）及 3 项地表视角"
+
+  - id: hydrorivers_china
+    category: geo
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "HydroSHEDS HydroRIVERS & HydroLAKES（长江、黄河、珠江、大运河及五大湖）"
+    title_en: "HydroRIVERS & HydroLAKES China Hydrography"
+    publisher: "WWF / McGill University HydroSHEDS"
+    homepage: "https://www.hydrosheds.org/"
+    vintage: "2023"
+    license: "Open Academic License"
+    used_for: "主要江河双层河岸渲染、五大淡水湖与青海湖、六边形淡水加成标记"
+
+  - id: worldpop_china
+    category: geo
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "WorldPop 1km 中国人口空间分布栅格（经七普分县总量校准）"
+    title_en: "WorldPop 1km Population Grid (Calibrated to 7th Census)"
+    publisher: "WorldPop / University of Southampton"
+    homepage: "https://hub.worldpop.org/"
+    vintage: "2020–2024"
+    license: "CC BY 4.0"
+    used_for: "高精度人口空间分配至 25 km 六边形（胡焕庸线密度视角与县格加权底座）"
+
+  - id: viirs_ntl
+    category: geo
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "NASA / NOAA VIIRS DNB 年度无云夜间灯光栅格"
+    title_en: "VIIRS DNB Annual Nighttime Lights (VNL v2.2)"
+    publisher: "Colorado School of Mines Earth Observation Group / NOAA"
+    homepage: "https://eogdata.mines.edu/products/vnl/"
+    vintage: "2024"
+    license: "CC BY 4.0"
+    used_for: "夜间灯光经济密度视角及城市 GDP 空间落格加权"
+
+  - id: natural_earth_neighbors
+    category: geo
+    fetch_mode: auto_direct
+    granularity: geo
+    title: "Natural Earth 1:50m 周边邻国陆地轮廓（仅用于国界外战争迷雾背景）"
+    title_en: "Natural Earth 1:50m Neighboring Land Backdrop (Outside MNR Border)"
+    publisher: "Natural Earth"
+    homepage: "https://www.naturalearthdata.com/"
+    vintage: "2024"
+    license: "Public Domain"
+    used_for: "经自然资源部国界差集裁剪后的周边陆地暗化背景（战争迷雾）"
+    compliance_note: "严格以 mnr_standard_boundaries 做几何差集，绝不覆盖中国领土"
+
+  # ==================== 2. 人口、民生与港澳台官方口径 (6 项) ====================
+  - id: census7_county
+    category: people
+    fetch_mode: seed_verified
+    granularity: county
+    title: "第七次全国人口普查（2020）分县汇总数据（附六普 2010 对比）"
+    title_en: "China 7th National Population Census (2020) County Summary"
+    publisher: "国家统计局（NBS）"
+    homepage: "https://www.stats.gov.cn/sj/pcsj/rkpc/d7c/"
+    vintage: "2020 (对比 2010)"
+    license: "政府公开统计出版物"
+    used_for: "2,844 县人口、十年增速、65+ 老龄化率、大专及以上学历、城镇化率、人均住房与流动人口"
+
+  - id: stats_gdp
+    category: economy
+    fetch_mode: seed_verified
+    granularity: county
+    title: "中国地级市与县域年度 GDP 及三次产业结构公报汇总"
+    title_en: "China Prefectural & County Annual GDP and Sector Composition"
+    publisher: "国家统计局 / 各省市统计局国民经济和社会发展统计公报"
+    homepage: "https://data.stats.gov.cn/"
+    vintage: "2024"
+    license: "政府公开统计公报"
+    used_for: "金币产出（GDP）、人均真实 GDP 视角、经济顾问与 337 城榜单"
+
+  - id: stats_income
+    category: economy
+    fetch_mode: seed_verified
+    granularity: county
+    title: "全国分市/分县居民人均可支配收入与社会消费品零售总额"
+    title_en: "Per Capita Disposable Income & Retail Sales by City/County"
+    publisher: "国家统计局 / 各省统计年鉴"
+    homepage: "https://data.stats.gov.cn/"
+    vintage: "2024"
+    license: "政府公开统计年鉴"
+    used_for: "人均可支配收入视角、民生与住房顾问"
+
+  - id: stats_fiscal
+    category: economy
+    fetch_mode: seed_verified
+    granularity: county
+    title: "全国地市与县域一般公共预算收入统计"
+    title_en: "General Public Budget Revenue by City & County"
+    publisher: "财政部 / 各省市财政厅局决算公报"
+    homepage: "http://www.mof.gov.cn/"
+    vintage: "2024"
+    license: "政府公开财政信息"
+    used_for: "人均财力视角、经济与财政顾问、双城 PK 指标"
+
+  - id: city_housing
+    category: economy
+    fetch_mode: seed_verified
+    granularity: city
+    title: "全国 333 地级市住宅均价与房价收入比公开统计汇总"
+    title_en: "Prefectural Residential Home Prices & Price-to-Income Ratio"
+    publisher: "国家统计局 70 城房价指数 / 公开房产年报汇总"
+    homepage: "https://www.stats.gov.cn/"
+    vintage: "2024"
+    license: "公开统计汇总"
+    used_for: "住宅均价（市级）与房价收入比（市级）视角、住房顾问象限图"
+
+  - id: hk_mo_tw_official
+    category: people
+    fetch_mode: seed_verified
+    granularity: state
+    title: "香港政府统计处（C&SD）、澳门统计暨普查局（DSEC）与台湾地区公开宏观统计"
+    title_en: "Official Macro Statistics for Hong Kong, Macao, and Taiwan"
+    publisher: "HK C&SD / Macao DSEC / 公开统计年报"
+    homepage: "https://www.censtatd.gov.hk/"
+    vintage: "2024"
+    license: "政府公开统计数据"
+    used_for: "全口径 34 省切换及港澳台独立省/都会详情卡（明确标注币种汇率换算基准年）"
+
+  # ==================== 3. 交通网络、港航与国家大动脉 (5 项) ====================
+  - id: osm_hsr
+    category: transport
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "OpenStreetMap 中国高速铁路网与高铁站节点"
+    title_en: "OpenStreetMap China High-Speed Rail Network & Stations"
+    publisher: "OpenStreetMap Contributors (Geofabrik)"
+    homepage: "https://download.geofabrik.de/asia/china.html"
+    vintage: "2025"
+    license: "ODbL"
+    used_for: "八纵八横高铁地图线网、高铁通达时效视角、复兴号高频走廊骨架"
+
+  - id: osm_expressways
+    category: transport
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "OpenStreetMap 中国国家高速公路网（G 字头干线）"
+    title_en: "OpenStreetMap China National Expressway Network"
+    publisher: "OpenStreetMap Contributors (Geofabrik)"
+    homepage: "https://download.geofabrik.de/asia/china.html"
+    vintage: "2025"
+    license: "ODbL"
+    used_for: "双层镶边国家高速路网底图图层"
+
+  - id: caac_airports
+    category: transport
+    fetch_mode: seed_verified
+    granularity: point
+    title: "中国民用航空局（CAAC）年度全国民用运输机场吞吐量生产统计公报"
+    title_en: "CAAC Annual Civil Airport Passenger & Cargo Throughput Report"
+    publisher: "中国民用航空局（CAAC）"
+    homepage: "http://www.caac.gov.cn/XXGK/XXGK/TJSJ/"
+    vintage: "2024"
+    license: "政府公开统计公报"
+    used_for: "260+ 民航枢纽跑道/客机精灵、商贸顾问机场排行、国内干线航空走廊"
+
+  - id: mot_ports
+    category: transport
+    fetch_mode: seed_verified
+    granularity: point
+    title: "交通运输部全国主要港口货物与集装箱吞吐量年度统计"
+    title_en: "MOT China Principal Coastal & Inland River Ports Throughput"
+    publisher: "中华人民共和国交通运输部"
+    homepage: "https://www.mot.gov.cn/tongjishuju/"
+    vintage: "2024"
+    license: "政府公开统计公报"
+    used_for: "沿海集装箱大港与长江/内河亿吨港精灵、商贸顾问港口排行与航运走廊"
+
+  - id: national_corridors
+    category: transport
+    fetch_mode: seed_verified
+    granularity: corridor
+    title: "中国 40–50 条多模国家大动脉数据集（高铁班次 / 民航干线 / 黄金水道 / 西电东送与西气东输）"
+    title_en: "China Multimodal National Corridors (HSR, Air, Maritime, Energy Transmission)"
+    publisher: "12306 公开时刻聚合 / CAAC / 国家电网与国家管网公开工程资料"
+    homepage: "https://www.mot.gov.cn/"
+    vintage: "2024–2025"
+    license: "公开工程与时刻统计汇总"
+    used_for: "地图 Z-85 可悬停多模商路弧线（高铁/民航/水运/能源）及双城运力详情浮窗"
+
+  # ==================== 4. 能源、矿产与产业集群 (4 项) ====================
+  - id: wri_gem_power
+    category: energy
+    fetch_mode: auto_direct
+    granularity: point
+    title: "WRI Global Power Plant Database & Global Energy Monitor 中国电厂开源集"
+    title_en: "WRI GPPD & Global Energy Monitor China Power Fleet"
+    publisher: "World Resources Institute / Global Energy Monitor"
+    homepage: "https://datasets.wri.org/dataset/globalpowerplantdatabase"
+    vintage: "2024"
+    license: "CC BY 4.0"
+    used_for: "火电、水电、核电、风电、光伏大型发电设施斜角圆章、省域清洁能源占比视角、能源顾问"
+
+  - id: usgs_gem_mines
+    category: energy
+    fetch_mode: auto_direct
+    granularity: point
+    title: "USGS 全球矿产资源与 GEM 中国大型煤矿/铁矿/锂稀土/油气田分布"
+    title_en: "USGS Mineral Resources & GEM China Coal/Oil/Gas/Critical Minerals"
+    publisher: "USGS / Global Energy Monitor"
+    homepage: "https://mrdata.usgs.gov/"
+    vintage: "2024"
+    license: "Public Domain / CC BY 4.0"
+    used_for: "煤炭、铁矿、金/铜、锂、稀土、油气田等战略矿产圆章与资源点分布"
+
+  - id: miit_clusters_listed
+    category: economy
+    fetch_mode: seed_verified
+    granularity: city
+    title: "工信部国家级先进制造业集群 + A 股上市公司总部分布 + 专精特新小巨人地市汇总"
+    title_en: "MIIT Advanced Manufacturing Clusters & A-Share Listed HQ Distribution"
+    publisher: "工业和信息化部 / 沪深北证券交易所公开名录"
+    homepage: "https://www.miit.gov.cn/"
+    vintage: "2024"
+    license: "公开名录统计"
+    used_for: "驱动 337 城特色城区（Districts）自动落格与城市产业画像"
+
+  - id: most_rd
+    category: knowledge
+    fetch_mode: seed_verified
+    granularity: state
+    title: "全国及各省市科技经费投入统计公报（R&D 经费与投入强度）"
+    title_en: "National & Provincial R&D Expenditure Statistical Communique"
+    publisher: "国家统计局 / 科技部 / 财政部"
+    homepage: "https://www.stats.gov.cn/"
+    vintage: "2024"
+    license: "政府公开统计公报"
+    used_for: "R&D 研发投入强度视角（省级/重点城市口径）、科教创新顾问"
+
+  # ==================== 5. 科研高校、中华奇观、文脉与重器 (4 项) ====================
+  - id: moe_double_first_class
+    category: wonders
+    fetch_mode: seed_verified
+    granularity: point
+    title: "教育部 147 所「双一流」高校名录、坐标与年度经费决算汇总"
+    title_en: "MOE Double First-Class Universities & Annual Research Budgets"
+    publisher: "中华人民共和国教育部 / 各高校信息公开网"
+    homepage: "http://www.moe.gov.cn/"
+    vintage: "2024–2025"
+    license: "政府与高校公开信息"
+    used_for: "15 座顶尖学术奇观评选规则与底座、科教顾问与城市学院城区"
+
+  - id: ncha_heritage
+    category: wonders
+    fetch_mode: seed_verified
+    granularity: county
+    title: "UNESCO 中国世界遗产（59 处）+ 全国重点文物保护单位 + 国家历史文化名城 + 5A 景区名录"
+    title_en: "UNESCO China World Heritage, National Key Heritage Sites & 5A Scenic Spots"
+    publisher: "国家文物局 / 文化和旅游部 / UNESCO"
+    homepage: "http://www.ncha.gov.cn/"
+    vintage: "2024"
+    license: "政府公开名录 / UNESCO Open Data"
+    used_for: "第六产出「文脉」、文脉密度视角、20 自然与 15 人文中华奇观、文化顾问"
+
+  - id: national_parks_china
+    category: wonders
+    fetch_mode: seed_verified
+    granularity: hex
+    title: "中国首批国家公园保护边界（三江源、大熊猫、东北虎豹、海南热带雨林、武夷山）"
+    title_en: "China National Parks Protected Footprints"
+    publisher: "国家林业和草原局（国家公园管理局）"
+    homepage: "http://www.forestry.gov.cn/"
+    vintage: "2024"
+    license: "政府公开生态保护区范围"
+    used_for: "绿色虚点国家公园外轮廓图层（与自然奇观联动，视角模式自动隐藏）"
+
+  - id: mega_projects_heritage_frontiers
+    category: mega_projects
+    fetch_mode: seed_verified
+    granularity: point
+    title: "中国公开航天发射中心、国家大科学装置、超级工程与历代古都/长城九边历史关隘"
+    title_en: "Public Space Launch Centers, Big Science Facilities, Mega-Projects & Historical Capitals/Great Wall Passes"
+    publisher: "中国国家航天局（CNSA）/ 中国科学院 / 国家文物局公开资料"
+    homepage: "https://www.cnsa.gov.cn/"
+    vintage: "2024"
+    license: "公开科普与文保资料"
+    used_for: "10 座当代超级工程/航天奇观、「重器与边关」第 9 位顾问（100% 合规替代美国军事图层）"
+    compliance_note: "仅收录公开航天发射中心、民用科学装置、民用超级工程与古代文保关隘遗址"
+
+  # ==================== 6. 方言、气候、空气质量与自然灾害 (4 项) ====================
+  - id: china_dialects
+    category: culture
+    fetch_mode: seed_verified
+    granularity: county
+    title: "《中国语言地图集》分县汉语方言与民族语系归属表"
+    title_en: "Language Atlas of China County-Level Dialect & Language Group Classification"
+    publisher: "中国社会科学院语言研究所（公开学术分类框架）"
+    homepage: "https://www.cass.cn/"
+    vintage: "第 2 版学术标准"
+    license: "学术分类引用"
+    used_for: "「汉语方言与民族语系」12 分类着色视角（替代美国宗教传统分类视角）、文化与方言顾问"
+
+  - id: worldclim_era5
+    category: climate
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "WorldClim v2.1 / ERA5 中国多年平均降水量与年均气温栅格"
+    title_en: "WorldClim v2.1 30-Year Mean Precipitation & Temperature Grids"
+    publisher: "WorldClim / UC Davis & ECMWF"
+    homepage: "https://www.worldclim.org/"
+    vintage: "1970–2000 / ERA5 1991–2020"
+    license: "CC BY-SA 4.0"
+    used_for: "年均降水量视角（秦岭-淮河 800mm / 400mm 等降水量线清晰可见）与年均气温视角"
+
+  - id: acag_pm25
+    category: climate
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "ACAG 卫星反演全球地表 PM2.5 年均浓度栅格（V5.GL.04）"
+    title_en: "ACAG Satellite-Derived Annual Surface PM2.5 Grid"
+    publisher: "Washington University in St. Louis Atmospheric Composition Analysis Group"
+    homepage: "https://sites.wustl.edu/acag/datasets/surface-pm2-5/"
+    vintage: "2023"
+    license: "Open Academic License"
+    used_for: "年均 PM2.5 空气质量视角、宜居与生态评估"
+
+  - id: usgs_eq_ibtracs
+    category: hazards
+    fetch_mode: auto_direct
+    granularity: hex
+    title: "USGS 百年历史地震目录（M≥4.5）+ NOAA IBTrACS 西北太平洋百年台风路径"
+    title_en: "USGS Earthquake Catalog (1920+) & NOAA IBTrACS Western Pacific Typhoon Tracks"
+    publisher: "USGS / NOAA NCEI"
+    homepage: "https://earthquake.usgs.gov/ & https://www.ncei.noaa.gov/products/international-best-track-archive"
+    vintage: "1920–2024"
+    license: "Public Domain"
+    used_for: "百年地震频次视角、百年台风影响频次视角、文化与防灾顾问"

@@ -1,0 +1,282 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Building2,
+  Layers,
+  Map as MapIcon,
+  Mountain,
+  Trees,
+  Users,
+  Wheat,
+  X,
+} from 'lucide-react';
+import { useAppStore } from '../store/useAppStore';
+import {
+  formatMetric,
+  lensDomain,
+  lensNorm,
+  lensValueAt,
+  sampleRamp,
+} from '../features/lenses/lensConfig';
+import { useL } from '../i18n';
+import type { LayerToggles, LensMeta, WorldHexData } from '../types/world';
+
+interface LensDockProps {
+  lenses: LensMeta[];
+  world: WorldHexData;
+}
+
+const LAYER_ITEMS: { key: keyof LayerToggles; label: string; labelEn: string; desc: string; descEn: string }[] = [
+  { key: 'borders', label: '34 省传统色省界与省名', labelEn: '34 Province Borders & Labels', desc: '12 色中国传统矿物色省界内带与宋体省名', descEn: '12 mineral-color province ribbons & serif labels' },
+  { key: 'banners', label: '城市横幅', labelEn: 'City Banners', desc: '北京帝都金框、直辖市与地级市人口横幅', descEn: 'Beijing capital & prefecture city banners' },
+  { key: 'rivers', label: '江河湖泊与大运河', labelEn: 'Rivers, Lakes & Grand Canal', desc: '长江、黄河、珠江、黑龙江、雅鲁藏布江及京杭大运河', descEn: 'Major China rivers, lakes & Grand Canal' },
+  { key: 'scsInset', label: '南海插图框与地名', labelEn: 'South China Sea Inset', desc: '右下角标准南海诸岛插图、九段线与三沙市', descEn: 'Bottom-right brass inset with Nine-Dash Line' },
+  { key: 'huLine', label: '胡焕庸线（黑河—腾冲）', labelEn: 'Hu Huanyong Line', desc: '经典中国人口地理分界参考线', descEn: 'Heihe–Tengchong demographic divide' },
+  { key: 'terrainArt', label: '手绘山河地貌与 3D 城阙', labelEn: 'Painterly Landforms & 3D Cities', desc: '雪峰、喀斯特峰林、黄土台塬、稻田与天安门/天坛', descEn: 'Snow peaks, karst, loess mesas, paddies & 3D skylines' },
+];
+
+export const LensDock: React.FC<LensDockProps> = ({ lenses, world }) => {
+  const { locale, isEn, L } = useL();
+  const { activeLensId, setLens, bandSlice, setBandSlice, layers, toggleLayer, setAlmanacOpen, mode } = useAppStore();
+  const [mapMenuOpen, setMapMenuOpen] = useState(false);
+  const dragStartBinRef = useRef<number | null>(null);
+  const pinnedSliceRef = useRef(false);
+  const [hoverBin, setHoverBin] = useState<number | null>(null);
+
+  useEffect(() => {
+    pinnedSliceRef.current = false;
+    setHoverBin(null);
+  }, [activeLensId]);
+
+  const lensById = useMemo(() => new Map(lenses.map((l) => [l.id, l])), [lenses]);
+  const activeLens = activeLensId ? lensById.get(activeLensId) ?? null : null;
+
+  const activeLayersCount = useMemo(
+    () => (Object.keys(layers) as (keyof LayerToggles)[]).filter((k) => layers[k]).length,
+    [layers],
+  );
+
+  // 40-bin square-root histogram with live hover/drag slicing
+  const histogram = useMemo(() => {
+    if (!activeLens || activeLens.categorical) return null;
+    const vals = world.lenses[activeLens.id];
+    if (!vals) return null;
+    const BINS = 40;
+    const counts = new Array<number>(BINS).fill(0);
+    for (let i = 0; i < vals.length; i++) {
+      const v = vals[i];
+      if (v === null || v === undefined || Number.isNaN(v)) continue;
+      const t = Math.max(0, Math.min(0.99999, lensNorm(activeLens, v)));
+      counts[Math.floor(t * BINS)]++;
+    }
+    const maxC = Math.max(1, ...counts);
+    return counts.map((count, i) => {
+      const rgb = sampleRamp(activeLens.ramp, (i + 0.5) / BINS);
+      return {
+        idx: i,
+        count,
+        pctH: count === 0 ? 0 : Math.max(0.06, Math.sqrt(count / maxC)),
+        lo: i === 0 ? activeLens.min : lensValueAt(activeLens, i / BINS),
+        hi: i === BINS - 1 ? activeLens.max : lensValueAt(activeLens, (i + 1) / BINS),
+        color: `rgb(${Math.round(rgb[0] * 255)},${Math.round(rgb[1] * 255)},${Math.round(rgb[2] * 255)})`,
+      };
+    });
+  }, [activeLens, world]);
+
+  const legendTicks = useMemo(() => {
+    if (!activeLens || activeLens.categorical) return [];
+    const [d0] = lensDomain(activeLens);
+    const fracs = [0, 0.25, 0.5, 0.75, 1];
+    return fracs.map((f, idx) => {
+      const val = lensValueAt(activeLens, f);
+      const txt = formatMetric(val, activeLens.format, locale);
+      if (idx === 0) return Math.abs(d0) > 1e-9 ? `≤${txt}` : txt;
+      if (idx === fracs.length - 1) return `≥${txt}`;
+      return txt;
+    });
+  }, [activeLens, locale]);
+
+  const shiftLeft = mode === 'city' || mode === 'state' ? 'right-[396px]' : 'right-3';
+
+  return (
+    <div className={`fixed bottom-3 ${shiftLeft} z-20 flex flex-col items-end gap-2 max-w-[calc(100vw-24px)] pointer-events-none transition-all duration-200`}>
+      {/* Map Layers Popover */}
+      {mapMenuOpen && (
+        <div className="atlas-panel-brass pointer-events-auto w-76 rounded-xl p-3">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-hairline)]">
+            <span className="font-display text-xs font-bold" style={{ color: 'var(--brass-bright)' }}>
+              {L('舆图图层开关', 'Map Layers')}
+            </span>
+            <button onClick={() => setMapMenuOpen(false)} className="opacity-65 hover:opacity-100 cursor-pointer">
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <div className="space-y-1">
+            {LAYER_ITEMS.map((it) => (
+              <label key={it.key} className="flex items-start gap-2.5 p-1.5 rounded-lg hover:bg-[var(--surface-paper-hover)] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={layers[it.key]}
+                  onChange={() => toggleLayer(it.key)}
+                  className="mt-0.5 accent-[var(--brass)]"
+                />
+                <div className="leading-tight">
+                  <div className="text-xs font-semibold">{isEn ? it.labelEn : it.label}</div>
+                  <div className="text-[10px] opacity-65">{isEn ? it.descEn : it.desc}</div>
+                </div>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Interactive 40-Bin Histogram Legend Card */}
+      {activeLens && histogram && (
+        <div className="atlas-panel-brass pointer-events-auto rounded-xl p-2.5 w-[min(336px,calc(100vw-24px))]">
+          <div className="flex items-start justify-between gap-2 mb-1">
+            <div>
+              <div className="font-display text-sm font-bold flex items-center flex-wrap gap-1.5" style={{ color: 'var(--brass-bright)' }}>
+                <span>{isEn ? activeLens.name_en : activeLens.name}</span>
+                {!isEn && <span className="text-[10px] font-normal opacity-60 font-sans">({activeLens.name_en})</span>}
+              </div>
+              <p className="text-[10.5px] opacity-75 m-0 mt-0.5 line-clamp-2 leading-snug">{activeLens.description}</p>
+            </div>
+            <button
+              onClick={() => setLens(null)}
+              className="p-1 rounded hover:bg-[var(--surface-paper-hover)] opacity-70 hover:opacity-100 cursor-pointer"
+              title={L('切回自然地形', 'Return to terrain')}
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="mt-2.5">
+            <div
+              className="flex items-end gap-[1px] h-14 select-none cursor-ew-resize"
+              onMouseLeave={() => {
+                setHoverBin(null);
+                if (dragStartBinRef.current !== null) dragStartBinRef.current = null;
+                if (!pinnedSliceRef.current) setBandSlice(null);
+              }}
+              onMouseUp={() => {
+                dragStartBinRef.current = null;
+              }}
+            >
+              {histogram.map((b) => {
+                const inSlice = !bandSlice || (b.hi >= bandSlice[0] && b.lo <= bandSlice[1]);
+                return (
+                  <div
+                    key={b.idx}
+                    onMouseDown={() => {
+                      pinnedSliceRef.current = true;
+                      dragStartBinRef.current = b.idx;
+                      setBandSlice([b.lo, b.hi]);
+                    }}
+                    onMouseEnter={() => {
+                      setHoverBin(b.idx);
+                      if (dragStartBinRef.current !== null) {
+                        const i0 = Math.min(dragStartBinRef.current, b.idx);
+                        const i1 = Math.max(dragStartBinRef.current, b.idx);
+                        setBandSlice([histogram[i0].lo, histogram[i1].hi]);
+                      } else if (!pinnedSliceRef.current) {
+                        setBandSlice([b.lo, b.hi]);
+                      }
+                    }}
+                    className="flex-1 rounded-t-[1.5px] transition-opacity"
+                    style={{
+                      height: `${Math.round(b.pctH * 100)}%`,
+                      background: b.color,
+                      opacity: inSlice ? 1 : 0.22,
+                    }}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex justify-between text-[9.5px] font-mono-num opacity-85 mt-1 border-t border-[var(--border-hairline)] pt-1">
+              {legendTicks.map((tk, i) => (
+                <span key={i}>{tk}</span>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between mt-1.5 text-[10px]">
+              <span className="opacity-70">
+                {hoverBin !== null && histogram[hoverBin]
+                  ? L(
+                      `区间：${formatMetric(histogram[hoverBin].lo, activeLens.format, locale)} – ${formatMetric(histogram[hoverBin].hi, activeLens.format, locale)} (${histogram[hoverBin].count} 格)`,
+                      `Bin: ${formatMetric(histogram[hoverBin].lo, activeLens.format, locale)} – ${formatMetric(histogram[hoverBin].hi, activeLens.format, locale)} (${histogram[hoverBin].count} hexes)`,
+                    )
+                  : L('悬停或拖拽直方图柱子即可切片高亮', 'Hover or drag histogram bars to slice map')}
+              </span>
+              {bandSlice && pinnedSliceRef.current ? (
+                <button
+                  onClick={() => {
+                    pinnedSliceRef.current = false;
+                    setBandSlice(null);
+                  }}
+                  className="underline font-bold cursor-pointer"
+                  style={{ color: 'var(--brass-bright)' }}
+                >
+                  {L('重置', 'Reset')}
+                </button>
+              ) : (
+                <button onClick={() => setAlmanacOpen(true)} className="underline opacity-65 hover:opacity-100 cursor-pointer">
+                  {L('数据源', 'Sources')}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom-Right Strategy Lens Dock */}
+      <div className="atlas-panel-brass pointer-events-auto flex items-center gap-1 p-1 rounded-xl overflow-x-auto">
+        <button
+          onClick={() => setMapMenuOpen(!mapMenuOpen)}
+          className={`dock-btn ${mapMenuOpen ? 'active' : ''}`}
+          title={L('开关省界、城市横幅、江河、胡焕庸线与南海诸岛插图', 'Toggle borders, rivers, Hu Line & South China Sea inset')}
+        >
+          <MapIcon className="w-3.5 h-3.5" />
+          <span>{L('图层', 'Layers')}</span>
+          <span
+            className="text-[10px] font-mono-num px-1.5 rounded-full font-bold"
+            style={{ background: 'var(--brass)', color: '#141B24' }}
+          >
+            {activeLayersCount}
+          </span>
+        </button>
+
+        <div className="h-5 w-px bg-[var(--border-hairline)] mx-0.5 shrink-0" />
+
+        <button onClick={() => setLens(null)} className={`dock-btn ${activeLensId === null ? 'active' : ''}`}>
+          <Mountain className="w-3.5 h-3.5" />
+          <span>{L('山河地形', 'Terrain')}</span>
+        </button>
+
+        <button onClick={() => setLens('density')} className={`dock-btn ${activeLensId === 'density' ? 'active' : ''}`}>
+          <Users className="w-3.5 h-3.5" />
+          <span>{L('人口密度', 'Density')}</span>
+        </button>
+
+        <button onClick={() => setLens('elevation')} className={`dock-btn ${activeLensId === 'elevation' ? 'active' : ''}`}>
+          <Layers className="w-3.5 h-3.5" />
+          <span>{L('三级海拔', 'Elevation')}</span>
+        </button>
+
+        <button onClick={() => setLens('forest')} className={`dock-btn ${activeLensId === 'forest' ? 'active' : ''}`}>
+          <Trees className="w-3.5 h-3.5" />
+          <span>{L('森林', 'Forest')}</span>
+        </button>
+
+        <button onClick={() => setLens('cropland')} className={`dock-btn ${activeLensId === 'cropland' ? 'active' : ''}`}>
+          <Wheat className="w-3.5 h-3.5" />
+          <span>{L('耕地', 'Cropland')}</span>
+        </button>
+
+        <button onClick={() => setLens('builtup')} className={`dock-btn ${activeLensId === 'builtup' ? 'active' : ''}`}>
+          <Building2 className="w-3.5 h-3.5" />
+          <span>{L('城镇', 'Built-Up')}</span>
+        </button>
+      </div>
+    </div>
+  );
+};
