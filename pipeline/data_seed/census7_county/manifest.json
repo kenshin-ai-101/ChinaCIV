@@ -1,6 +1,6 @@
 {
   "census_at": "2020-11-01T00:00:00+08:00",
-  "csv_sha256": "e2ae0684f4d98e4e519146294520dcbc75212cd9b6d08ce4012c3763b0c5a187",
+  "csv_sha256": "a1877ce61a2b1f191b2270a16792644652cb9abf0f9b03ebd7d91b1ed2ee46b1",
   "province_controls": {
     "publisher": "国家统计局",
     "title": "第七次全国人口普查公报（第三号）表 3-1 各地区人口",
@@ -146,6 +146,90 @@
       "region_code": "230000",
       "county_count": 122,
       "resident_total": 31850088
+    },
+    "cp_shanghai": {
+      "kind": "citypopulation",
+      "province": "上海",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/shanghai/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/shanghai.html",
+      "sha256": "c1991672c6ac935435fe952ec059940c15786c17512fcc118302006d1cb543db",
+      "region_code": "310000",
+      "county_count": 16,
+      "resident_total": 24870895
+    },
+    "cp_jiangsu": {
+      "kind": "citypopulation",
+      "province": "江苏",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/jiangsu/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/jiangsu.html",
+      "sha256": "851585d8a4922a538de949adef07954a13d6ad2eda5327b8366018c7d6c34b88",
+      "region_code": "320000",
+      "county_count": 95,
+      "resident_total": 84748016
+    },
+    "cp_zhejiang": {
+      "kind": "citypopulation",
+      "province": "浙江",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/zhejiang/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/zhejiang.html",
+      "sha256": "4c5788058457a56a69a643dda1acf38660c14e9f62ef11cc79c9e19873e7a750",
+      "region_code": "330000",
+      "county_count": 90,
+      "resident_total": 64567588
+    },
+    "cp_anhui": {
+      "kind": "citypopulation",
+      "province": "安徽",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/anhui/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/anhui.html",
+      "sha256": "2e6f4c49d52fc17b6a2a52c2b1e04f71bd7fc82311e04b7b2bfc0b0f8c3eb2fd",
+      "region_code": "340000",
+      "county_count": 104,
+      "resident_total": 61027171
+    },
+    "cp_fujian": {
+      "kind": "citypopulation",
+      "province": "福建",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/fujian/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/fujian.html",
+      "sha256": "0e15c887ea08b5253440af440f2b37cc0e3af5b2c613aaff5384210f2b6ff474",
+      "region_code": "350000",
+      "county_count": 83,
+      "resident_total": 41540086
+    },
+    "cp_jiangxi": {
+      "kind": "citypopulation",
+      "province": "江西",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/jiangxi/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/jiangxi.html",
+      "sha256": "67a10f1ade824f971ca6ef6082bad432bf25ddcbb15b638c20012596d64799c9",
+      "region_code": "360000",
+      "county_count": 100,
+      "resident_total": 45188635
+    },
+    "cp_shandong": {
+      "kind": "citypopulation",
+      "province": "山东",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/shandong/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/shandong.html",
+      "sha256": "8087ca4d7c08b1ee18cef1c20dcd00753e91ce6e098dc65c7e27a7fc92010100",
+      "region_code": "370000",
+      "county_count": 136,
+      "resident_total": 101527453
     }
   },
   "source_notes": "京津分区数取自当地统计局七普公报；其余省份县级数取自 City Population 分县表（第三方汇编，开发区、管理区人口按来源表归入所属区县），各省合计须与国家统计局七普公报表 3-1 逐人相等。",
