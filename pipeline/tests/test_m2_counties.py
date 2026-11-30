@@ -113,6 +113,11 @@ class CountyCrosswalkTest(unittest.TestCase):
         for source, entry in manifest["sources"].items():
             rows = seed.filter(pl.col("source_id") == source)
             self.assertEqual(rows["residents_2020"].sum(), official[entry["province"]], source)
+        # 大陆 31 省全部接入；合计等于全国 14.12 亿减现役军人 200 万
+        self.assertEqual({e["province"] for e in manifest["sources"].values()}, set(official) - {"全国"})
+        self.assertEqual(seed["residents_2020"].sum(), 1411778724 - 2000000)
+        self.assertEqual(seed.height, 2847)
+        self.assertEqual(set(manifest["no_census"]), {"350527"})
 
     def test_seed_rebuilds_and_alignment_rules(self):
         manifest = json.loads((SEED / "manifest.json").read_bytes())

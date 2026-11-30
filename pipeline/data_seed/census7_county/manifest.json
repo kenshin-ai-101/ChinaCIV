@@ -1,6 +1,6 @@
 {
   "census_at": "2020-11-01T00:00:00+08:00",
-  "csv_sha256": "39669703a9d7b32d6e3f93d92a704856ebc04596e804476c612869429c86ca0b",
+  "csv_sha256": "68e0a96257e689686b20386fd4c9aaf7a325d24c663921d677b4a13d0c5daf1d",
   "province_controls": {
     "publisher": "国家统计局",
     "title": "第七次全国人口普查公报（第三号）表 3-1 各地区人口",
@@ -362,6 +362,66 @@
       "region_code": "540000",
       "county_count": 74,
       "resident_total": 3648100
+    },
+    "cp_shaanxi": {
+      "kind": "citypopulation",
+      "province": "陕西",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/shaanxi/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/shaanxi.html",
+      "sha256": "55138202d80c864a73176f1ccfff024ac58760b6b4a8b3035dce3f6552993d7e",
+      "region_code": "610000",
+      "county_count": 107,
+      "resident_total": 39528999
+    },
+    "cp_gansu": {
+      "kind": "citypopulation",
+      "province": "甘肃",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/gansu/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/gansu.html",
+      "sha256": "1ade5af2330368800fb86e76d8591d6222564cf8b3e2b84aef382beb2d824409",
+      "region_code": "620000",
+      "county_count": 87,
+      "resident_total": 25019831
+    },
+    "cp_qinghai": {
+      "kind": "citypopulation",
+      "province": "青海",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/qinghai/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/qinghai.html",
+      "sha256": "4202b56d9813b79d1a97b53605a54b0a56eb55326b9a5cae35a15072ab633ed9",
+      "region_code": "630000",
+      "county_count": 45,
+      "resident_total": 5923957
+    },
+    "cp_ningxia": {
+      "kind": "citypopulation",
+      "province": "宁夏",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/ningxia/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/ningxia.html",
+      "sha256": "a701f5f2fe5142fa331605508d0f381134c9d7f2d35c57b7aa9180ed625b1804",
+      "region_code": "640000",
+      "county_count": 22,
+      "resident_total": 7202654
+    },
+    "cp_xinjiang": {
+      "kind": "citypopulation",
+      "province": "新疆",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/xinjiang/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/xinjiang.html",
+      "sha256": "09135d7ae6a4a2b53da693bb3b26cf5d0f9ca672daf39da6ba78a41cd73e245e",
+      "region_code": "650000",
+      "county_count": 106,
+      "resident_total": 25852345
     }
   },
   "source_notes": "京津分区数取自当地统计局七普公报；其余省份县级数取自 City Population 分县表（第三方汇编，开发区、管理区人口按来源表归入所属区县），各省合计须与国家统计局七普公报表 3-1 逐人相等。",
