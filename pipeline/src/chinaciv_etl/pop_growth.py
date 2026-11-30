@@ -3,7 +3,7 @@ Sixth-to-seventh census comparisons on the existing county and hex keys.
 
 [INPUT]: 依赖 data_seed/census6_county 的六普基期种子与清单（经 seed_census6.verify_archive 校验原件），
          依赖 data_seed/census7_county 清单的地市估算核平名单，依赖 build_census7 传入的七普县表与县格交叉表
-[OUTPUT]: 对外提供 county_growth()、province_summary()、hex_growth()、growth_rate()、symmetric_domain()、published_hex_rates()、MODES
+[OUTPUT]: 对外提供 county_growth()、province_summary()、UNVERIFIED、UNRECONCILED、hex_growth()、growth_rate()、symmetric_domain()、published_hex_rates()、MODES
 [POS]: M2 十年增速的唯一口径源。build_census7 调用它写县表与格网列，build_all 只读取已发布格网。
        可比判定有 retrocast（默认）/ strict 两档口径开关，逐格按七普交片人数加权；含未普查县交片的格子不进入前端
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -19,11 +19,13 @@ from .seed_census6 import verify_archive
 ROOT = Path(__file__).resolve().parents[2]
 SEED = ROOT / "data_seed/census6_county"
 CENSUS7_MANIFEST = ROOT / "data_seed/census7_county/manifest.json"
-# retrocast（默认，2026-11-30 项目主人拍板）：来源乡镇表没有 2020 列、根本无从核平的省（黑龙江、河南、湖南）
-# 照用 City Population 回溯 C2010，县表标 source_retrocast_unverified；有乡镇表但核不平的县两档都留空。
+# retrocast（默认，2026-11-30 项目主人拍板）：照用 City Population 回溯 C2010，县表标 source_retrocast_unverified，
+# 适用于乡镇表没有 2020 列的省（黑龙江、河南、湖南），以及六普清单 retrocast_unreconciled_provinces 所列省
+# （内蒙古、海南、贵州、新疆）中乡镇小计缺数、无法核平的县。乡镇小计与来源数相矛盾的县两档都留空。
 # strict：县级 C2010 须经乡镇核平或县公报印证
 MODES = ("retrocast", "strict")
 UNVERIFIED = ("township_2020_unavailable",)
+UNRECONCILED = "township_totals_unreconciled"
 
 
 def county_growth(census7, mode="retrocast"):
@@ -77,10 +79,16 @@ def county_growth(census7, mode="retrocast"):
               .when(verified).then(pl.lit(None, pl.String))
               .when(pl.col("bulletin_2020") != current).then(pl.lit("bulletin_scope_differs"))
               .when(province.is_in(township_2010_only)).then(pl.lit("township_2020_unavailable"))
-              .otherwise(pl.lit("township_totals_unreconciled")))
+              # 乡镇 2010 小计反超县级数、或 2020 小计与县级数不符：来源回溯数与自身乡镇表矛盾
+              .when((pl.col("township_observed_2010") > reported) | (pl.col("township_observed_2020") != current))
+              .then(pl.lit("township_contradicts_source"))
+              .otherwise(pl.lit(UNRECONCILED)))
     counties = counties.with_columns(reason.alias("unverified_reason"))
-    relaxed = (mode == "retrocast") & pl.col("unverified_reason").is_in(UNVERIFIED)
-    comparable = pl.col("unverified_reason").is_null() | relaxed
+    unverified = pl.col("unverified_reason")
+    relaxed = (mode == "retrocast") & (unverified.is_in(UNVERIFIED) | (
+        (unverified == UNRECONCILED) & province.is_in(manifest["retrocast_unreconciled_provinces"]["provinces"])))
+    relaxed = relaxed.fill_null(False)
+    comparable = unverified.is_null() | relaxed
     counties = counties.with_columns(
         pl.when(comparable).then(reported).alias("residents_2010"),
         pl.when(~comparable).then(pl.col("unverified_reason"))

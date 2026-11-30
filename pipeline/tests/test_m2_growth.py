@@ -14,7 +14,7 @@ import polars as pl
 from chinaciv_etl.build_all import WEB_DATA_DIR
 from chinaciv_etl.build_census7 import OUTPUT, load_seed
 from chinaciv_etl.fetch_all import sha256_file
-from chinaciv_etl.pop_growth import SEED, UNVERIFIED, county_growth, growth_rate, hex_growth, symmetric_domain
+from chinaciv_etl.pop_growth import SEED, UNRECONCILED, UNVERIFIED, county_growth, growth_rate, hex_growth, symmetric_domain
 from chinaciv_etl.seed_census6 import render_seed, verify_archive
 
 
@@ -90,10 +90,18 @@ class PopulationGrowthTest(unittest.TestCase):
         self.assertTrue(published.equals(strict if report["comparability_mode"] == "strict" else relaxed))
         moved = strict.join(relaxed, on="county_code", suffix="_r").filter(
             pl.col("pop_growth").is_null() & pl.col("pop_growth_r").is_not_null())
-        self.assertTrue(moved["missing_reason"].is_in(UNVERIFIED).all())
+        listed = json.loads((SEED / "manifest.json").read_bytes())["retrocast_unreconciled_provinces"]["provinces"]
+        province = pl.col("county_code").str.slice(0, 2)
+        relaxable = pl.col("missing_reason").is_in(UNVERIFIED) | (
+            (pl.col("missing_reason") == UNRECONCILED) & province.is_in(listed))
+        self.assertTrue(moved.select(relaxable.all()).item())
         self.assertEqual(set(moved["comparison_basis_r"]), {"source_retrocast_unverified"} if moved.height else set())
+        self.assertEqual(moved.height, strict.filter(relaxable).height)
         kept = relaxed.filter(pl.col("missing_reason").is_not_null())
-        self.assertFalse(kept["missing_reason"].is_in(UNVERIFIED).any())
+        self.assertFalse(kept.select(relaxable.any()).item())
+        # 乡镇小计与来源矛盾的县（如新疆伊宁市）即使在放宽省份也留空
+        self.assertEqual(relaxed.filter(pl.col("county_code") == "654002")["missing_reason"][0],
+                         "township_contradicts_source")
         self.assertEqual(strict.filter(pl.col("pop_growth").is_not_null())["comparison_basis"].null_count(), 0)
         # 郑州、平顶山估算县与无六普数的南沙区在两档口径下都不算增速
         for code in ("410104", "410122", "410184", "410403", "410422", "460302"):

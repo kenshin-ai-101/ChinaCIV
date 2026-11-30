@@ -104,7 +104,7 @@ sources:
     publisher: "国家统计局、地方统计局；京津以外分县数据由 City Population 整理（第三方汇编，各省合计与国家统计局逐人核对）"
     seed_manifest: "data_seed/census7_county/manifest.json"
     baseline_manifest: "data_seed/census6_county/manifest.json"
-    coverage: "大陆 31 省七普覆盖 2,847 县级单元（金门不填），六普至七普可比增速覆盖 2,199 县（默认 retrocast 口径），648 县缺失原因见 coverage.json"
+    coverage: "大陆 31 省七普覆盖 2,847 县级单元（金门不填），六普至七普可比增速覆盖 2,396 县（默认 retrocast 口径），451 县缺失原因见 coverage.json"
     homepage: "https://www.stats.gov.cn/sj/pcsj/rkpc/d7c/"
     vintage: "2020 (对比 2010)"
     license: "京津公报与国家统计局分省表为政府公开统计出版物，City Population 分县与乡镇表见种子来源清单"

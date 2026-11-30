@@ -1,8 +1,8 @@
 # M2 · 不可比县清单（2010—2020 人口增速）
 
-共 648 个县级单元不计算增速（默认 retrocast 口径）。机器可读版本是 [`coverage.json`](../pipeline/data_products/m2/coverage.json) 的 `pop_growth.counties_without_rate`；逐县两期数字与乡镇小计见 [`county_growth.parquet`](../pipeline/data_products/m2/county_growth.parquet)。本表由该 parquet 逐行生成，口径说明见 [m2_pop_growth.md](m2_pop_growth.md)。
+共 451 个县级单元不计算增速（默认 retrocast 口径）。机器可读版本是 [`coverage.json`](../pipeline/data_products/m2/coverage.json) 的 `pop_growth.counties_without_rate`；逐县两期数字与乡镇小计见 [`county_growth.parquet`](../pipeline/data_products/m2/county_growth.parquet)。本表由该 parquet 逐行生成，口径说明见 [m2_pop_growth.md](m2_pop_growth.md)。
 
-原因代码：`township_totals_unreconciled` 乡镇两期小计与县级数核不平；`bulletin_scope_differs` 县公报范围与种子不同；`census7_estimated` 七普为含开发区估算值；`baseline_unavailable` 来源无六普数。
+原因代码：`township_totals_unreconciled` 乡镇两期小计与县级数核不平；`bulletin_scope_differs` 县公报范围与种子不同；`census7_estimated` 七普为含开发区估算值；`baseline_unavailable` 来源无六普数；`township_contradicts_source` 乡镇小计与来源县级数矛盾。
 
 ## 河北（22）
 
@@ -56,86 +56,6 @@
 | 140930 | 河曲县 | 145,136 | 70,829 / 123,505 | 123,505 | `township_totals_unreconciled` |
 | 140931 | 保德县 | 160,035 | 84,900 / 144,218 | 144,218 | `township_totals_unreconciled` |
 | 140932 | 偏关县 | 112,111 | 57,130 / 73,382 | 73,382 | `township_totals_unreconciled` |
-
-## 内蒙古（75）
-
-| 代码 | 县级单元 | 来源 C2010 | 乡镇小计 2010 / 2020 | 2020 七普 | 原因 |
-| --- | --- | ---: | --- | ---: | --- |
-| 150102 | 新城区 | 567,255 | — | 699,672 | `township_totals_unreconciled` |
-| 150121 | 土默特左旗 | 312,532 | 295,006 / 382,204 | 382,204 | `township_totals_unreconciled` |
-| 150123 | 和林格尔县 | 169,856 | 133,685 / 162,476 | 162,476 | `township_totals_unreconciled` |
-| 150124 | 清水河县 | 93,887 | 79,701 / 76,674 | 76,674 | `township_totals_unreconciled` |
-| 150125 | 武川县 | 108,726 | 92,670 / 95,869 | 95,869 | `township_totals_unreconciled` |
-| 150204 | 青山区 | 600,284 | 563,022 / 719,255 | 719,255 | `township_totals_unreconciled` |
-| 150205 | 石拐区 | 35,803 | 29,148 / 24,745 | 24,745 | `township_totals_unreconciled` |
-| 150223 | 达尔罕茂明安联合旗 | 101,486 | 101,107 / 69,563 | 69,563 | `township_totals_unreconciled` |
-| 150302 | 海勃湾区 | 296,177 | 133,110 / 339,155 | 339,155 | `township_totals_unreconciled` |
-| 150421 | 阿鲁科尔沁旗 | 272,205 | 150,286 / 240,360 | 240,360 | `township_totals_unreconciled` |
-| 150422 | 巴林左旗 | 327,765 | 268,077 / 277,522 | 277,522 | `township_totals_unreconciled` |
-| 150423 | 巴林右旗 | 175,543 | 75,158 / 155,027 | 155,027 | `township_totals_unreconciled` |
-| 150424 | 林西县 | 200,619 | 111,681 / 186,663 | 186,663 | `township_totals_unreconciled` |
-| 150425 | 克什克腾旗 | 211,155 | 159,521 / 186,143 | 186,143 | `township_totals_unreconciled` |
-| 150426 | 翁牛特旗 | 433,298 | 240,123 / 333,970 | 333,970 | `township_totals_unreconciled` |
-| 150428 | 喀喇沁旗 | 293,246 | 181,062 / 262,792 | 262,792 | `township_totals_unreconciled` |
-| 150429 | 宁城县 | 546,845 | 255,936 / 484,397 | 484,397 | `township_totals_unreconciled` |
-| 150430 | 敖汉旗 | 547,043 | 389,976 / 448,712 | 448,712 | `township_totals_unreconciled` |
-| 150502 | 科尔沁区 | 898,895 | 819,637 / 921,808 | 921,808 | `township_totals_unreconciled` |
-| 150521 | 科尔沁左翼中旗 | 514,741 | 343,898 / 399,631 | 399,631 | `township_totals_unreconciled` |
-| 150522 | 科尔沁左翼后旗 | 379,237 | 301,280 / 321,438 | 321,438 | `township_totals_unreconciled` |
-| 150524 | 库伦旗 | 167,020 | 108,973 / 151,133 | 151,133 | `township_totals_unreconciled` |
-| 150525 | 奈曼旗 | 401,509 | 216,257 / 375,312 | 375,312 | `township_totals_unreconciled` |
-| 150526 | 扎鲁特旗 | 279,371 | 207,277 / 251,806 | 251,806 | `township_totals_unreconciled` |
-| 150602 | 东胜区 | 538,524 | 464,004 / 574,242 | 574,242 | `township_totals_unreconciled` |
-| 150603 | 康巴什区 | 44,020 | 0 / 118,796 | 118,796 | `township_totals_unreconciled` |
-| 150621 | 达拉特旗 | 322,101 | 67,454 / 328,593 | 328,593 | `township_totals_unreconciled` |
-| 150622 | 准格尔旗 | 356,501 | 141,753 / 359,184 | 359,184 | `township_totals_unreconciled` |
-| 150627 | 伊金霍洛旗 | 226,752 | 195,170 / 247,983 | 247,983 | `township_totals_unreconciled` |
-| 150702 | 海拉尔区 | 344,934 | 253,121 / 365,012 | 365,012 | `township_totals_unreconciled` |
-| 150721 | 阿荣旗 | 278,744 | 164,253 / 257,815 | 257,815 | `township_totals_unreconciled` |
-| 150722 | 莫力达瓦达斡尔族自治旗 | 276,912 | 103,878 / 228,822 | 228,822 | `township_totals_unreconciled` |
-| 150723 | 鄂伦春自治旗 | 223,752 | 69,153 / 174,023 | 174,023 | `township_totals_unreconciled` |
-| 150724 | 鄂温克族自治旗 | 134,979 | 90,474 / 141,102 | 141,102 | `township_totals_unreconciled` |
-| 150725 | 陈巴尔虎旗 | 58,244 | 55,172 / 50,556 | 50,556 | `township_totals_unreconciled` |
-| 150726 | 新巴尔虎左旗 | 40,258 | 30,074 / 37,007 | 37,007 | `township_totals_unreconciled` |
-| 150727 | 新巴尔虎右旗 | 35,801 | 28,757 / 38,358 | 38,358 | `township_totals_unreconciled` |
-| 150782 | 牙克石市 | 352,173 | 251,462 / 256,396 | 256,396 | `township_totals_unreconciled` |
-| 150783 | 扎兰屯市 | 366,323 | 290,418 / 318,933 | 318,933 | `township_totals_unreconciled` |
-| 150784 | 额尔古纳市 | 76,667 | 55,726 / 68,482 | 68,482 | `township_totals_unreconciled` |
-| 150802 | 临河区 | 541,721 | 505,400 / 582,206 | 582,206 | `township_totals_unreconciled` |
-| 150821 | 五原县 | 260,480 | 232,905 / 224,809 | 224,809 | `township_totals_unreconciled` |
-| 150822 | 磴口县 | 117,091 | 48,925 / 90,196 | 90,196 | `township_totals_unreconciled` |
-| 150823 | 乌拉特前旗 | 293,269 | 249,599 / 257,826 | 257,826 | `township_totals_unreconciled` |
-| 150824 | 乌拉特中旗 | 134,204 | 62,168 / 112,159 | 112,159 | `township_totals_unreconciled` |
-| 150825 | 乌拉特后旗 | 65,207 | 24,839 / 53,946 | 53,946 | `township_totals_unreconciled` |
-| 150826 | 杭锦后旗 | 257,943 | 241,666 / 217,573 | 217,573 | `township_totals_unreconciled` |
-| 150921 | 卓资县 | 136,965 | 111,514 / 85,648 | 85,648 | `township_totals_unreconciled` |
-| 150922 | 化德县 | 123,535 | 110,900 / 95,273 | 95,273 | `township_totals_unreconciled` |
-| 150923 | 商都县 | 234,417 | 212,362 / 173,926 | 173,926 | `township_totals_unreconciled` |
-| 150924 | 兴和县 | 220,067 | 141,681 / 167,881 | 167,881 | `township_totals_unreconciled` |
-| 150925 | 凉城县 | 185,954 | 101,806 / 119,061 | 119,061 | `township_totals_unreconciled` |
-| 150927 | 察哈尔右翼中旗 | 149,483 | 126,005 / 86,108 | 86,108 | `township_totals_unreconciled` |
-| 150928 | 察哈尔右翼后旗 | 150,174 | 126,952 / 103,599 | 103,599 | `township_totals_unreconciled` |
-| 150929 | 四子王旗 | 176,818 | 149,256 / 129,372 | 129,372 | `township_totals_unreconciled` |
-| 150981 | 丰镇市 | 245,608 | 228,632 / 195,229 | 195,229 | `township_totals_unreconciled` |
-| 152201 | 乌兰浩特市 | 327,081 | 266,289 / 356,035 | 356,035 | `township_totals_unreconciled` |
-| 152202 | 阿尔山市 | 68,311 | 44,774 / 32,301 | 32,301 | `township_totals_unreconciled` |
-| 152221 | 科尔沁右翼前旗 | 299,834 | 150,876 / 285,392 | 285,392 | `township_totals_unreconciled` |
-| 152222 | 科尔沁右翼中旗 | 251,461 | 190,009 / 207,380 | 207,380 | `township_totals_unreconciled` |
-| 152223 | 扎赉特旗 | 392,346 | 269,688 / 315,153 | 315,153 | `township_totals_unreconciled` |
-| 152224 | 突泉县 | 274,213 | 202,310 / 220,668 | 220,668 | `township_totals_unreconciled` |
-| 152502 | 锡林浩特市 | 245,886 | 235,485 / 349,953 | 349,953 | `township_totals_unreconciled` |
-| 152522 | 阿巴嘎旗 | 43,574 | 40,473 / 38,589 | 38,589 | `township_totals_unreconciled` |
-| 152523 | 苏尼特左旗 | 33,652 | 27,578 / 33,643 | 33,643 | `township_totals_unreconciled` |
-| 152524 | 苏尼特右旗 | 71,063 | 63,042 / 62,402 | 62,402 | `township_totals_unreconciled` |
-| 152525 | 东乌珠穆沁旗 | 93,962 | 78,402 / 94,076 | 94,076 | `township_totals_unreconciled` |
-| 152526 | 西乌珠穆沁旗 | 87,614 | 80,656 / 99,255 | 99,255 | `township_totals_unreconciled` |
-| 152528 | 镶黄旗 | 28,450 | 6,955 / 27,399 | 27,399 | `township_totals_unreconciled` |
-| 152529 | 正镶白旗 | 54,443 | 21,690 / 42,950 | 42,950 | `township_totals_unreconciled` |
-| 152530 | 正蓝旗 | 81,967 | 75,113 / 69,908 | 69,908 | `township_totals_unreconciled` |
-| 152531 | 多伦县 | 100,893 | 77,365 / 103,736 | 103,736 | `township_totals_unreconciled` |
-| 152921 | 阿拉善左旗 | 173,494 | 77,240 / 203,958 | 203,958 | `township_totals_unreconciled` |
-| 152922 | 阿拉善右旗 | 25,430 | 23,210 / 22,647 | 22,647 | `township_totals_unreconciled` |
-| 152923 | 额济纳旗 | 32,410 | 22,838 / 35,756 | 35,756 | `township_totals_unreconciled` |
 
 ## 辽宁（28）
 
@@ -396,7 +316,7 @@
 | 420882 | 京山市 | 636,776 | 448,588 / 544,843 | 544,843 | `township_totals_unreconciled` |
 | 420922 | 大悟县 | 614,902 | 578,148 / 486,153 | 486,153 | `township_totals_unreconciled` |
 | 421024 | 江陵县 | 331,344 | 281,286 / 300,409 | 300,409 | `township_totals_unreconciled` |
-| 421087 | 松滋市 | 765,911 | 765,911 / 847,021 | 654,762 | `township_totals_unreconciled` |
+| 421087 | 松滋市 | 765,911 | 765,911 / 847,021 | 654,762 | `township_contradicts_source` |
 | 421122 | 红安县 | 602,148 | 539,364 / 510,189 | 510,189 | `township_totals_unreconciled` |
 | 421126 | 蕲春县 | 727,805 | 722,951 / 792,101 | 792,101 | `township_totals_unreconciled` |
 | 422823 | 巴东县 | 420,840 | 384,363 / 395,376 | 395,376 | `township_totals_unreconciled` |
@@ -438,7 +358,7 @@
 | 450105 | 江南区 | 567,999 | 567,990 / 989,823 | 989,823 | `township_totals_unreconciled` |
 | 450107 | 西乡塘区 | 1,153,305 | 1,151,723 / 1,643,819 | 1,643,819 | `township_totals_unreconciled` |
 | 450108 | 良庆区 | 344,768 | 344,759 / 587,618 | 587,618 | `township_totals_unreconciled` |
-| 450110 | 武鸣区 | 544,478 | 547,218 / 683,826 | 683,826 | `township_totals_unreconciled` |
+| 450110 | 武鸣区 | 544,478 | 547,218 / 683,826 | 683,826 | `township_contradicts_source` |
 | 450204 | 柳南区 | 544,941 | 536,479 / 617,925 | 617,925 | `township_totals_unreconciled` |
 | 450205 | 柳北区 | 421,855 | 313,502 / 484,765 | 484,765 | `township_totals_unreconciled` |
 | 450323 | 灵川县 | 350,832 | 320,980 / 422,776 | 422,776 | `township_totals_unreconciled` |
@@ -451,28 +371,11 @@
 | 451102 | 八步区 | 613,461 | 491,216 / 655,994 | 655,994 | `township_totals_unreconciled` |
 | 451402 | 江州区 | 316,738 | 220,326 / 435,438 | 435,438 | `township_totals_unreconciled` |
 
-## 海南（18）
+## 海南（1）
 
 | 代码 | 县级单元 | 来源 C2010 | 乡镇小计 2010 / 2020 | 2020 七普 | 原因 |
 | --- | --- | ---: | --- | ---: | --- |
-| 460107 | 琼山区 | 479,958 | 239,918 / 655,553 | 655,553 | `township_totals_unreconciled` |
-| 460202 | 海棠区 | 68,878 | — | 113,481 | `township_totals_unreconciled` |
-| 460203 | 吉阳区 | 257,469 | — | 447,322 | `township_totals_unreconciled` |
-| 460204 | 天涯区 | 269,546 | — | 353,698 | `township_totals_unreconciled` |
-| 460205 | 崖州区 | 89,515 | — | 116,895 | `township_totals_unreconciled` |
-| 460301 | 西沙区 | 444 | — | 1,694 | `township_totals_unreconciled` |
 | 460302 | 南沙区 | — | — | 639 | `baseline_unavailable` |
-| 469002 | 琼海市 | 483,217 | 435,374 / 528,238 | 528,238 | `township_totals_unreconciled` |
-| 469005 | 文昌市 | 537,426 | 528,923 / 560,894 | 560,894 | `township_totals_unreconciled` |
-| 469006 | 万宁市 | 545,597 | 497,472 / 545,992 | 545,992 | `township_totals_unreconciled` |
-| 469007 | 东方市 | 408,309 | 344,057 / 444,458 | 444,458 | `township_totals_unreconciled` |
-| 469022 | 屯昌县 | 256,931 | 150,049 / 255,335 | 255,335 | `township_totals_unreconciled` |
-| 469023 | 澄迈县 | 467,161 | 362,897 / 497,953 | 497,953 | `township_totals_unreconciled` |
-| 469024 | 临高县 | 427,873 | 383,372 / 420,594 | 420,594 | `township_totals_unreconciled` |
-| 469025 | 白沙黎族自治县 | 167,918 | 79,015 / 164,699 | 164,699 | `township_totals_unreconciled` |
-| 469027 | 乐东黎族自治县 | 458,875 | 419,243 / 464,435 | 464,435 | `township_totals_unreconciled` |
-| 469029 | 保亭黎族苗族自治县 | 146,684 | 104,195 / 156,108 | 156,108 | `township_totals_unreconciled` |
-| 469030 | 琼中黎族苗族自治县 | 174,076 | 95,776 / 179,586 | 179,586 | `township_totals_unreconciled` |
 
 ## 重庆（17）
 
@@ -561,77 +464,6 @@
 | 513426 | 会东县 | 362,944 | 317,996 / 346,082 | 346,082 | `township_totals_unreconciled` |
 | 513435 | 甘洛县 | 195,100 | 192,415 / 205,991 | 205,991 | `township_totals_unreconciled` |
 
-## 贵州（66）
-
-| 代码 | 县级单元 | 来源 C2010 | 乡镇小计 2010 / 2020 | 2020 七普 | 原因 |
-| --- | --- | ---: | --- | ---: | --- |
-| 520102 | 南明区 | 829,326 | 475,347 / 1,047,792 | 1,047,792 | `township_totals_unreconciled` |
-| 520103 | 云岩区 | 956,906 | 546,401 / 1,056,819 | 1,056,819 | `township_totals_unreconciled` |
-| 520111 | 花溪区 | 607,051 | 388,331 / 966,276 | 966,276 | `township_totals_unreconciled` |
-| 520112 | 乌当区 | 209,715 | 166,289 / 336,363 | 336,363 | `township_totals_unreconciled` |
-| 520113 | 白云区 | 264,496 | 199,564 / 456,250 | 456,250 | `township_totals_unreconciled` |
-| 520115 | 观山湖区 | 183,704 | 82,728 / 642,634 | 642,634 | `township_totals_unreconciled` |
-| 520121 | 开阳县 | 358,248 | 265,292 / 343,871 | 343,871 | `township_totals_unreconciled` |
-| 520122 | 息烽县 | 212,897 | 152,340 / 219,835 | 219,835 | `township_totals_unreconciled` |
-| 520201 | 钟山区 | 584,223 | 267,168 / 674,249 | 674,249 | `township_totals_unreconciled` |
-| 520203 | 六枝特区 | 495,162 | 317,103 / 536,873 | 536,873 | `township_totals_unreconciled` |
-| 520221 | 水城区 | 736,602 | 644,987 / 746,407 | 746,407 | `township_totals_unreconciled` |
-| 520281 | 盘州市 | 1,035,345 | 690,337 / 1,074,073 | 1,074,073 | `township_totals_unreconciled` |
-| 520302 | 红花岗区 | 819,241 | 690,497 / 971,337 | 971,337 | `township_totals_unreconciled` |
-| 520304 | 播州区 | 671,842 | 544,652 / 761,491 | 761,491 | `township_totals_unreconciled` |
-| 520322 | 桐梓县 | 521,840 | 384,435 / 529,471 | 529,471 | `township_totals_unreconciled` |
-| 520324 | 正安县 | 389,634 | 342,259 / 396,159 | 396,159 | `township_totals_unreconciled` |
-| 520326 | 务川仡佬族苗族自治县 | 321,657 | 245,549 / 308,466 | 308,466 | `township_totals_unreconciled` |
-| 520329 | 余庆县 | 234,739 | 167,695 / 223,952 | 223,952 | `township_totals_unreconciled` |
-| 520330 | 习水县 | 523,180 | 383,577 / 584,947 | 584,947 | `township_totals_unreconciled` |
-| 520403 | 平坝区 | 297,990 | 236,470 / 347,060 | 347,060 | `township_totals_unreconciled` |
-| 520422 | 普定县 | 378,452 | 267,452 / 376,285 | 376,285 | `township_totals_unreconciled` |
-| 520423 | 镇宁布依族苗族自治县 | 284,063 | 202,806 / 299,696 | 299,696 | `township_totals_unreconciled` |
-| 520424 | 关岭布依族苗族自治县 | 301,363 | 248,128 / 283,497 | 283,497 | `township_totals_unreconciled` |
-| 520425 | 紫云苗族布依族自治县 | 270,345 | 215,103 / 293,651 | 293,651 | `township_totals_unreconciled` |
-| 520502 | 七星关区 | 1,137,383 | 829,336 / 1,305,066 | 1,305,066 | `township_totals_unreconciled` |
-| 520521 | 大方县 | 776,324 | 585,024 / 857,578 | 857,578 | `township_totals_unreconciled` |
-| 520522 | 黔西市 | 695,947 | 531,544 / 732,008 | 732,008 | `township_totals_unreconciled` |
-| 520523 | 金沙县 | 560,575 | 384,298 / 544,033 | 544,033 | `township_totals_unreconciled` |
-| 520524 | 织金县 | 784,119 | 629,868 / 815,661 | 815,661 | `township_totals_unreconciled` |
-| 520525 | 纳雍县 | 670,272 | 561,107 / 716,703 | 716,703 | `township_totals_unreconciled` |
-| 520526 | 威宁彝族回族苗族自治县 | 1,263,521 | 1,010,644 / 1,280,116 | 1,280,116 | `township_totals_unreconciled` |
-| 520527 | 赫章县 | 649,357 | 557,069 / 648,471 | 648,471 | `township_totals_unreconciled` |
-| 520602 | 碧江区 | 295,092 | 185,821 / 442,076 | 442,076 | `township_totals_unreconciled` |
-| 520603 | 万山区 | 114,396 | 64,629 / 160,624 | 160,624 | `township_totals_unreconciled` |
-| 520621 | 江口县 | 172,761 | 121,809 / 184,764 | 184,764 | `township_totals_unreconciled` |
-| 520622 | 玉屏侗族自治县 | 118,525 | 52,502 / 150,457 | 150,457 | `township_totals_unreconciled` |
-| 520623 | 石阡县 | 304,387 | 247,415 / 297,086 | 297,086 | `township_totals_unreconciled` |
-| 520624 | 思南县 | 499,336 | 365,129 / 457,745 | 457,745 | `township_totals_unreconciled` |
-| 520625 | 印江土家族苗族自治县 | 284,220 | 174,308 / 294,490 | 294,490 | `township_totals_unreconciled` |
-| 520626 | 德江县 | 367,920 | 291,051 / 393,596 | 393,596 | `township_totals_unreconciled` |
-| 522301 | 兴义市 | 783,120 | 700,486 / 1,004,132 | 1,004,132 | `township_totals_unreconciled` |
-| 522302 | 兴仁市 | 417,919 | 349,730 / 425,770 | 425,770 | `township_totals_unreconciled` |
-| 522323 | 普安县 | 254,247 | 178,022 / 242,958 | 242,958 | `township_totals_unreconciled` |
-| 522324 | 晴隆县 | 246,809 | 191,351 / 234,162 | 234,162 | `township_totals_unreconciled` |
-| 522325 | 贞丰县 | 303,883 | 176,124 / 307,313 | 307,313 | `township_totals_unreconciled` |
-| 522326 | 望谟县 | 251,966 | 208,869 / 235,243 | 235,243 | `township_totals_unreconciled` |
-| 522327 | 册亨县 | 190,413 | 156,163 / 189,709 | 189,709 | `township_totals_unreconciled` |
-| 522328 | 安龙县 | 356,255 | 206,403 / 375,825 | 375,825 | `township_totals_unreconciled` |
-| 522601 | 凯里市 | 522,622 | 393,155 / 709,057 | 709,057 | `township_totals_unreconciled` |
-| 522624 | 三穗县 | 155,735 | 96,817 / 162,798 | 162,798 | `township_totals_unreconciled` |
-| 522626 | 岑巩县 | 162,444 | 124,183 / 168,441 | 168,441 | `township_totals_unreconciled` |
-| 522629 | 剑河县 | 180,624 | 141,344 / 188,507 | 188,507 | `township_totals_unreconciled` |
-| 522630 | 台江县 | 112,319 | 72,739 / 122,861 | 122,861 | `township_totals_unreconciled` |
-| 522631 | 黎平县 | 391,047 | 328,725 / 412,813 | 412,813 | `township_totals_unreconciled` |
-| 522632 | 榕江县 | 286,322 | 216,224 / 297,572 | 297,572 | `township_totals_unreconciled` |
-| 522635 | 麻江县 | 124,030 | 80,883 / 131,081 | 131,081 | `township_totals_unreconciled` |
-| 522701 | 都匀市 | 443,721 | 222,319 / 529,688 | 529,688 | `township_totals_unreconciled` |
-| 522702 | 福泉市 | 283,904 | 170,090 / 297,899 | 297,899 | `township_totals_unreconciled` |
-| 522723 | 贵定县 | 231,118 | 107,112 / 250,146 | 250,146 | `township_totals_unreconciled` |
-| 522725 | 瓮安县 | 380,318 | 291,061 / 395,536 | 395,536 | `township_totals_unreconciled` |
-| 522726 | 独山县 | 265,212 | 185,167 / 264,266 | 264,266 | `township_totals_unreconciled` |
-| 522727 | 平塘县 | 228,560 | 146,954 / 234,417 | 234,417 | `township_totals_unreconciled` |
-| 522728 | 罗甸县 | 257,236 | 182,370 / 257,551 | 257,551 | `township_totals_unreconciled` |
-| 522730 | 龙里县 | 180,865 | 51,971 / 236,221 | 236,221 | `township_totals_unreconciled` |
-| 522731 | 惠水县 | 342,647 | 287,138 / 395,878 | 395,878 | `township_totals_unreconciled` |
-| 522732 | 三都水族自治县 | 283,139 | 240,236 / 276,347 | 276,347 | `township_totals_unreconciled` |
-
 ## 云南（35）
 
 | 代码 | 县级单元 | 来源 C2010 | 乡镇小计 2010 / 2020 | 2020 七普 | 原因 |
@@ -680,7 +512,7 @@
 | 540234 | 吉隆县 | 14,972 | 10,925 / 17,536 | 17,536 | `township_totals_unreconciled` |
 | 540402 | 巴宜区 | 54,702 | 15,592 / 84,254 | 84,254 | `township_totals_unreconciled` |
 | 540522 | 贡嘎县 | 45,708 | 38,200 / 53,701 | 53,701 | `township_totals_unreconciled` |
-| 540630 | 双湖县 | 10,500 | 11,999 / 10,881 | 10,881 | `township_totals_unreconciled` |
+| 540630 | 双湖县 | 10,500 | 11,999 / 10,881 | 10,881 | `township_contradicts_source` |
 | 542522 | 札达县 | 6,883 | 5,955 / 8,454 | 8,454 | `township_totals_unreconciled` |
 
 ## 陕西（19）
@@ -691,7 +523,7 @@
 | 610113 | 雁塔区 | 1,178,529 | 1,051,325 / 2,046,737 | 2,046,737 | `township_totals_unreconciled` |
 | 610117 | 高陵区 | 333,477 | 201,172 / 441,814 | 441,814 | `township_totals_unreconciled` |
 | 610304 | 陈仓区 | 595,075 | 435,301 / 479,179 | 479,179 | `township_totals_unreconciled` |
-| 610428 | 长武县 | 167,570 | 169,860 / 148,404 | 148,404 | `township_totals_unreconciled` |
+| 610428 | 长武县 | 167,570 | 169,860 / 148,404 | 148,404 | `township_contradicts_source` |
 | 610502 | 临渭区 | 877,142 | 817,866 / 920,044 | 920,044 | `township_totals_unreconciled` |
 | 610523 | 大荔县 | 693,392 | 569,299 / 592,888 | 592,888 | `township_totals_unreconciled` |
 | 610526 | 蒲城县 | 743,000 | 592,931 / 662,603 | 662,603 | `township_totals_unreconciled` |
@@ -738,51 +570,12 @@
 | 640323 | 盐池县 | 146,560 | 69,134 / 159,209 | 159,209 | `township_totals_unreconciled` |
 | 640402 | 原州区 | 411,854 | 184,541 / 471,329 | 471,329 | `township_totals_unreconciled` |
 
-## 新疆（44）
+## 新疆（5）
 
 | 代码 | 县级单元 | 来源 C2010 | 乡镇小计 2010 / 2020 | 2020 七普 | 原因 |
 | --- | --- | ---: | --- | ---: | --- |
-| 650102 | 天山区 | 696,277 | 551,317 / 652,792 | 652,792 | `township_totals_unreconciled` |
-| 650103 | 沙依巴克区 | 664,716 | 500,153 / 799,539 | 799,539 | `township_totals_unreconciled` |
-| 650104 | 新市区 | 686,132 | 441,490 / 1,011,440 | 1,011,440 | `township_totals_unreconciled` |
-| 650105 | 水磨沟区 | 390,943 | 227,412 / 549,576 | 549,576 | `township_totals_unreconciled` |
-| 650106 | 头屯河区 | 247,806 | 240,748 / 419,022 | 419,022 | `township_totals_unreconciled` |
-| 650109 | 米东区 | 333,676 | 319,565 / 512,870 | 512,870 | `township_totals_unreconciled` |
-| 650203 | 克拉玛依区 | 235,025 | 154,979 / 337,188 | 337,188 | `township_totals_unreconciled` |
-| 650502 | 伊州区 | 472,175 | 469,705 / 569,388 | 569,388 | `township_totals_unreconciled` |
-| 650521 | 巴里坤哈萨克自治县 | 75,442 | 76,834 / 65,531 | 65,531 | `township_totals_unreconciled` |
-| 650522 | 伊吾县 | 24,783 | 25,861 / 38,464 | 38,464 | `township_totals_unreconciled` |
-| 652301 | 昌吉市 | 426,253 | 412,572 / 607,441 | 607,441 | `township_totals_unreconciled` |
-| 652701 | 博乐市 | 173,495 | 148,604 / 246,706 | 246,706 | `township_totals_unreconciled` |
-| 652702 | 阿拉山口市 | 8,525 | 0 / 11,097 | 11,097 | `township_totals_unreconciled` |
-| 652722 | 精河县 | 141,593 | 98,125 / 125,968 | 125,968 | `township_totals_unreconciled` |
-| 652801 | 库尔勒市 | 519,080 | 341,052 / 779,352 | 779,352 | `township_totals_unreconciled` |
-| 652825 | 且末县 | 62,345 | 56,112 / 69,236 | 69,236 | `township_totals_unreconciled` |
-| 652827 | 和静县 | 136,967 | 136,007 / 147,859 | 147,859 | `township_totals_unreconciled` |
-| 652901 | 阿克苏市 | 496,665 | 494,616 / 715,319 | 715,319 | `township_totals_unreconciled` |
-| 652922 | 温宿县 | 207,908 | 204,619 / 266,002 | 266,002 | `township_totals_unreconciled` |
-| 652924 | 沙雅县 | 257,502 | 214,351 / 278,516 | 278,516 | `township_totals_unreconciled` |
-| 653022 | 阿克陶县 | 199,065 | 195,523 / 226,005 | 226,005 | `township_totals_unreconciled` |
-| 653101 | 喀什市 | 584,035 | 246,572 / 782,662 | 782,662 | `township_totals_unreconciled` |
-| 653124 | 泽普县 | 206,936 | 178,210 / 214,543 | 214,543 | `township_totals_unreconciled` |
-| 653125 | 莎车县 | 762,385 | 702,860 / 860,800 | 860,800 | `township_totals_unreconciled` |
-| 653126 | 叶城县 | 454,328 | 453,903 / 525,436 | 525,436 | `township_totals_unreconciled` |
-| 653127 | 麦盖提县 | 222,898 | 222,576 / 224,154 | 224,154 | `township_totals_unreconciled` |
-| 653223 | 皮山县 | 235,683 | 232,582 / 281,573 | 281,573 | `township_totals_unreconciled` |
-| 653226 | 于田县 | 249,899 | 245,830 / 257,038 | 257,038 | `township_totals_unreconciled` |
-| 653227 | 民丰县 | 33,932 | 31,424 / 42,649 | 42,649 | `township_totals_unreconciled` |
-| 654002 | 伊宁市 | 515,082 | 526,954 / 778,047 | 778,047 | `township_totals_unreconciled` |
-| 654004 | 霍尔果斯市 | 56,669 | 52,742 / 71,466 | 71,466 | `township_totals_unreconciled` |
-| 654022 | 察布查尔锡伯自治县 | 162,295 | 150,423 / 157,764 | 157,764 | `township_totals_unreconciled` |
-| 654023 | 霍城县 | 238,483 | 235,875 / 243,303 | 243,303 | `township_totals_unreconciled` |
-| 654201 | 塔城市 | 161,037 | 152,423 / 158,098 | 158,098 | `township_totals_unreconciled` |
-| 654202 | 乌苏市 | 298,560 | 244,001 / 262,906 | 262,906 | `township_totals_unreconciled` |
-| 654301 | 阿勒泰市 | 190,064 | 186,958 / 221,454 | 221,454 | `township_totals_unreconciled` |
-| 654322 | 富蕴县 | 87,886 | 76,809 / 99,748 | 99,748 | `township_totals_unreconciled` |
-| 654325 | 青河县 | 58,858 | 49,028 / 61,680 | 61,680 | `township_totals_unreconciled` |
-| 659002 | 阿拉尔市 | 243,066 | 230,436 / 328,241 | 328,241 | `township_totals_unreconciled` |
-| 659003 | 图木舒克市 | 200,193 | 200,515 / 263,245 | 263,245 | `township_totals_unreconciled` |
-| 659006 | 铁门关市 | 85,217 | 86,177 / 104,746 | 104,746 | `township_totals_unreconciled` |
-| 659008 | 可克达拉市 | 74,986 | 49,828 / 69,524 | 69,524 | `township_totals_unreconciled` |
-| 659009 | 昆玉市 | 36,399 | 32,301 / 63,487 | 63,487 | `township_totals_unreconciled` |
-| 659010 | 胡杨河市 | 26,767 | 10,758 / 29,891 | 29,891 | `township_totals_unreconciled` |
+| 650521 | 巴里坤哈萨克自治县 | 75,442 | 76,834 / 65,531 | 65,531 | `township_contradicts_source` |
+| 650522 | 伊吾县 | 24,783 | 25,861 / 38,464 | 38,464 | `township_contradicts_source` |
+| 654002 | 伊宁市 | 515,082 | 526,954 / 778,047 | 778,047 | `township_contradicts_source` |
+| 659003 | 图木舒克市 | 200,193 | 200,515 / 263,245 | 263,245 | `township_contradicts_source` |
+| 659006 | 铁门关市 | 85,217 | 86,177 / 104,746 | 104,746 | `township_contradicts_source` |

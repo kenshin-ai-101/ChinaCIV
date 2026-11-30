@@ -1496,6 +1496,16 @@
     "https://www.xiongan.gov.cn/2021-05/20/c_1211164212.htm",
     "https://stats.tj.gov.cn/ztzl_52045/wqhg/rkpchg/zk/html/fu0101.pdf"
   ],
+  "retrocast_unreconciled_provinces": {
+    "provinces": [
+      "15",
+      "46",
+      "52",
+      "65"
+    ],
+    "decided": "2026-11-30 项目主人拍板",
+    "note": "内蒙古、海南、贵州、新疆有 2020 乡镇表，但大量县的乡镇 2010 数不全而无法核平。retrocast 口径下这些县照用 City Population 回溯 C2010 并标 source_retrocast_unverified；乡镇小计与来源数矛盾的县（township_contradicts_source）仍留空。"
+  },
   "controls": {
     "11": [
       19612368,
