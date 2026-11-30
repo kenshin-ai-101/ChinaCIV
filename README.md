@@ -61,11 +61,21 @@ npm run dev
 
 未接入七普的县保留几何记录，人口字段为 `null`。京津冀有 5 个交片缺少有效人口像元，涉及滨海新区、黄骅市、滦南县和乐亭县。各县总人口按本县有观测的交片分配。原始县界局部重叠，单格原始面积比例之和最高为 1.0179。需要格内相对面积时使用 `share_of_mapped_hex`。[覆盖报告](pipeline/data_products/m2/coverage.json)
 
-在完成 M1 数据构建后，运行以下命令可重建交叉表并验证逐县人口守恒。
+### 京津冀十年人口增速（2010—2020）
+
+十年增速 = (七普 − 六普) ÷ 六普，两期都是常住人口，按 2020 年县级区划比较。京津冀合计从 104,404,802 人增至 110,369,339 人，增长 5.71%。其中北京增长 11.63%，天津增长 7.17%，河北增长 3.84%。
+
+六普来源分三类：北京取自行政区划网按 2020 区划回溯的县级表，天津取自天津六普公报，河北取自 City Population 回溯的分县表。原件、SHA-256 和区划对齐说明都在 [`data_seed/census6_county/`](pipeline/data_seed/census6_county/manifest.json)。河北县级回溯数需要先经过核对，满足任一条件即可：乡镇两期小计与县级数完全相同，或当地七普公报给出的两期人数与种子一致。177 个区县可计算增速，覆盖 2020 年常住人口的 89.0%。另有 22 个河北区县因乡镇 2010 数不全或公报范围不同而留空，它们仍计入三地合计。逐县原因见 [增速口径与缺失清单](docs/m2_pop_growth.md)。
+
+[县级增速表](pipeline/data_products/m2/jingjinji_county_growth.parquet) 列出两期人数、`comparison_basis`、`missing_reason` 和 `pop_growth`。格网人口表新增 `pop_growth` 与 `growth_missing_pieces` 两列：格内增速是各县增速按交片七普人数加权的平均值，只要有一个交片缺少增速，该格就留空。前端"十年人口增速"视角只显示完全位于京津冀内的 242 格。
+
+在完成 M1 数据构建后，运行以下命令可重建交叉表与增速，验证逐县人口守恒，并把增速视角发布到前端。
 
 ```bash
 cd pipeline
 uv run python -m chinaciv_etl.fetch_counties
+uv run python -m chinaciv_etl.seed_census6 --check   # 从归档原件逐字节重建六普种子
 uv run python -m chinaciv_etl.build_census7
+uv run python -m chinaciv_etl.build_all              # 读取 M2 产物，写入 pop_growth 视角
 uv run python -m unittest discover -s tests
 ```

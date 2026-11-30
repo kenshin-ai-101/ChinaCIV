@@ -10,6 +10,7 @@ import polars as pl
 import pyproj
 
 from .grid.hex_grid import CRS_CHINA, UNIFIED_MUNICIPALITIES, build_hex_grid_and_crosswalk, grid_input_digest
+from .pop_growth import published_hex_rates
 from .manifest import SOURCES_M1
 from .provinces_seed import HISTORICAL_CAPITALS, PROVINCE_BY_ADCODE, PROVINCES_34, TAIWAN_CITIES_SEED
 from .spatial.geo_layers import build_vector_art_layers, sample_etopo, sample_landcover, sample_worldpop
@@ -311,8 +312,18 @@ def run_build():
         "builtup": [None if np.isnan(v) else round(float(v), 4) for v in hex_df["lc_developed"].to_numpy()],
     }
 
+    rates = published_hex_rates(PIPELINE_ROOT / "data_products/m2", grid_meta["input_digest"], hex_df["hex_id"])
+    specs = list(LENS_SPECS_M1)
+    if rates is not None:
+        lens_arrays["pop_growth"] = rates
+        specs.append((
+            "pop_growth", "京津冀十年人口增速", "Beijing–Tianjin–Hebei Population Growth",
+            "people", "%", "pct_signed", "pop_growth", "neutral", "census7_county",
+            "2010—2020 年两次普查间的常住人口总增长率。按七普交片人数加权显示县域增速；覆盖不全的格子留空。",
+            "linear", (-0.2, 0.25), "county",
+        ))
     lenses_meta = []
-    for spec in LENS_SPECS_M1:
+    for spec in specs:
         lid, name, name_en, grp, unit, fmt, ramp, higher_is, src_id, desc, scale, domain, gran = spec
         valid = [v for v in lens_arrays[lid] if v is not None and not math.isnan(v)]
         arr = np.array(valid, dtype=np.float64) if valid else np.array([0.0])
@@ -495,6 +506,15 @@ def run_build():
             for s in SOURCES_M1
         ],
     }
+
+    if rates is not None:
+        meta_json["sources"].append({
+            "id": "census7_county", "category": "people", "title": "京津冀六普、七普分县常住人口",
+            "title_en": "2010 and 2020 County Census Populations",
+            "publisher": "国家及地方统计局 · 行政区划网 · City Population",
+            "homepage": "https://www.stats.gov.cn/sj/pcsj/rkpc/",
+            "vintage": "2010 / 2020", "used_for": "京津冀十年常住人口增速", "files_count": 2,
+        })
 
     def write_compact_json(name: str, payload: object):
         path = WEB_DATA_DIR / name

@@ -5,6 +5,7 @@ import {
   Map as MapIcon,
   Mountain,
   Trees,
+  TrendingUp,
   Users,
   Wheat,
   X,
@@ -256,6 +257,13 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world }) => {
           <Users className="w-3.5 h-3.5" />
           <span>{L('人口密度', 'Density')}</span>
         </button>
+
+        {lensById.has('pop_growth') && (
+          <button onClick={() => setLens('pop_growth')} className={`dock-btn ${activeLensId === 'pop_growth' ? 'active' : ''}`}>
+            <TrendingUp className="w-3.5 h-3.5" />
+            <span>{L('十年人口增速', '10-Year Growth')}</span>
+          </button>
+        )}
 
         <button onClick={() => setLens('elevation')} className={`dock-btn ${activeLensId === 'elevation' ? 'active' : ''}`}>
           <Layers className="w-3.5 h-3.5" />

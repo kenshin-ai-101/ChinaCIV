@@ -40,9 +40,11 @@ TypeScript 类型检查、Vite 生产构建和产物回归检查通过。在 160
 
 七普种子表已覆盖 2020 年 11 月 1 日零时京津冀全部 199 个县级单元。北京 16 区合计 21,893,095 人，天津 16 区合计 13,866,009 人，均取自当地统计局公报。河北 167 个县级单元合计 74,610,235 人，取自 City Population 依据国家和地方统计资料整理的分县表，其中开发区和管理区人口归入相应区县。全部县级代码与中文名称均和县界匹配，河北分县加总与来源表的 11 个地市小计逐一相符。三地总数分别与国家统计局七普公报一致。[北京公报](https://tjj.beijing.gov.cn/zt/bjsdqcqgrkpc/qrpbjjd/202105/P020210519368891545195.pdf) · [天津公报](https://stats.tj.gov.cn/ztzl_52045/wqhg/rkpchg/zk/html/fu0102.pdf) · [河北分县表](https://www.citypopulation.de/en/china/hebei/admin/) · [国家统计局分地区人口](https://www.stats.gov.cn/zt_18555/zdtjgz/zgrkpc/dqcrkpc/ggl/202302/t20230215_1903999.html) · [种子来源清单](../pipeline/data_seed/census7_county/manifest.json)
 
-大陆 31 省市的 2,844 个县级单元全部落格，产生 37,186 条有面积的县格交集，关联 18,257 个 M1 格。无下辖县的东莞、中山、儋州、嘉峪关在报告中单列。其余 2,645 个县级单元的七普人口待补。十年增速、老龄化率、学历和城镇化率也待接入。[县域格网交叉表](../pipeline/data_products/m2/hex_county_crosswalk.parquet) · [覆盖报告](../pipeline/data_products/m2/coverage.json)
+大陆 31 省市的 2,844 个县级单元全部落格，产生 37,186 条有面积的县格交集，关联 18,257 个 M1 格。无下辖县的东莞、中山、儋州、嘉峪关在报告中单列。其余 2,645 个县级单元的七普人口待补。老龄化率、学历和城镇化率待接入；京津冀十年增速已接入，见下文。[县域格网交叉表](../pipeline/data_products/m2/hex_county_crosswalk.parquet) · [覆盖报告](../pipeline/data_products/m2/coverage.json)
 
 京津冀有 1,317 个县格交片，共涉及 473 格。逐县按 WorldPop 权重分配后，199 个县级单元各自回加与种子表相符，全区格网合计 110,369,339 人。61 格横跨京津冀内部省级边界，同一行分别列出三地贡献。127 格与区外县界相交，仅计入区内贡献。5 个交片没有有效人口像元，涉及 3 格，其中 2 格的区域人口留空。交叉表、区域人口表及覆盖报告连续两次重建的 SHA-256 均一致。[京津冀格网人口表](../pipeline/data_products/m2/jingjinji_hex_population.parquet) · [字段与重建命令](../README.md#m2--七普分县人口与县域格网)
+
+2026-11-30，京津冀 2010—2020 年人口增速接入 M2 构建。六普三地合计 104,404,802 人，七普合计 110,369,339 人，十年增长 5.71%。北京增长 11.63%，天津增长 7.17%，河北增长 3.84%。河北 11 个地市的两期小计均与控制数相符。177 个区县可比，覆盖 2020 年人口的 89.0%。另有 22 个河北区县留空：19 个县的乡镇 2010 数不全，3 个县的当地公报范围与种子不同。六普来源原件已归档在 `pipeline/data_seed/census6_county/sources/`，可逐字节重建种子表。格网 348 格有增速，前端发布完全位于区内的 242 格。连续两次执行 `build_census7` 和 `build_all` 后，M2 产物与五份前端 JSON 的 SHA-256 均一致。[增速口径与缺失清单](m2_pop_growth.md) · [县级增速表](../pipeline/data_products/m2/jingjinji_county_growth.parquet)
 
 **后续工作**
 

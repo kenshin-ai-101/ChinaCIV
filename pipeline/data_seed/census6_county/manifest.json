@@ -1,0 +1,284 @@
+{
+  "census_at": "2010-11-01T00:00:00+08:00",
+  "csv_sha256": "4e8a857a47e768f7782f25d9d165ef7c2d46d0b3830ade1cc70c80aed7ec09eb",
+  "sources": {
+    "beijing": {
+      "url": "https://www.xzqh.org/show/world/asia/1001-11.htm",
+      "file": "sources/beijing_xzqh_1001-11.htm",
+      "sha256": "db6cce2d683337fe6b940794b9c259eb003c43da5eca92fd5dfb5952ad2c91e1",
+      "scope": "行政区划网 www.XZQH.org，keating 整理。县级以上行政区划表按 2020 区划列 C2010。东城含崇文、西城含宣武；密云、延庆由县改区。"
+    },
+    "tianjin": {
+      "url": "https://www.stats.gov.cn/sj/tjgb/rkpcgb/dfrkpcgb/202302/t20230206_1902083.html",
+      "file": "sources/tianjin_census6_bulletin.html",
+      "sha256": "b71d73753b1916534027dac526f1ff1dac028545e04a73a8b34287ede169c004",
+      "scope": "天津市统计局六普公报第六节分地区常住人口（初步汇总数），与天津七普第二号公报的六普比较口径配对。宁河县、静海县、蓟县分别对应宁河区、静海区、蓟州区。"
+    },
+    "hebei": {
+      "url": "https://www.citypopulation.de/en/china/hebei/admin/",
+      "file": "sources/hebei_citypopulation_admin.html",
+      "sha256": "d914b95b09136d0b7f991a2cf317df1e437510bb232466574895328916bba6f9",
+      "scope": "City Population 据国家和地方普查资料整理。保留来源表 C2010 县数作汇总核对；以下乡镇表按七普归属收录两期人口，分别加总有数的乡镇、街道和功能区。两期小计均与对应县总数核平才计算增速。 如当地七普公报明确对照的两期人数均与种子相符，可直接采用其比较口径；公报不含部分功能区时保留范围差异。",
+      "township_tables": {
+        "1301": {
+          "url": "https://www.citypopulation.de/en/china/townships/shijiazhuang/admin/",
+          "file": "sources/townships/1301_shijiazhuang.html",
+          "sha256": "809dd232ec72ce31731ddbd87b5a75d121f44785ad90889352b9d48f4ac863b3"
+        },
+        "1302": {
+          "url": "https://www.citypopulation.de/en/china/townships/tangshan/admin/",
+          "file": "sources/townships/1302_tangshan.html",
+          "sha256": "e2bd8b51f0fd9f597bdeb23d073934190d0c8ff90f1b417549a0c27f0aabfc72"
+        },
+        "1303": {
+          "url": "https://www.citypopulation.de/en/china/townships/qinhuangdao/admin/",
+          "file": "sources/townships/1303_qinhuangdao.html",
+          "sha256": "4912dedc972c2bd28649d71fee8e55f1ca424fbff89620758710e2b9be30e5e2"
+        },
+        "1304": {
+          "url": "https://www.citypopulation.de/en/china/townships/handan/admin/",
+          "file": "sources/townships/1304_handan.html",
+          "sha256": "964a2d4870f1b3b0e04fe5826507d312f56971f2c8f1778588ac052d1f252388"
+        },
+        "1305": {
+          "url": "https://www.citypopulation.de/en/china/townships/xingtai/admin/",
+          "file": "sources/townships/1305_xingtai.html",
+          "sha256": "4cc9c61081455fd54fa04bbbc65217d75e807567435b9111e72e3a867bca26ac"
+        },
+        "1306": {
+          "url": "https://www.citypopulation.de/en/china/townships/baoding/admin/",
+          "file": "sources/townships/1306_baoding.html",
+          "sha256": "88da5d5a323c9a3c97ac29820e66bb475cea4128eb4fce3158cc8b7a79ff43bf"
+        },
+        "1307": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhangjiakou/admin/",
+          "file": "sources/townships/1307_zhangjiakou.html",
+          "sha256": "828e931dcdccfe4f5442d7b9ad04b8ea2ccdf0b6cc910b0ba080e59c8a907904"
+        },
+        "1308": {
+          "url": "https://www.citypopulation.de/en/china/townships/chengde/admin/",
+          "file": "sources/townships/1308_chengde.html",
+          "sha256": "2e31d6315f1798697b63c47d6e48f27f8ac07841bd860cb0baba47ee327024d4"
+        },
+        "1309": {
+          "url": "https://www.citypopulation.de/en/china/townships/cangzhou/admin/",
+          "file": "sources/townships/1309_cangzhou.html",
+          "sha256": "a57a21045c915563cdaf5460853cf7903c6c41bacefd50bcb6b09000fad861cd"
+        },
+        "1310": {
+          "url": "https://www.citypopulation.de/en/china/townships/langfang/admin/",
+          "file": "sources/townships/1310_langfang.html",
+          "sha256": "e65b8ce8e37016e57f192f52443d9c11581cb3828d5aa8814384a9f7b26dab50"
+        },
+        "1311": {
+          "url": "https://www.citypopulation.de/en/china/townships/hengshui/admin/",
+          "file": "sources/townships/1311_hengshui.html",
+          "sha256": "5fd9ed6834a59ec4cd3f18cd19424ee2b1f0221675dd83cc77f3a0240596251f"
+        }
+      }
+    }
+  },
+  "controls_notes": "各级控制值顺序为六普、七普。京津按直辖市，河北按分县整理表含开发区的 11 地市；石家庄含辛集，保定含定州及雄安。河北采用七普公报回溯数 71854210，与六普初步公报相差 8 人；天津采用两份地方公报共用的 12938224，六普国家年鉴详表为 12938693。",
+  "control_urls": [
+    "https://www.stats.gov.cn/sj/pcsj/rkpc/6rp/html/A0101a.htm",
+    "https://www.stats.gov.cn/sj/zxfb/202303/t20230301_1919255.html",
+    "https://www.xiongan.gov.cn/2021-05/20/c_1211164212.htm",
+    "https://stats.tj.gov.cn/ztzl_52045/wqhg/rkpchg/zk/html/fu0101.pdf"
+  ],
+  "controls": {
+    "11": [
+      19612368,
+      21893095
+    ],
+    "12": [
+      12938224,
+      13866009
+    ],
+    "13": [
+      71854210,
+      74610235
+    ],
+    "1301": [
+      10163788,
+      11235086
+    ],
+    "1302": [
+      7577289,
+      7717983
+    ],
+    "1303": [
+      2987605,
+      3136879
+    ],
+    "1304": [
+      9174683,
+      9413990
+    ],
+    "1305": [
+      7104103,
+      7111106
+    ],
+    "1306": [
+      11273644,
+      11544036
+    ],
+    "1307": [
+      4345485,
+      4118908
+    ],
+    "1308": [
+      3473201,
+      3354444
+    ],
+    "1309": [
+      7054800,
+      7300783
+    ],
+    "1310": [
+      4358839,
+      5464087
+    ],
+    "1311": [
+      4340773,
+      4212933
+    ]
+  },
+  "county_bulletins": {
+    "130204": {
+      "title": "古冶区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/15174.html",
+      "file": "sources/bulletins/130204.html",
+      "residents_2010": 358461,
+      "residents_2020": 317932,
+      "sha256": "5c75e14d6f0d3aade7a0baea2f004f7f3b5b5d73c1dbd5c25646a5118c044ac9"
+    },
+    "130208": {
+      "title": "丰润区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tangshan.huanbohainews.com.cn/2021-06/25/content_50031062.html",
+      "file": "sources/bulletins/130208.html",
+      "residents_2010": 786132,
+      "residents_2020": 800740,
+      "sha256": "ce111903aa121bdc787f04ff939110c97dfdc81402335b5b453a9b893dd4d177"
+    },
+    "130225": {
+      "title": "乐亭县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://m.thepaper.cn/baijiahao_13352425",
+      "file": "sources/bulletins/130225.html",
+      "residents_2010": null,
+      "residents_2020": 389198,
+      "sha256": "43c283d90930b7684226cf98826199db997d0c962b70594a1a840ee7a0ba7cc6"
+    },
+    "130229": {
+      "title": "玉田县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/13871.html",
+      "file": "sources/bulletins/130229.html",
+      "residents_2010": 684833,
+      "residents_2020": 664906,
+      "sha256": "22cb9a10714cc9bcf9fe97e5013e7414e7bce44682e6f86410170cf20e3d2f29"
+    },
+    "130283": {
+      "title": "迁安市第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/13159.html",
+      "file": "sources/bulletins/130283.html",
+      "residents_2010": 728160,
+      "residents_2020": 776752,
+      "sha256": "86da467903aca99e20390850096e0f2e80f74753f802cb4d57c0748c6475ddc6"
+    },
+    "130528": {
+      "title": "宁晋县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://www.thepaper.cn/newsDetail_forward_13428944",
+      "file": "sources/bulletins/130528.html",
+      "residents_2010": 764828,
+      "residents_2020": 745389,
+      "sha256": "1e3db77b4165fb92cbc5334cd3b0de63706023c46c919e1cdc4dfa2dbc3a12fb"
+    },
+    "130535": {
+      "title": "临西县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/16586.html",
+      "file": "sources/bulletins/130535.html",
+      "residents_2010": 343384,
+      "residents_2020": 326968,
+      "sha256": "2131c4912c9c619891f1cdecc0eec213166bd3b3b72c1f4b37fffdb2c4e9efdf"
+    },
+    "130803": {
+      "title": "双滦区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/15406.html",
+      "file": "sources/bulletins/130803.html",
+      "residents_2010": 146878,
+      "residents_2020": 187361,
+      "sha256": "beec855d886d1b9378d1f7fb2fe4d9d962af9bf0c68b6cbcd2d529010b8ab05c"
+    },
+    "130826": {
+      "title": "丰宁满族自治县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://www.fengning.gov.cn/art/2021/5/31/art_4489_821541.html",
+      "file": "sources/bulletins/130826.html",
+      "residents_2010": 357029,
+      "residents_2020": 326353,
+      "sha256": "507ce45dab440ab42ac1b11675737304c55d3bef5c75261cdc3ff1c31a7d6b7b"
+    },
+    "130984": {
+      "title": "河间市第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/13848.html",
+      "file": "sources/bulletins/130984.html",
+      "residents_2010": 810306,
+      "residents_2020": 795198,
+      "sha256": "68222ce96fe7cb055c0959e74faf1a5cb2f6021ed9c17b8a03abde0007091c73"
+    },
+    "131002": {
+      "title": "安次区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/14830.html",
+      "file": "sources/bulletins/131002.html",
+      "residents_2010": 367670,
+      "residents_2020": 479826,
+      "sha256": "4a6343eda8c13b8efdab072369e272c1c46ad24e9d90f7bc5de4617477b1b586"
+    },
+    "131003": {
+      "title": "广阳区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/13331.html",
+      "file": "sources/bulletins/131003.html",
+      "residents_2010": 415689,
+      "residents_2020": 538798,
+      "sha256": "6fa441098b426e5b0ee718d79d9ce15ec99bad89c358ca33a9674c53d2af94a8"
+    },
+    "131023": {
+      "title": "永清县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/18172.html",
+      "file": "sources/bulletins/131023.html",
+      "residents_2010": 356481,
+      "residents_2020": 384767,
+      "sha256": "6912a3cdd3b867cceeb4d621a8fa0ef59d7fd14e86fc4995281832b81624c6e1"
+    },
+    "131028": {
+      "title": "大厂回族自治县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/15466.html",
+      "file": "sources/bulletins/131028.html",
+      "residents_2010": 118474,
+      "residents_2020": 171366,
+      "sha256": "ffd454a8bbeed52236691e503be75da36adafbda15e4c416b43e4ff08491420a"
+    },
+    "131081": {
+      "title": "霸州市第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://maptable.com/tjgb/2020/%E5%BB%8A%E5%9D%8A%E5%B8%82/%E9%9C%B8%E5%B7%9E%E5%B8%82/report/lang-fang-shi-ba-zhou-shi-di-qi-ci-quan-guo-ren-kou-pu-cha-gong-bao-2",
+      "file": "sources/bulletins/131081.html",
+      "residents_2010": 622975,
+      "residents_2020": 743226,
+      "sha256": "cc986dc6653318ee8bafc96e9924cb2b29261aa98c76a1c792122e1035fa3bcb"
+    },
+    "131082": {
+      "title": "三河市第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://m.thepaper.cn/newsDetail_forward_13166025",
+      "file": "sources/bulletins/131082.html",
+      "residents_2010": 652042,
+      "residents_2020": 965075,
+      "sha256": "5f63a0753c2f00c4a3c6f9132eee2840e2ae871d203c8c09511a36ca603272d5"
+    },
+    "131182": {
+      "title": "深州市第七次全国人口普查公报 · 常住人口总量",
+      "url": "http://www.shenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=b2a49f929b674c95bdd8503f1da5e7ec.pdf",
+      "file": "sources/bulletins/131182.pdf",
+      "residents_2010": 566087,
+      "residents_2020": 482289,
+      "sha256": "7277384e39b21970a7826df8fffd118a8f6e009c0ad924dd2df7fbc9a8ea057f"
+    }
+  }
+}

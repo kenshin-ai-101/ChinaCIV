@@ -45,7 +45,7 @@ export const AlmanacModal: React.FC<{ meta: WorldMeta; onClose: () => void }> = 
 
           {/* Sources Table */}
           <div className="space-y-2">
-            <h3 className="font-display text-sm font-bold m-0">{L('Milestone 1 已接入公开数据源清单', 'Milestone 1 Public Datasets Loaded')}</h3>
+            <h3 className="font-display text-sm font-bold m-0">{L('已接入公开数据源', 'Public Data Sources')}</h3>
             <div className="space-y-2">
               {meta.sources.map((src) => (
                 <div key={src.id} className="p-3 rounded-xl bg-[var(--surface-paper-subtle)] border border-[var(--border-hairline)]">

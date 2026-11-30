@@ -1,4 +1,14 @@
-"""Build M2 county intersections on the native M1 grid and allocate verified census totals."""
+"""
+Build M2 county intersections on the native M1 grid and allocate verified census totals.
+
+[INPUT]: 依赖 build_all 的 M1 格网与 WorldPop 栅格，依赖 fetch_counties 的 DataV 县界，
+         依赖 data_seed/census7_county 七普种子，依赖 pop_growth 的六普—七普增速
+[OUTPUT]: data_products/m2/ 下的 hex_county_crosswalk、jingjinji_hex_population、
+          jingjinji_county_growth 三份 parquet 与 coverage.json
+[POS]: M2 正常构建入口（python -m chinaciv_etl.build_census7），产物经临时目录原子替换；
+       之后再运行 build_all 才会把增速发布到前端
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+"""
 import hashlib
 import json
 import tempfile
@@ -17,6 +27,7 @@ from shapely.geometry import shape
 from .build_all import PIPELINE_ROOT, RAW_DIR, WORK_DIR, WEB_DATA_DIR
 from .fetch_counties import child_file, provincial_features
 from .fetch_all import sha256_file
+from .pop_growth import SEED as GROWTH_SEED, county_growth, hex_growth
 from .grid.hex_grid import CRS_CHINA, HEX_AREA_KM2, HEX_RADIUS_KM, grid_input_digest, pointy_hex_polygon
 
 SEED = PIPELINE_ROOT / "data_seed/census7_county"
@@ -156,7 +167,9 @@ def jingjinji_grid(crosswalk):
 
 
 def build():
-    seed = {r["county_code"]: r for r in load_seed().to_dicts()}
+    census7 = load_seed()
+    growth, totals = county_growth(census7)
+    seed = {r["county_code"]: r for r in census7.to_dicts()}
     counties, city_leaves, boundary_digest = load_counties()
     names = dict(zip(counties.county_code, counties.county_name))
     for code, entry in seed.items():
@@ -198,7 +211,7 @@ def build():
         "worldpop_mass": pl.Float64, "county_pop_weight": pl.Float64, "residents_2020_allocated": pl.Int64})
     hex_area = pl.col("area_km2").sum().over("hex_id")
     crosswalk = crosswalk.with_columns((pl.col("area_km2") / hex_area).alias("share_of_mapped_hex"))
-    regional_grid = jingjinji_grid(crosswalk)
+    regional_grid = jingjinji_grid(crosswalk).join(hex_growth(crosswalk, growth), on="hex_id", validate="1:1").sort("hex_id")
     max_hex_fraction = crosswalk.group_by("hex_id").agg(pl.col("fraction_of_hex").sum())["fraction_of_hex"].max()
     report = {"boundary_version": "DataV areas_v3", "grid_input_digest": grid_digest,
               "county_child_inputs_sha256": boundary_digest, "worldpop_sha256": sha256_file(raster),
@@ -227,10 +240,24 @@ def build():
             "hexes_without_raster": regional_grid["region_residents"].null_count(),
             "parquet_sha256": sha256_file(region_path),
         }
+        county_path = Path(tmp) / "jingjinji_county_growth.parquet"
+        growth.write_parquet(county_path)
+        eligible = regional_grid.filter(~pl.col("touches_outside_region") & pl.col("pop_growth").is_not_null())
+        report["pop_growth"] = {
+            "csv_sha256": sha256_file(GROWTH_SEED / "residents_2010.csv"),
+            "county_parquet_sha256": sha256_file(county_path),
+            "population_controls": totals,
+            "comparable_counties": growth["pop_growth"].count(),
+            "counties_without_rate": dict(growth.filter(pl.col("pop_growth").is_null())
+                                          .select("county_code", "missing_reason").iter_rows()),
+            "regional_hex_rates": regional_grid["pop_growth"].count(),
+            "whole_hex_rates": eligible.height,
+        }
         stats = Path(tmp) / "coverage.json"
         stats.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
         path.replace(OUTPUT / path.name)
         region_path.replace(OUTPUT / region_path.name)
+        county_path.replace(OUTPUT / county_path.name)
         stats.replace(OUTPUT / stats.name)
     print(json.dumps(report, ensure_ascii=False))
 
