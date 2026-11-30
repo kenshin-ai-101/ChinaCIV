@@ -4,7 +4,7 @@ Python 3.12 + uv + Polars/GeoPandas/rasterio（ETL）→ 紧凑 JSON → React 1
 <directory>
 pipeline/ - 离线 ETL：抓取、种子固化、格网与县域交叉、产物发布 (5子目录: src/chinaciv_etl, data_seed, data_products, config, tests)
 web/ - 沙盘前端，只消费 web/public/data/*.json (src 子目录: components, engine, features/lenses, store, i18n, types)
-docs/ - 设计定稿、里程碑进度与验收记录、M2 口径说明 (子目录: screenshots M1 验收截图, qa/m2 M2 浏览器目检记录)
+docs/ - 设计定稿、里程碑进度与验收记录、M2 口径说明、对标 UsaCIV 差距盘点 (子目录: screenshots M1 验收截图, qa/m2 M2 浏览器目检记录)
 </directory>
 
 <config>
