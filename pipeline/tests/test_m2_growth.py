@@ -14,7 +14,7 @@ import polars as pl
 from chinaciv_etl.build_all import WEB_DATA_DIR
 from chinaciv_etl.build_census7 import OUTPUT, load_seed
 from chinaciv_etl.fetch_all import sha256_file
-from chinaciv_etl.pop_growth import SEED, UNVERIFIED, county_growth, growth_rate, hex_growth
+from chinaciv_etl.pop_growth import SEED, UNVERIFIED, county_growth, growth_rate, hex_growth, symmetric_domain
 from chinaciv_etl.seed_census6 import render_seed, verify_archive
 
 
@@ -75,6 +75,10 @@ class PopulationGrowthTest(unittest.TestCase):
                 if not outside:
                     expected[h] = actual
         self.assertEqual(world["lenses"]["pop_growth"], expected)
+        meta = json.loads((WEB_DATA_DIR / "meta.json").read_bytes())
+        lens = next(m for m in meta["lenses"] if m["id"] == "pop_growth")
+        self.assertEqual(tuple(lens["domain"]), symmetric_domain(expected))
+        self.assertEqual(lens["domain"][0], -lens["domain"][1])
         self.assertGreater(sum(v is not None for v in expected), 0)
         self.assertEqual(set(grid["hex_id"]), set(pieces))
 
@@ -95,6 +99,10 @@ class PopulationGrowthTest(unittest.TestCase):
         for code in ("410104", "410122", "410184", "410403", "410422", "460302"):
             if code in strict["county_code"]:
                 self.assertIsNone(relaxed.filter(pl.col("county_code") == code)["pop_growth"][0])
+
+    def test_symmetric_domain(self):
+        self.assertEqual(symmetric_domain([-0.288, 0.278] * 50 + [None]), (-0.3, 0.3))
+        self.assertEqual(symmetric_domain([-0.1, 0.2] * 50), (-0.2, 0.2))
 
     def test_zero_baseline_and_empty_weights(self):
         cases = pl.DataFrame({"a": [0, None, 5, 5], "b": [1, 1, 0, 5]})

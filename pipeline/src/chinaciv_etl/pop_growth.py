@@ -3,7 +3,7 @@ Sixth-to-seventh census comparisons on the existing county and hex keys.
 
 [INPUT]: 依赖 data_seed/census6_county 的六普基期种子与清单（经 seed_census6.verify_archive 校验原件），
          依赖 data_seed/census7_county 清单的地市估算核平名单，依赖 build_census7 传入的七普县表与县格交叉表
-[OUTPUT]: 对外提供 county_growth()、province_summary()、hex_growth()、growth_rate()、published_hex_rates()、MODES
+[OUTPUT]: 对外提供 county_growth()、province_summary()、hex_growth()、growth_rate()、symmetric_domain()、published_hex_rates()、MODES
 [POS]: M2 十年增速的唯一口径源。build_census7 调用它写县表与格网列，build_all 只读取已发布格网。
        可比判定有 retrocast（默认）/ strict 两档口径开关，逐格按七普交片人数加权；含未普查县交片的格子不进入前端
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -110,6 +110,15 @@ def province_summary(counties):
         "comparable_growth": (r["comparable_2020"] - r["comparable_2010"]) / r["comparable_2010"]
         if r["comparable_2010"] else None,
         "comparable_share_2020": r["comparable_2020"] / r["residents_2020"]} for r in table.iter_rows(named=True)}
+
+
+def symmetric_domain(rates, step=0.1):
+    """发散色带定域：已发布格增速 P5、P95 绝对值取大，按 step 向上取整，对称截断使 0 落在色带正中。"""
+    import numpy as np
+    values = np.array([r for r in rates if r is not None])
+    bound = max(abs(np.percentile(values, 5)), abs(np.percentile(values, 95)))
+    bound = round(float(np.ceil(round(bound / step, 9)) * step), 6)
+    return (-bound, bound)
 
 
 def growth_rate(baseline, current):

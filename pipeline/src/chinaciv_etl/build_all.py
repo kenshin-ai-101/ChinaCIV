@@ -10,7 +10,7 @@ import polars as pl
 import pyproj
 
 from .grid.hex_grid import CRS_CHINA, UNIFIED_MUNICIPALITIES, build_hex_grid_and_crosswalk, grid_input_digest
-from .pop_growth import published_hex_rates
+from .pop_growth import published_hex_rates, symmetric_domain
 from .manifest import SOURCES_M1
 from .provinces_seed import HISTORICAL_CAPITALS, PROVINCE_BY_ADCODE, PROVINCES_34, TAIWAN_CITIES_SEED
 from .spatial.geo_layers import build_vector_art_layers, sample_etopo, sample_landcover, sample_worldpop
@@ -320,7 +320,7 @@ def run_build():
             "pop_growth", "十年人口增速", "Population Growth 2010–2020",
             "people", "%", "pct_signed", "pop_growth", "neutral", "census7_county",
             "2010—2020 年两次普查间的常住人口总增长率。按七普交片人数加权显示县域增速；含未普查或不可比县的格子留空。",
-            "linear", (-0.2, 0.25), "county",
+            "linear", symmetric_domain(rates), "county",
         ))
     lenses_meta = []
     for spec in specs:
