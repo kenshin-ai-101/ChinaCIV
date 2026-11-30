@@ -1,4 +1,11 @@
-"""County/grid contracts exercised against the published products (no raw downloads)."""
+"""
+County/grid contracts exercised against the published products (no raw downloads).
+
+[INPUT]: 依赖 data_products/m2 的交叉表、格网人口与 coverage.json，依赖七普种子与 seed_census7
+[OUTPUT]: CountyCrosswalkTest：交叉表几何与键、逐县人口守恒、逐省官方控制、栅格边缘、格网逐格加总、种子对齐规则
+[POS]: M2 人口分配的回归闸门，与 test_m2_growth（增速）并列
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+"""
 import hashlib
 import json
 import unittest
@@ -10,7 +17,8 @@ from rasterio.io import MemoryFile
 from rasterio.transform import from_origin
 from shapely.geometry import Polygon
 
-from chinaciv_etl.build_census7 import OUTPUT, allocate, load_seed, pixel_mass
+from chinaciv_etl.build_census7 import OUTPUT, SEED, allocate, load_seed, pixel_mass
+from chinaciv_etl.seed_census7 import align_units, province_controls, reconcile_prefectures, render_seed, verify_archive
 from chinaciv_etl.build_all import WEB_DATA_DIR
 from chinaciv_etl.grid.hex_grid import CRS_CHINA
 
@@ -28,8 +36,10 @@ class CountyCrosswalkTest(unittest.TestCase):
         self.assertEqual(df.height, df.unique(["county_code", "hex_id"]).height)
         self.assertGreater(df["area_km2"].min(), 0)
         self.assertLessEqual(df["fraction_of_hex"].max(), 1 + 1e-8)
-        self.assertEqual(df["county_code"].n_unique(), 2844)
-        self.assertTrue(set(df["county_code"]).isdisjoint(self.report["prefecture_cities_without_counties"]))
+        # 2,844 个县级面 + 东莞、中山、儋州、嘉峪关 4 个不设县的地级市面
+        self.assertEqual(df["county_code"].n_unique(), 2848)
+        self.assertEqual(set(self.report["prefecture_cities_without_counties"]), {"441900", "442000", "460400", "620200"})
+        self.assertTrue(set(self.report["prefecture_cities_without_counties"]) <= set(df["county_code"]))
         self.assertTrue(set(df["county_code"].str.slice(0, 2)).isdisjoint({"71", "81", "82"}))
         self.assertTrue(0 <= df["hex_id"].min() <= df["hex_id"].max() < self.world["n"])
         # Sansha must use the native grid even though its frontend cells are transformed.
@@ -69,36 +79,51 @@ class CountyCrosswalkTest(unittest.TestCase):
             self.assertAlmostEqual(pixel_mass(raster, strip(116.005, 116.02)), 450, delta=0.05)
             self.assertIsNone(pixel_mass(raster, strip(116.021, 116.029)))
 
-    def test_jingjinji_hex_population(self):
-        path = OUTPUT / "jingjinji_hex_population.parquet"
+    def test_hex_population(self):
+        path = OUTPUT / "hex_population.parquet"
         grid = pl.read_parquet(path)
-        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), self.report["jingjinji"]["parquet_sha256"])
-        controls = {"11": ("beijing_residents", 16, 21893095), "12": ("tianjin_residents", 16, 13866009),
-                    "13": ("hebei_residents", 167, 74610235)}
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), self.report["hex_population"]["parquet_sha256"])
+        seed = load_seed()
+        censused = set(seed["county_code"])
         inside, outside = {}, set()
         for h, code, pop in self.frame.select("hex_id", "county_code", "residents_2020_allocated").iter_rows():
-            prov = code[:2]
-            if prov in controls:
-                inside.setdefault(h, {}).setdefault(prov, []).append(pop)
+            if code in censused:
+                inside.setdefault(h, []).append((code[:2], pop))
             else:
                 outside.add(h)
         self.assertEqual(grid["hex_id"].to_list(), sorted(inside))
-        seed = load_seed()
-        for prov, (column, count, total) in controls.items():
-            self.assertEqual(seed.filter(pl.col("county_code").str.starts_with(prov)).height, count)
-            self.assertEqual(grid[column].sum(), total)
+        self.assertEqual(grid["residents_2020"].sum(), seed["residents_2020"].sum())
         for row in grid.iter_rows(named=True):
-            h = row["hex_id"]
-            observed, missing = [], 0
-            for prov, (column, _, _) in controls.items():
-                pieces = inside[h].get(prov, [])
-                counts = [n for n in pieces if n is not None]
-                self.assertEqual(row[column], None if pieces and not counts else sum(counts))
-                observed.extend(counts)
-                missing += len(pieces) - len(counts)
-            self.assertEqual(row["region_residents"], sum(observed) if observed else None)
-            self.assertEqual(row["missing_raster_pieces"], missing)
-            self.assertEqual(row["touches_outside_region"], h in outside)
+            pieces = inside[row["hex_id"]]
+            counts = [n for _, n in pieces if n is not None]
+            self.assertEqual(row["residents_2020"], sum(counts) if counts else None)
+            self.assertEqual(row["missing_raster_pieces"], len(pieces) - len(counts))
+            self.assertEqual(row["provinces"], len({p for p, _ in pieces}))
+            self.assertEqual(row["touches_uncensused"], row["hex_id"] in outside)
+
+    def test_province_totals_match_national_bulletin(self):
+        manifest = json.loads((SEED / "manifest.json").read_bytes())
+        official = province_controls(SEED / manifest["province_controls"]["file"])
+        seed = load_seed()
+        for source, entry in manifest["sources"].items():
+            rows = seed.filter(pl.col("source_id") == source)
+            self.assertEqual(rows["residents_2020"].sum(), official[entry["province"]], source)
+
+    def test_seed_rebuilds_and_alignment_rules(self):
+        manifest = json.loads((SEED / "manifest.json").read_bytes())
+        verify_archive(manifest, read_documents=True)
+        self.assertEqual(render_seed(), (SEED / "residents_2020.csv").read_bytes())
+        source = {"a1": ("甲", 10), "a2": ("乙", 5), "b": ("丙", 7)}
+        units = {"a": {"name": "新甲", "parts": ["a1", "a2"]}, "z": {"name": "外省", "parts": ["z1"]}}
+        self.assertEqual(align_units(source, units), {"a": ("新甲", 15), "b": ("丙", 7)})
+        with self.assertRaises(ValueError):
+            align_units({"a1": ("甲", 1)}, units)
+        # 估算县按人数比例吸收差额，最大余数法补齐，市合计等于控制数
+        counties = {"9901": ("实", 100), "9902": ("估", 1000), "9903": ("估", 3000)}
+        out = reconcile_prefectures(counties, {"99": {"resident_total": 4097, "estimated": ["9902", "9903"]}})
+        self.assertEqual(out["9901"], ("实", 100))
+        self.assertEqual(sum(n for _, n in out.values()), 4097)
+        self.assertEqual([out["9902"][1], out["9903"][1]], [999, 2998])
 
     def test_integer_rounding(self):
         self.assertEqual(allocate(3, [1, 1, 0]).tolist(), [2, 1, 0])

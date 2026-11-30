@@ -2,7 +2,7 @@
 Recompute county changes and every displayed rate from the published observations.
 
 [INPUT]: 依赖 data_products/m2 的县表、格网、交叉表与 coverage.json，依赖 web/public/data/world_hex.json
-[OUTPUT]: PopulationGrowthTest：原件→种子逐字节重建、总量控制、逐县与逐格回算、前端数组一致
+[OUTPUT]: PopulationGrowthTest：原件→种子逐字节重建、总量控制、逐县与逐格回算、口径开关、前端数组一致
 [POS]: M2 增速的回归闸门，与 test_m2_counties（人口分配）并列
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 """
@@ -14,7 +14,7 @@ import polars as pl
 from chinaciv_etl.build_all import WEB_DATA_DIR
 from chinaciv_etl.build_census7 import OUTPUT, load_seed
 from chinaciv_etl.fetch_all import sha256_file
-from chinaciv_etl.pop_growth import SEED, growth_rate, hex_growth
+from chinaciv_etl.pop_growth import SEED, UNVERIFIED, county_growth, growth_rate, hex_growth
 from chinaciv_etl.seed_census6 import render_seed, verify_archive
 
 
@@ -25,7 +25,7 @@ class PopulationGrowthTest(unittest.TestCase):
 
     def test_census_pairs(self):
         report = json.loads((OUTPUT / "coverage.json").read_bytes())["pop_growth"]
-        path = OUTPUT / "jingjinji_county_growth.parquet"
+        path = OUTPUT / "county_growth.parquet"
         self.assertEqual(sha256_file(path), report["county_parquet_sha256"])
         counties = pl.read_parquet(path)
         self.assertTrue(counties.select("county_code", "county_name", "residents_2020")
@@ -37,7 +37,9 @@ class PopulationGrowthTest(unittest.TestCase):
             else:
                 self.assertAlmostEqual(row["pop_growth"], (current - base) / base)
         for key, total in report["population_controls"].items():
-            group = counties if key == "jingjinji" else counties.filter(pl.col("county_code").str.starts_with(key))
+            group = (counties if key == "national" else
+                     counties.filter(pl.col("county_code").str.slice(0, 2).is_in(["11", "12", "13"])) if key == "jingjinji"
+                     else counties.filter(pl.col("county_code").str.starts_with(key)))
             self.assertEqual(group["reported_residents_2010"].sum(), total["residents_2010"])
             self.assertEqual(group["residents_2020"].sum(), total["residents_2020"])
         total = report["population_controls"]["jingjinji"]
@@ -49,18 +51,18 @@ class PopulationGrowthTest(unittest.TestCase):
         self.assertEqual(index["120110"]["residents_2020"], 857027)
 
     def test_web_and_hex_weights(self):
-        counties = pl.read_parquet(OUTPUT / "jingjinji_county_growth.parquet")
+        counties = pl.read_parquet(OUTPUT / "county_growth.parquet")
         rates = dict(counties.select("county_code", "pop_growth").iter_rows())
         intersections = pl.read_parquet(OUTPUT / "hex_county_crosswalk.parquet")
         pieces = {}
         for h, code, population in intersections.select("hex_id", "county_code", "residents_2020_allocated").iter_rows():
             if code in rates:
                 pieces.setdefault(h, []).append((population, rates[code]))
-        grid = pl.read_parquet(OUTPUT / "jingjinji_hex_population.parquet")
+        grid = pl.read_parquet(OUTPUT / "hex_population.parquet")
         world = json.loads((WEB_DATA_DIR / "world_hex.json").read_bytes())
         expected = [None] * world["n"]
         for h, outside, missing, actual in grid.select(
-            "hex_id", "touches_outside_region", "growth_missing_pieces", "pop_growth"
+            "hex_id", "touches_uncensused", "growth_missing_pieces", "pop_growth"
         ).iter_rows():
             rows = pieces[h]
             gaps = sum(n is None or (n > 0 and r is None) for n, r in rows)
@@ -75,6 +77,24 @@ class PopulationGrowthTest(unittest.TestCase):
         self.assertEqual(world["lenses"]["pop_growth"], expected)
         self.assertGreater(sum(v is not None for v in expected), 0)
         self.assertEqual(set(grid["hex_id"]), set(pieces))
+
+    def test_comparability_modes(self):
+        report = json.loads((OUTPUT / "coverage.json").read_bytes())["pop_growth"]
+        strict, _ = county_growth(load_seed(), "strict")
+        relaxed, _ = county_growth(load_seed(), "retrocast")
+        published = pl.read_parquet(OUTPUT / "county_growth.parquet")
+        self.assertTrue(published.equals(strict if report["comparability_mode"] == "strict" else relaxed))
+        moved = strict.join(relaxed, on="county_code", suffix="_r").filter(
+            pl.col("pop_growth").is_null() & pl.col("pop_growth_r").is_not_null())
+        self.assertTrue(moved["missing_reason"].is_in(UNVERIFIED).all())
+        self.assertEqual(set(moved["comparison_basis_r"]), {"source_retrocast_unverified"} if moved.height else set())
+        kept = relaxed.filter(pl.col("missing_reason").is_not_null())
+        self.assertFalse(kept["missing_reason"].is_in(UNVERIFIED).any())
+        self.assertEqual(strict.filter(pl.col("pop_growth").is_not_null())["comparison_basis"].null_count(), 0)
+        # 郑州、平顶山估算县与无六普数的南沙区在两档口径下都不算增速
+        for code in ("410104", "410122", "410184", "410403", "410422", "460302"):
+            if code in strict["county_code"]:
+                self.assertIsNone(relaxed.filter(pl.col("county_code") == code)["pop_growth"][0])
 
     def test_zero_baseline_and_empty_weights(self):
         cases = pl.DataFrame({"a": [0, None, 5, 5], "b": [1, 1, 0, 5]})

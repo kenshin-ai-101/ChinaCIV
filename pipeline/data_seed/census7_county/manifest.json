@@ -1,37 +1,397 @@
 {
   "census_at": "2020-11-01T00:00:00+08:00",
-  "csv_sha256": "99a33ad2e904c519ea82da886b7c420586f6b5a358f99258033c0f614b8cdedb",
+  "csv_sha256": "e2ae0684f4d98e4e519146294520dcbc75212cd9b6d08ce4012c3763b0c5a187",
+  "province_controls": {
+    "publisher": "国家统计局",
+    "title": "第七次全国人口普查公报（第三号）表 3-1 各地区人口",
+    "url": "https://www.stats.gov.cn/zt_18555/zdtjgz/zgrkpc/dqcrkpc/ggl/202302/t20230215_1903999.html",
+    "file": "sources/nbs_census7_provinces.html",
+    "sha256": "1c3545d9171a7f751dbf911ec10e980e65cc319a9c3d777d348fd3dbfa507955"
+  },
   "sources": {
     "bj_census7_02": {
+      "kind": "bulletin_pdf",
+      "province": "北京",
       "publisher": "北京市统计局",
       "url": "https://tjj.beijing.gov.cn/zt/bjsdqcqgrkpc/qrpbjjd/202105/P020210519368891545195.pdf",
       "pdf_page": 2,
       "table": "各区常住人口",
-      "pdf_sha256": "bab5a74d757fee56546016f88777c6ea201c35317fc9a2077f28c1f34bf111b2",
       "region_code": "110000",
       "county_count": 16,
-      "resident_total": 21893095
+      "resident_total": 21893095,
+      "file": "sources/beijing_census7_02.pdf",
+      "sha256": "bab5a74d757fee56546016f88777c6ea201c35317fc9a2077f28c1f34bf111b2",
+      "bulletin_names": {},
+      "counties": {
+        "110101": "东城区",
+        "110102": "西城区",
+        "110105": "朝阳区",
+        "110106": "丰台区",
+        "110107": "石景山区",
+        "110108": "海淀区",
+        "110109": "门头沟区",
+        "110111": "房山区",
+        "110112": "通州区",
+        "110113": "顺义区",
+        "110114": "昌平区",
+        "110115": "大兴区",
+        "110116": "怀柔区",
+        "110117": "平谷区",
+        "110118": "密云区",
+        "110119": "延庆区"
+      }
     },
     "tj_census7_02": {
+      "kind": "bulletin_pdf",
+      "province": "天津",
       "publisher": "天津市统计局",
       "url": "https://stats.tj.gov.cn/ztzl_52045/wqhg/rkpchg/zk/html/fu0102.pdf",
       "pdf_page": 1,
       "table": "表1 分地区常住人口",
-      "pdf_sha256": "3fac7cb13898403ec652fffcef5cf76cec10d54e952277d434a156f0208a64e3",
       "region_code": "120000",
       "county_count": 16,
-      "resident_total": 13866009
+      "resident_total": 13866009,
+      "file": "sources/tianjin_census7_02.pdf",
+      "sha256": "3fac7cb13898403ec652fffcef5cf76cec10d54e952277d434a156f0208a64e3",
+      "bulletin_names": {},
+      "counties": {
+        "120101": "和平区",
+        "120102": "河东区",
+        "120103": "河西区",
+        "120104": "南开区",
+        "120105": "河北区",
+        "120106": "红桥区",
+        "120110": "东丽区",
+        "120111": "西青区",
+        "120112": "津南区",
+        "120113": "北辰区",
+        "120114": "武清区",
+        "120115": "宝坻区",
+        "120116": "滨海新区",
+        "120117": "宁河区",
+        "120118": "静海区",
+        "120119": "蓟州区"
+      }
     },
     "hebei_census7_counties": {
+      "kind": "citypopulation",
+      "province": "河北",
       "publisher": "City Population（据国家统计局及河北各地统计局）",
       "url": "https://www.citypopulation.de/en/china/hebei/admin/",
       "table": "Administrative Division · Population Census 2020-11-01",
-      "html_sha256": "6279dde549ccc2d8e1484f350daf3cc89fb6a5f91868679b11abe47451eeddb3",
       "scope": "依七普县级区划，开发区、管理区人口按来源表归入所属区县。按六位县级代码取数，排除地级市和省合计。",
       "control_url": "https://www.stats.gov.cn/zt_18555/zdtjgz/zgrkpc/dqcrkpc/ggl/202302/t20230215_1903999.html",
       "region_code": "130000",
       "county_count": 167,
-      "resident_total": 74610235
+      "resident_total": 74610235,
+      "file": "../census6_county/sources/hebei_citypopulation_admin.html",
+      "sha256": "d914b95b09136d0b7f991a2cf317df1e437510bb232466574895328916bba6f9"
+    },
+    "cp_shanxi": {
+      "kind": "citypopulation",
+      "province": "山西",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/shanxi/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/shanxi.html",
+      "sha256": "d8d561c3fe60b797b903f52faa6becea7b12cc1c320510524d060ca31b9456a5",
+      "region_code": "140000",
+      "county_count": 117,
+      "resident_total": 34915616
+    },
+    "cp_neimenggu": {
+      "kind": "citypopulation",
+      "province": "内蒙古",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/neimenggu/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/neimenggu.html",
+      "sha256": "1a15f073010394b109e494a03091fa5588c876752daa1eca837ef6bbb20f5d18",
+      "region_code": "150000",
+      "county_count": 103,
+      "resident_total": 24049155
+    },
+    "cp_liaoning": {
+      "kind": "citypopulation",
+      "province": "辽宁",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/liaoning/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/liaoning.html",
+      "sha256": "483a2bb5defa0a826f1f92f8d42b1ad3d2f99d875face24bd1c9226c75d7551d",
+      "region_code": "210000",
+      "county_count": 100,
+      "resident_total": 42591407
+    },
+    "cp_jilin": {
+      "kind": "citypopulation",
+      "province": "吉林",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/jilin/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/jilin.html",
+      "sha256": "5fe738ddde3b4ab7d85fae8fd290a9227c15e8b1d6d61f4b2dc0fec72593c0e7",
+      "region_code": "220000",
+      "county_count": 60,
+      "resident_total": 24073453
+    },
+    "cp_heilongjiang": {
+      "kind": "citypopulation",
+      "province": "黑龙江",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/heilongjiang/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/heilongjiang.html",
+      "sha256": "6ed78e6758adcd961edacec5259be8f7b6eaa4e70d26da53d45d5f80a195e059",
+      "region_code": "230000",
+      "county_count": 122,
+      "resident_total": 31850088
     }
+  },
+  "source_notes": "京津分区数取自当地统计局七普公报；其余省份县级数取自 City Population 分县表（第三方汇编，开发区、管理区人口按来源表归入所属区县），各省合计须与国家统计局七普公报表 3-1 逐人相等。",
+  "boundary_units": {
+    "232718": {
+      "name": "加格达奇区",
+      "parts": [
+        "232761"
+      ],
+      "note": "来源用新代码 232761"
+    },
+    "232721": {
+      "name": "呼玛县",
+      "parts": [
+        "232721",
+        "232762",
+        "232763",
+        "232764"
+      ],
+      "note": "DataV 大兴安岭不单列松岭、新林、呼中三个行政区：呼中、新林驻地落在呼玛县面内，松岭驻地在区外、距呼玛县面最近，三区人口并入呼玛县面"
+    },
+    "320602": {
+      "name": "崇川区",
+      "parts": [
+        "320613"
+      ],
+      "note": "2020 年原崇川、港闸合并设新崇川区，来源用新代码"
+    },
+    "320684": {
+      "name": "海门区",
+      "parts": [
+        "320614"
+      ],
+      "note": "海门撤市设区，来源用新代码"
+    },
+    "340209": {
+      "name": "弋江区",
+      "parts": [
+        "340203",
+        "340208"
+      ],
+      "note": "2020 年撤销三山区，与原弋江区合设新弋江区"
+    },
+    "340210": {
+      "name": "湾沚区",
+      "parts": [
+        "340221"
+      ],
+      "note": "芜湖县改湾沚区，来源沿用旧代码"
+    },
+    "340211": {
+      "name": "繁昌区",
+      "parts": [
+        "340222"
+      ],
+      "note": "繁昌撤县设区"
+    },
+    "350403": {
+      "name": "三元区",
+      "parts": [
+        "350404"
+      ],
+      "note": "2021 年梅列、三元合并设新三元区"
+    },
+    "350427": {
+      "name": "沙县区",
+      "parts": [
+        "350405"
+      ],
+      "note": "沙县撤县设区，DataV 沿用旧代码"
+    },
+    "350625": {
+      "name": "长泰区",
+      "parts": [
+        "350605"
+      ],
+      "note": "长泰撤县设区，DataV 沿用旧代码"
+    },
+    "350681": {
+      "name": "龙海区",
+      "parts": [
+        "350604"
+      ],
+      "note": "龙海撤市设区，DataV 沿用旧代码"
+    },
+    "410306": {
+      "name": "孟津区",
+      "parts": [
+        "410306",
+        "410322"
+      ],
+      "note": "2021 年吉利区与孟津县合设孟津区"
+    },
+    "410381": {
+      "name": "偃师区",
+      "parts": [
+        "410381"
+      ],
+      "note": "偃师撤市设区，DataV 沿用旧代码，辖域不变"
+    },
+    "421023": {
+      "name": "监利市",
+      "parts": [
+        "421088"
+      ],
+      "note": "监利撤县设市，DataV 沿用旧代码"
+    },
+    "431121": {
+      "name": "祁阳市",
+      "parts": [
+        "431181"
+      ],
+      "note": "祁阳撤县设市，DataV 沿用旧代码"
+    },
+    "440307": {
+      "name": "龙岗区",
+      "parts": [
+        "440307",
+        "440312"
+      ],
+      "note": "大鹏新区为功能区，DataV 龙岗区面含大鹏半岛"
+    },
+    "441900": {
+      "name": "东莞市",
+      "parts": [
+        "441900"
+      ],
+      "note": "不设县的地级市，作为县级单元"
+    },
+    "442000": {
+      "name": "中山市",
+      "parts": [
+        "442000"
+      ],
+      "note": "不设县的地级市，作为县级单元"
+    },
+    "460301": {
+      "name": "西沙区",
+      "parts": [
+        "460321",
+        "460323"
+      ],
+      "note": "西沙区辖西沙群岛与中沙群岛的岛礁及其海域"
+    },
+    "460302": {
+      "name": "南沙区",
+      "parts": [
+        "460322"
+      ],
+      "note": "南沙区辖南沙群岛"
+    },
+    "460400": {
+      "name": "儋州市",
+      "parts": [
+        "460400"
+      ],
+      "note": "不设县的地级市，作为县级单元"
+    },
+    "513425": {
+      "name": "会理市",
+      "parts": [
+        "513425"
+      ],
+      "note": "撤县设市，辖域不变"
+    },
+    "520221": {
+      "name": "水城区",
+      "parts": [
+        "520221"
+      ],
+      "note": "撤县设区，辖域不变"
+    },
+    "520522": {
+      "name": "黔西市",
+      "parts": [
+        "520522"
+      ],
+      "note": "撤县设市，辖域不变"
+    },
+    "532331": {
+      "name": "禄丰市",
+      "parts": [
+        "532331"
+      ],
+      "note": "撤县设市，辖域不变"
+    },
+    "610928": {
+      "name": "旬阳市",
+      "parts": [
+        "610928"
+      ],
+      "note": "撤县设市，辖域不变"
+    },
+    "620121": {
+      "name": "永登县",
+      "parts": [
+        "620121",
+        "620171"
+      ],
+      "note": "兰州新区为功能区，DataV 未单列；新区主体（中川、秦川）在永登县境内，人口并入永登县面"
+    },
+    "620200": {
+      "name": "嘉峪关市",
+      "parts": [
+        "620201"
+      ],
+      "note": "不设县的地级市，作为县级单元"
+    },
+    "632825": {
+      "name": "海西蒙古族藏族自治州直辖",
+      "parts": [
+        "632857"
+      ],
+      "note": "大柴旦行委即 DataV 海西州直辖面"
+    },
+    "654223": {
+      "name": "沙湾市",
+      "parts": [
+        "654223"
+      ],
+      "note": "撤县设市，辖域不变"
+    }
+  },
+  "prefecture_reconciliation": {
+    "4101": {
+      "resident_total": 12600574,
+      "estimated": [
+        "410104",
+        "410122",
+        "410184"
+      ],
+      "note": "来源对跨区开发区（经开区、航空港区）按估算拆入管城、中牟、新郑，给出整千值，县加总多 286 人；市合计取郑州七普公报",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/5012682.jhtml",
+      "file": "sources/zhengzhou_census7_02.html",
+      "sha256": "19e9c5fafbaeec3e512765a2503efb02423f0f5f7705a38939a3e1ee3751e2d4"
+    },
+    "4104": {
+      "resident_total": 4987137,
+      "estimated": [
+        "410403",
+        "410422"
+      ],
+      "note": "来源对卫东区、叶县给出整百估算值，县加总少 5 人；市合计取来源地市行，与河南省七普合计 99,365,519 及郑州公报相互印证（市公报原页不可达，见 m2_pop_growth.md）"
+    }
+  },
+  "no_census": {
+    "350527": "金门县：台湾当局实际管辖，第七次全国人口普查未登记，按项目台湾口径不填人口"
   }
 }

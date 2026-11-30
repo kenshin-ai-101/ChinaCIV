@@ -317,9 +317,9 @@ def run_build():
     if rates is not None:
         lens_arrays["pop_growth"] = rates
         specs.append((
-            "pop_growth", "京津冀十年人口增速", "Beijing–Tianjin–Hebei Population Growth",
+            "pop_growth", "十年人口增速", "Population Growth 2010–2020",
             "people", "%", "pct_signed", "pop_growth", "neutral", "census7_county",
-            "2010—2020 年两次普查间的常住人口总增长率。按七普交片人数加权显示县域增速；覆盖不全的格子留空。",
+            "2010—2020 年两次普查间的常住人口总增长率。按七普交片人数加权显示县域增速；含未普查或不可比县的格子留空。",
             "linear", (-0.2, 0.25), "county",
         ))
     lenses_meta = []
@@ -509,11 +509,11 @@ def run_build():
 
     if rates is not None:
         meta_json["sources"].append({
-            "id": "census7_county", "category": "people", "title": "京津冀六普、七普分县常住人口",
+            "id": "census7_county", "category": "people", "title": "六普、七普分县常住人口",
             "title_en": "2010 and 2020 County Census Populations",
-            "publisher": "国家及地方统计局 · 行政区划网 · City Population",
+            "publisher": "国家及地方统计局 · 行政区划网 · City Population（第三方汇编）",
             "homepage": "https://www.stats.gov.cn/sj/pcsj/rkpc/",
-            "vintage": "2010 / 2020", "used_for": "京津冀十年常住人口增速", "files_count": 2,
+            "vintage": "2010 / 2020", "used_for": "县级十年常住人口增速", "files_count": 2,
         })
 
     def write_compact_json(name: str, payload: object):
