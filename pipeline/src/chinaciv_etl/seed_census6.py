@@ -162,7 +162,8 @@ def verify_archive(manifest: dict, read_documents: bool = False):
 
 
 def _verify_province_controls(manifest: dict):
-    """京津冀以外各省两期控制数须逐字等于国家统计局六普年鉴表 1-1 与七普公报表 3-1。"""
+    """京津冀以外各省两期控制数须逐字等于国家统计局六普年鉴表 1-1 与七普公报表 3-1；
+    来源分县回溯合计与六普省数不符的，差额须在清单 control_gaps_2010 中逐省登记。"""
     from .seed_census7 import province_controls
     manifest7 = json.loads((CENSUS7_SEED / "manifest.json").read_bytes())
     c2010 = province_controls_2010(SEED / manifest["province_controls"]["file"])
@@ -172,7 +173,8 @@ def _verify_province_controls(manifest: dict):
         if prefix in ("11", "12", "13"):
             continue
         name = entry["province"]
-        if manifest["controls"].get(prefix) != [c2010[name], c2020[name]]:
+        gap = manifest["control_gaps_2010"].get(prefix, {}).get("gap", 0)
+        if manifest["controls"].get(prefix) != [c2010[name] - gap, c2020[name]]:
             raise ValueError(f"Province control {prefix} differs from the national census tables")
 
 

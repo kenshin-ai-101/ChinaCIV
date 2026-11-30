@@ -1,6 +1,6 @@
 {
   "census_at": "2020-11-01T00:00:00+08:00",
-  "csv_sha256": "e1681694bd6ede42b3a9f3e5355901dc7abd1317ebb604a2cccb11849e4884e2",
+  "csv_sha256": "39669703a9d7b32d6e3f93d92a704856ebc04596e804476c612869429c86ca0b",
   "province_controls": {
     "publisher": "国家统计局",
     "title": "第七次全国人口普查公报（第三号）表 3-1 各地区人口",
@@ -302,6 +302,66 @@
       "region_code": "460000",
       "county_count": 26,
       "resident_total": 10081232
+    },
+    "cp_chongqing": {
+      "kind": "citypopulation",
+      "province": "重庆",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/chongqing/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/chongqing.html",
+      "sha256": "79da70a617655cd54fcd96b69a2a5cb39a951d22bb499a5788d84f787da36ac8",
+      "region_code": "500000",
+      "county_count": 38,
+      "resident_total": 32054159
+    },
+    "cp_sichuan": {
+      "kind": "citypopulation",
+      "province": "四川",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/sichuan/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/sichuan.html",
+      "sha256": "456ebc7502d871678f3aaa37358994c0dafcb10b1d83e0d908254754df7a226a",
+      "region_code": "510000",
+      "county_count": 183,
+      "resident_total": 83674866
+    },
+    "cp_guizhou": {
+      "kind": "citypopulation",
+      "province": "贵州",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/guizhou/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/guizhou.html",
+      "sha256": "551a56f2b7066992c90605cd93d4b0d61ea7b11e6e096d3e5b1ff163e4ee351c",
+      "region_code": "520000",
+      "county_count": 88,
+      "resident_total": 38562148
+    },
+    "cp_yunnan": {
+      "kind": "citypopulation",
+      "province": "云南",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/yunnan/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/yunnan.html",
+      "sha256": "a1c7605d0ff4f392863e08babfaddebbf165a8f4b6537b7f35d5d0825434d24a",
+      "region_code": "530000",
+      "county_count": 129,
+      "resident_total": 47209277
+    },
+    "cp_xizang": {
+      "kind": "citypopulation",
+      "province": "西藏",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/xizang/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/xizang.html",
+      "sha256": "e1ae43845799d8da952e9d75f1b6dc3de752888fcfa0f7473ababc9ea626f36d",
+      "region_code": "540000",
+      "county_count": 74,
+      "resident_total": 3648100
     }
   },
   "source_notes": "京津分区数取自当地统计局七普公报；其余省份县级数取自 City Population 分县表（第三方汇编，开发区、管理区人口按来源表归入所属区县），各省合计须与国家统计局七普公报表 3-1 逐人相等。",
