@@ -3,7 +3,7 @@
   "grid_input_digest": "8603ca99b2ade0e2b4083ecd118a8711c2aee29b34db85e2d43f4809cfa1c9f1",
   "county_child_inputs_sha256": "63dfc5bdcbde17c7d7ceb12a0455da258cda9f50e82d0b85c5853fef978e6597",
   "worldpop_sha256": "48cdcd7217cd88e877b2de2cdae027cafe1b12684ecd90c0053cdd4bdbb54f83",
-  "census_csv_sha256": "a1877ce61a2b1f191b2270a16792644652cb9abf0f9b03ebd7d91b1ed2ee46b1",
+  "census_csv_sha256": "e1681694bd6ede42b3a9f3e5355901dc7abd1317ebb604a2cccb11849e4884e2",
   "max_summed_fraction_of_hex": 1.0178718294274667,
   "county_boundaries": 2848,
   "counties_on_grid": 2848,
@@ -16,25 +16,28 @@
   },
   "intersections": 37227,
   "hexes_with_county": 18262,
-  "census_counties": 1325,
-  "seed_residents": 691318902,
-  "allocated_residents": 691318902,
+  "census_counties": 1968,
+  "seed_residents": 1101102388,
+  "allocated_residents": 1101102388,
   "min_seed_county_area_coverage": 0.8862649962195528,
-  "seed_pieces_without_raster": 35,
-  "parquet_sha256": "9f98e94dcd9dd341283365bc801d7341122b4447fd583cebb874d040aac430db",
+  "area_weighted_counties": [
+    "460302"
+  ],
+  "seed_pieces_without_raster": 205,
+  "parquet_sha256": "bd7c5cd67ddaebfc1280de4cb062ccb96bbb8e0fc0bc89f7a0ab79e7f8588c19",
   "hex_population": {
-    "hexes": 6232,
-    "allocated_residents": 691318902,
-    "hexes_touching_uncensused": 356,
-    "hexes_spanning_provinces": 609,
-    "hexes_with_missing_raster_pieces": 32,
-    "hexes_without_raster": 5,
-    "parquet_sha256": "6e6a90d26765e8c23efa2c3847407177bda18b11e0ac05e3408eb07c1f249afd"
+    "hexes": 8335,
+    "allocated_residents": 1101102388,
+    "hexes_touching_uncensused": 328,
+    "hexes_spanning_provinces": 925,
+    "hexes_with_missing_raster_pieces": 84,
+    "hexes_without_raster": 44,
+    "parquet_sha256": "0cf4e9e3eb2ce44c0b3ce98b74d3a267a7e89925939f3b38f9b67e947c5c27b5"
   },
   "pop_growth": {
     "comparability_mode": "retrocast",
-    "csv_sha256": "be71d93a1abdb1242204d31ebc62d50e4b759667515a495800c9e21b36ea3051",
-    "county_parquet_sha256": "2681c6ac017cd3f99a9a3d0aa15407878aa213f142094ad93bdcc4413cc0a80a",
+    "csv_sha256": "3506f9da45d21e574ecfc3fb07b2e5758c8155de957fb2176d75ead4e75e9e4c",
+    "county_parquet_sha256": "6d41def1f7ad55800fca27b14556265ddd9ee4a3d3f2c6a7e40c4255ea39b533",
     "population_controls": {
       "11": {
         "residents_2010": 19612368,
@@ -111,6 +114,36 @@
         "residents_2020": 101527453,
         "total_growth": 0.05986607395495267
       },
+      "41": {
+        "residents_2010": 94029939,
+        "residents_2020": 99365519,
+        "total_growth": 0.05674341658352028
+      },
+      "42": {
+        "residents_2010": 57237727,
+        "residents_2020": 57752557,
+        "total_growth": 0.008994591976023087
+      },
+      "43": {
+        "residents_2010": 65700762,
+        "residents_2020": 66444864,
+        "total_growth": 0.011325622068127612
+      },
+      "44": {
+        "residents_2010": 104320459,
+        "residents_2020": 126012510,
+        "total_growth": 0.20793669053929298
+      },
+      "45": {
+        "residents_2010": 46023761,
+        "residents_2020": 50126804,
+        "total_growth": 0.08915053682813971
+      },
+      "46": {
+        "residents_2010": 8671485,
+        "residents_2020": 10081232,
+        "total_growth": 0.16257273119886617
+      },
       "1301": {
         "residents_2010": 10163788,
         "residents_2020": 11235086,
@@ -172,22 +205,24 @@
         "total_growth": 0.05712895274682864
       },
       "national": {
-        "residents_2010": 667198552,
-        "residents_2020": 691318902,
-        "total_growth": 0.036151682175713115
+        "residents_2010": 1043182685,
+        "residents_2020": 1101102388,
+        "total_growth": 0.05552210924589877
       }
     },
-    "comparable_counties": 1023,
+    "comparable_counties": 1583,
     "comparison_basis": {
       "beijing": 16,
       "county_bulletin": 14,
-      "source_retrocast_unverified": 122,
+      "source_retrocast_unverified": 396,
       "tianjin": 16,
-      "township_sums": 855
+      "township_sums": 1141
     },
     "missing_reasons": {
+      "baseline_unavailable": 1,
       "bulletin_scope_differs": 3,
-      "township_totals_unreconciled": 299
+      "census7_estimated": 5,
+      "township_totals_unreconciled": 376
     },
     "provinces": {
       "11": {
@@ -339,6 +374,66 @@
         "source_2020": "cp_shandong",
         "comparable_growth": 0.048075991639082764,
         "comparable_share_2020": 0.7912587445683287
+      },
+      "41": {
+        "counties": 157,
+        "comparable": 152,
+        "comparable_2010": 90818633,
+        "comparable_2020": 94232200,
+        "residents_2020": 99365519,
+        "source_2020": "cp_henan",
+        "comparable_growth": 0.03758663709461471,
+        "comparable_share_2020": 0.9483390309670702
+      },
+      "42": {
+        "counties": 103,
+        "comparable": 80,
+        "comparable_2010": 42151108,
+        "comparable_2020": 41272046,
+        "residents_2020": 57752557,
+        "source_2020": "cp_hubei",
+        "comparable_growth": -0.0208550152465743,
+        "comparable_share_2020": 0.7146358212329889
+      },
+      "43": {
+        "counties": 122,
+        "comparable": 122,
+        "comparable_2010": 65700762,
+        "comparable_2020": 66444864,
+        "residents_2020": 66444864,
+        "source_2020": "cp_hunan",
+        "comparable_growth": 0.011325622068127612,
+        "comparable_share_2020": 1.0
+      },
+      "44": {
+        "counties": 124,
+        "comparable": 103,
+        "comparable_2010": 81031482,
+        "comparable_2020": 91298042,
+        "residents_2020": 126012510,
+        "source_2020": "cp_guangdong",
+        "comparable_growth": 0.1266984108719621,
+        "comparable_share_2020": 0.7245157008617636
+      },
+      "45": {
+        "counties": 111,
+        "comparable": 95,
+        "comparable_2010": 36884323,
+        "comparable_2020": 38921622,
+        "residents_2020": 50126804,
+        "source_2020": "cp_guangxi",
+        "comparable_growth": 0.055234821579889105,
+        "comparable_share_2020": 0.7764632670377309
+      },
+      "46": {
+        "counties": 26,
+        "comparable": 8,
+        "comparable_2010": 3431608,
+        "comparable_2020": 4173658,
+        "residents_2020": 10081232,
+        "source_2020": "cp_hainan",
+        "comparable_growth": 0.2162397336758744,
+        "comparable_share_2020": 0.41400277267699026
       }
     },
     "counties_without_rate": {
@@ -643,9 +738,92 @@
       "370982": "township_totals_unreconciled",
       "371122": "township_totals_unreconciled",
       "371428": "township_totals_unreconciled",
-      "371482": "township_totals_unreconciled"
+      "371482": "township_totals_unreconciled",
+      "410104": "census7_estimated",
+      "410122": "census7_estimated",
+      "410184": "census7_estimated",
+      "410403": "census7_estimated",
+      "410422": "census7_estimated",
+      "420104": "township_totals_unreconciled",
+      "420111": "township_totals_unreconciled",
+      "420114": "township_totals_unreconciled",
+      "420115": "township_totals_unreconciled",
+      "420203": "township_totals_unreconciled",
+      "420222": "township_totals_unreconciled",
+      "420281": "township_totals_unreconciled",
+      "420502": "township_totals_unreconciled",
+      "420506": "township_totals_unreconciled",
+      "420602": "township_totals_unreconciled",
+      "420607": "township_totals_unreconciled",
+      "420684": "township_totals_unreconciled",
+      "420702": "township_totals_unreconciled",
+      "420882": "township_totals_unreconciled",
+      "420922": "township_totals_unreconciled",
+      "421024": "township_totals_unreconciled",
+      "421087": "township_totals_unreconciled",
+      "421122": "township_totals_unreconciled",
+      "421126": "township_totals_unreconciled",
+      "422823": "township_totals_unreconciled",
+      "422828": "township_totals_unreconciled",
+      "429004": "township_totals_unreconciled",
+      "429005": "township_totals_unreconciled",
+      "440111": "township_totals_unreconciled",
+      "440112": "township_totals_unreconciled",
+      "440114": "township_totals_unreconciled",
+      "440115": "township_totals_unreconciled",
+      "440118": "township_totals_unreconciled",
+      "440204": "township_totals_unreconciled",
+      "440224": "township_totals_unreconciled",
+      "440306": "township_totals_unreconciled",
+      "440307": "township_totals_unreconciled",
+      "440309": "township_totals_unreconciled",
+      "440310": "township_totals_unreconciled",
+      "440311": "township_totals_unreconciled",
+      "440402": "township_totals_unreconciled",
+      "440507": "township_totals_unreconciled",
+      "440881": "township_totals_unreconciled",
+      "440904": "township_totals_unreconciled",
+      "441202": "township_totals_unreconciled",
+      "441602": "township_totals_unreconciled",
+      "441781": "township_totals_unreconciled",
+      "442000": "township_totals_unreconciled",
+      "445202": "township_totals_unreconciled",
+      "450102": "township_totals_unreconciled",
+      "450105": "township_totals_unreconciled",
+      "450107": "township_totals_unreconciled",
+      "450108": "township_totals_unreconciled",
+      "450110": "township_totals_unreconciled",
+      "450204": "township_totals_unreconciled",
+      "450205": "township_totals_unreconciled",
+      "450323": "township_totals_unreconciled",
+      "450405": "township_totals_unreconciled",
+      "450422": "township_totals_unreconciled",
+      "450603": "township_totals_unreconciled",
+      "450702": "township_totals_unreconciled",
+      "450721": "township_totals_unreconciled",
+      "450722": "township_totals_unreconciled",
+      "451102": "township_totals_unreconciled",
+      "451402": "township_totals_unreconciled",
+      "460107": "township_totals_unreconciled",
+      "460202": "township_totals_unreconciled",
+      "460203": "township_totals_unreconciled",
+      "460204": "township_totals_unreconciled",
+      "460205": "township_totals_unreconciled",
+      "460301": "township_totals_unreconciled",
+      "460302": "baseline_unavailable",
+      "469002": "township_totals_unreconciled",
+      "469005": "township_totals_unreconciled",
+      "469006": "township_totals_unreconciled",
+      "469007": "township_totals_unreconciled",
+      "469022": "township_totals_unreconciled",
+      "469023": "township_totals_unreconciled",
+      "469024": "township_totals_unreconciled",
+      "469025": "township_totals_unreconciled",
+      "469027": "township_totals_unreconciled",
+      "469029": "township_totals_unreconciled",
+      "469030": "township_totals_unreconciled"
     },
-    "hex_rates": 2717,
-    "published_hex_rates": 2530
+    "hex_rates": 4155,
+    "published_hex_rates": 3956
   }
 }

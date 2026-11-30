@@ -1,6 +1,6 @@
 {
   "census_at": "2020-11-01T00:00:00+08:00",
-  "csv_sha256": "a1877ce61a2b1f191b2270a16792644652cb9abf0f9b03ebd7d91b1ed2ee46b1",
+  "csv_sha256": "e1681694bd6ede42b3a9f3e5355901dc7abd1317ebb604a2cccb11849e4884e2",
   "province_controls": {
     "publisher": "国家统计局",
     "title": "第七次全国人口普查公报（第三号）表 3-1 各地区人口",
@@ -230,6 +230,78 @@
       "region_code": "370000",
       "county_count": 136,
       "resident_total": 101527453
+    },
+    "cp_henan": {
+      "kind": "citypopulation",
+      "province": "河南",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/henan/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/henan.html",
+      "sha256": "f40c6c782d68cf5c859af380c43e466c05507b3dcc5081167a99054e07b077fc",
+      "region_code": "410000",
+      "county_count": 157,
+      "resident_total": 99365519
+    },
+    "cp_hubei": {
+      "kind": "citypopulation",
+      "province": "湖北",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/hubei/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/hubei.html",
+      "sha256": "9e234da3871840ce161c3553fae2f975ba7f4ccf60592c54d64283821eb3dc10",
+      "region_code": "420000",
+      "county_count": 103,
+      "resident_total": 57752557
+    },
+    "cp_hunan": {
+      "kind": "citypopulation",
+      "province": "湖南",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/hunan/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/hunan.html",
+      "sha256": "90a259d43bd2009e55ca1c99a646542da6b660720832214be7e0e61b32f98798",
+      "region_code": "430000",
+      "county_count": 122,
+      "resident_total": 66444864
+    },
+    "cp_guangdong": {
+      "kind": "citypopulation",
+      "province": "广东",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/guangdong/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/guangdong.html",
+      "sha256": "a1505bf7410e36c436f7704d2be26f1148f7607d644b258d9d5b4dd2d9dd391e",
+      "region_code": "440000",
+      "county_count": 124,
+      "resident_total": 126012510
+    },
+    "cp_guangxi": {
+      "kind": "citypopulation",
+      "province": "广西",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/guangxi/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/guangxi.html",
+      "sha256": "156539c44572e7e2ff7559a0834e2d6a1b1c3110ba36ae0f2af0fa56e118e114",
+      "region_code": "450000",
+      "county_count": 111,
+      "resident_total": 50126804
+    },
+    "cp_hainan": {
+      "kind": "citypopulation",
+      "province": "海南",
+      "publisher": "City Population（Thomas Brinkhoff 据国家统计局及各地统计局资料汇编，第三方）",
+      "url": "https://www.citypopulation.de/en/china/hainan/admin/",
+      "table": "Administrative Division · Population Census 2020-11-01",
+      "file": "sources/citypopulation/hainan.html",
+      "sha256": "bd5d250db88644b7ac8fb97e0018dec56e9979503dda6c97c2e98ac0c4dd6f4f",
+      "region_code": "460000",
+      "county_count": 26,
+      "resident_total": 10081232
     }
   },
   "source_notes": "京津分区数取自当地统计局七普公报；其余省份县级数取自 City Population 分县表（第三方汇编，开发区、管理区人口按来源表归入所属区县），各省合计须与国家统计局七普公报表 3-1 逐人相等。",

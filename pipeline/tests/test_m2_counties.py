@@ -61,7 +61,12 @@ class CountyCrosswalkTest(unittest.TestCase):
         np.testing.assert_allclose(totals["county_pop_weight"], 1)
         uncovered = self.frame.filter(~code.is_in(seed["county_code"].to_list()))
         self.assertEqual(uncovered["residents_2020_allocated"].null_count(), uncovered.height)
-        self.assertTrue((covered["worldpop_mass"].is_null() == covered["residents_2020_allocated"].is_null()).all())
+        by_raster = covered.filter(~code.is_in(self.report["area_weighted_counties"]))
+        self.assertTrue((by_raster["worldpop_mass"].is_null() == by_raster["residents_2020_allocated"].is_null()).all())
+        # 落在 WorldPop 栅格外的县（南海诸岛）退回按交片面积分配，交片全部有人数
+        by_area = covered.filter(code.is_in(self.report["area_weighted_counties"]))
+        self.assertEqual(by_area["residents_2020_allocated"].null_count(), 0)
+        np.testing.assert_allclose(by_area.group_by("county_code").agg(pl.col("county_pop_weight").sum())["county_pop_weight"], 1)
 
     def test_fractional_raster_edges_and_nodata(self):
         projection = pyproj.Transformer.from_crs("EPSG:4326", CRS_CHINA, always_xy=True)

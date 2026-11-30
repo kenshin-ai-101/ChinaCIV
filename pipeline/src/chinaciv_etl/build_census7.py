@@ -117,18 +117,22 @@ def allocate(total, weights):
     return people
 
 
-def population_columns(src, pieces, total):
+def population_columns(src, pieces, total, areas):
+    """按 WorldPop 质量分配；全县没有正质量时（南海诸岛落在栅格外）退回按交片面积分配，返回是否退回。"""
     masses = [pixel_mass(src, piece) for piece in pieces]
     observed = [i for i, mass in enumerate(masses) if mass is not None]
     weights = np.array([masses[i] for i in observed])
+    by_area = weights.sum() <= 0 if len(weights) else True
+    if by_area:
+        observed, weights = list(range(len(pieces))), np.asarray(areas, dtype=float)
     counts = allocate(total, weights)
     weight_total = weights.sum()
     people = [None] * len(pieces)
     shares = [None] * len(pieces)
-    for i, count in zip(observed, counts):
+    for i, weight, count in zip(observed, weights, counts):
         people[i] = int(count)
-        shares[i] = float(masses[i] / weight_total)
-    return masses, shares, people
+        shares[i] = float(weight / weight_total)
+    return masses, shares, people, by_area
 
 
 def load_hexes():
@@ -174,7 +178,7 @@ def build(mode="retrocast"):
         raise ValueError(f"Incomplete census coverage in seeded provinces: {gaps}")
 
     hexes, tree, grid_digest = load_hexes()
-    records, coverage, missing = [], {}, {}
+    records, coverage, missing, area_weighted = [], {}, {}, []
     raster = RAW_DIR / "worldpop/chn_ppp_2020_1km.tif"
     with rasterio.open(raster) as src:
         for county in counties.itertuples():
@@ -193,7 +197,9 @@ def build(mode="retrocast"):
             county_area = geom.area / 1e6
             coverage[code] = covered / county_area
             if code in seed:
-                masses, shares, people = population_columns(src, pieces, seed[code]["residents_2020"])
+                masses, shares, people, by_area = population_columns(src, pieces, seed[code]["residents_2020"], areas)
+                if by_area:
+                    area_weighted.append(code)
             else:
                 masses = shares = people = [None] * len(ids)
             for h, area, mass, share, pop in zip(ids, areas, masses, shares, people):
@@ -219,6 +225,7 @@ def build(mode="retrocast"):
               "seed_residents": sum(s["residents_2020"] for s in seed.values()),
               "allocated_residents": crosswalk["residents_2020_allocated"].sum(),
               "min_seed_county_area_coverage": min(coverage[c] for c in seed),
+              "area_weighted_counties": area_weighted,
               "seed_pieces_without_raster": crosswalk.filter(pl.col("county_code").is_in(list(seed))
                                                              & pl.col("worldpop_mass").is_null()).height}
     OUTPUT.mkdir(parents=True, exist_ok=True)
