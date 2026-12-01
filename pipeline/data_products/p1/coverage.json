@@ -1,0 +1,221 @@
+{
+  "grid_input_digest": "8603ca99b2ade0e2b4083ecd118a8711c2aee29b34db85e2d43f4809cfa1c9f1",
+  "seed_files": {
+    "worldclim": {
+      "wc2.1_2.5m_bio1_bio12_china_int16.tif": "c7ff66c88462db4cb67c5e8b5404bb1f9f678eae858ee9b84d0305cbd9258ddc"
+    },
+    "acag_pm25": {
+      "README.txt": "23e56543480018f856b713e8f17a7a49839db2852ee42ce496465a267aa9c2f7",
+      "V6GL02.04.CNNPM25.0p10.AS.202301-202312.nc": "543de3d4b0a0e97c2b458fc3b737a90b2c7053fc543bcc8646f34bf3c2d574cd"
+    },
+    "usgs_eq": {
+      "events.csv.gz": "8b2c9c770d14c17e981df89dd383b393e2c4a9844f5e5217a5f2150f038d7350",
+      "sources/usgs_m45_1920_1960.csv.gz": "d68d7fa63129dfb5339022548b2866d0c9e6052838a318399ad72308c9e843a4",
+      "sources/usgs_m45_1960_1980.csv.gz": "e8edfac13f470ec38b5299743a5597afa45cecd98717d6da978bac623fd0d6ce",
+      "sources/usgs_m45_1980_1995.csv.gz": "4045227c4f6d10c45bb8022dde32b7dbdbaef29dd1cb42858b59eea6dae111c3",
+      "sources/usgs_m45_1995_2010.csv.gz": "99437ef5fa4655881321b0400a0f4babc5a9274b7480daaa6e769689d3ee4e63",
+      "sources/usgs_m45_2010_2026.csv.gz": "a935a134f81ac98d2b68161cda4c7340a141260c84b9bebabbe77faff746bc9c"
+    },
+    "ibtracs": {
+      "cma_track.csv.gz": "bf9e2a705d275d6d06dbd7957e8cd752ab683805297d9328c392c17678c2a09b"
+    },
+    "wri_power": {
+      "nea_2019_power_statistics.htm": "128176b2b65bc3a2741f6fbea490d9f0a76ba8a63753a91e7bdeadfad24ba606",
+      "plants.csv": "0d35ee117bb378a388614c4542f34b716f7da8417b5e69a26b273b318d0db06b"
+    },
+    "usgs_mrds": {
+      "deposits.csv": "53e188e5dbfee2a87ce1ab14e050027958308982ace57a4e0fa96cd8c4cfb23c"
+    },
+    "osm_rail": {
+      "hsr_lines.csv.gz": "cb84b20454bd0d9b3768f097d414750dbe702ef23f7b27d13b715f3859c61300",
+      "hsr_station_funnel.json": "e2adcee410c9c3ccfca453996ce3060c7c03fad5ca294446b5f738338b18e7ff",
+      "hsr_stations.csv": "a6e71785f1f6c75e0e5f0e26cf89c4b8eeb8035788d7a661417275c4b1136834"
+    }
+  },
+  "parquet_sha256": {
+    "hex_lenses": "3cfb19322d1541f97f1e3f55c667eb3179017ebec3789f33e1a99dc7fa654321",
+    "power_plants": "323f92d5779e525bb54c5442f86be785abffbc8a596b082b2dbdeb6e0065e6e3",
+    "power_provinces": "55003123226cecb59ad0b6a42d2d396518d6a0149e64d25b34c47d08257dc898",
+    "mines": "908b46bcc972d3b00670d58ee149317d3c3f4ccf62317168d717a6f70bdc6567",
+    "mine_provinces": "539723ab494e58ed6833302d95d0711468f6d1378714d5510c6c8c9f65c6194e"
+  },
+  "lenses": {
+    "precip_mm": {
+      "hexes": 18209,
+      "no_data": 152,
+      "zero": 0,
+      "p02": 29.5,
+      "p05": 36.9,
+      "p50": 484.5,
+      "p95": 1639.32,
+      "p98": 1783.168,
+      "min": 12.4,
+      "max": 3569.4
+    },
+    "temp_c": {
+      "hexes": 18209,
+      "no_data": 152,
+      "zero": 8,
+      "p02": -7.26,
+      "p05": -5.736,
+      "p50": 7.03,
+      "p95": 19.54,
+      "p98": 21.79,
+      "min": -14.33,
+      "max": 28.3
+    },
+    "pm25": {
+      "hexes": 18306,
+      "no_data": 55,
+      "zero": 0,
+      "p02": 8.561,
+      "p05": 9.56,
+      "p50": 22.19,
+      "p95": 49.32,
+      "p98": 60.718,
+      "min": 6.53,
+      "max": 88.88
+    },
+    "seismic_m45_50km": {
+      "hexes": 18361,
+      "no_data": 0,
+      "zero": 7842,
+      "p02": 0.0,
+      "p05": 0.0,
+      "p50": 1.0,
+      "p95": 25.0,
+      "p98": 44.0,
+      "min": 0.0,
+      "max": 833.0
+    },
+    "typhoon_storms_200km": {
+      "hexes": 18361,
+      "no_data": 0,
+      "zero": 13226,
+      "p02": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 74.0,
+      "p98": 135.0,
+      "min": 0.0,
+      "max": 234.0
+    },
+    "typhoon_per_year": {
+      "hexes": 18361,
+      "no_data": 0,
+      "zero": 13226,
+      "p02": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.974,
+      "p98": 1.776,
+      "min": 0.0,
+      "max": 3.079
+    },
+    "hsr_km": {
+      "hexes": 18264,
+      "no_data": 97,
+      "zero": 0,
+      "p02": 6.513,
+      "p05": 11.34,
+      "p50": 144.955,
+      "p95": 1221.829,
+      "p98": 1399.383,
+      "min": 0.34,
+      "max": 1632.82
+    }
+  },
+  "sources": {
+    "wri_power": {
+      "plants": 4274,
+      "plants_mainland": 4225,
+      "plants_hk_mo_tw": 49,
+      "unassigned_province": 0,
+      "national_check_vs_nea_2019": {
+        "by_type": {
+          "火电": {
+            "wri_mw": 1005386.9,
+            "nea_2019_mw": 1190550.0,
+            "coverage": 0.8445
+          },
+          "水电": {
+            "wri_mw": 259025.6,
+            "nea_2019_mw": 356400.0,
+            "coverage": 0.7268
+          },
+          "核电": {
+            "wri_mw": 33402.0,
+            "nea_2019_mw": 48740.0,
+            "coverage": 0.6853
+          },
+          "并网风电": {
+            "wri_mw": 50990.4,
+            "nea_2019_mw": 210050.0,
+            "coverage": 0.2428
+          },
+          "并网太阳能发电": {
+            "wri_mw": 54801.8,
+            "nea_2019_mw": 204680.0,
+            "coverage": 0.2677
+          },
+          "全口径": {
+            "wri_mw": 1403632.8,
+            "nea_2019_mw": 2010660.0,
+            "coverage": 0.6981
+          }
+        },
+        "wri_clean_share": 0.2837,
+        "nea_2019_non_fossil_share": 0.4078
+      }
+    },
+    "usgs_mrds": {
+      "deposits": 1092,
+      "unassigned_province": [
+        {
+          "dep_id": "10182960",
+          "site_name": "Qingdao Aluminum Fabrication Plt.",
+          "state": "Shandong [Shantung]",
+          "latitude": 39.06503,
+          "longitude": 120.36585
+        },
+        {
+          "dep_id": "10255710",
+          "site_name": "(Facility) Shenyang Zn/Pb/Cu Smelt/Refinery",
+          "state": "Liaoning",
+          "latitude": 43.63156,
+          "longitude": 134.04869
+        }
+      ],
+      "by_group": {
+        "aluminum": 49,
+        "chemical": 118,
+        "copper": 157,
+        "energy": 13,
+        "ferrous": 352,
+        "lead_zinc": 100,
+        "ni_co": 10,
+        "other": 13,
+        "pgm": 7,
+        "precious": 92,
+        "rare": 27,
+        "w_sn_mo_sb": 154
+      }
+    },
+    "osm_rail": {
+      "stations": 1570,
+      "funnel": {
+        "1_near_loose_hsr_records": 2213,
+        "2_near_highspeed_yes_records": 1942,
+        "3_without_yards": 1920,
+        "4_hsr_side_or_relation_member": 1600,
+        "4b_manifest_overrides_added": 3,
+        "5_stations_after_same_name_merge": 1570,
+        "in_relation": 1134
+      },
+      "stations_node": 1482,
+      "stations_way": 88,
+      "hsr_ways": 80942,
+      "hsr_way_km": 91072
+    }
+  }
+}

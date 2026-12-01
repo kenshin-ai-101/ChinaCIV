@@ -1,0 +1,27 @@
+{
+  "title": "ACAG 卫星反演地表 PM2.5 年均值 V6.GL.02.04（亚洲裁切，0.10°，2023 年）",
+  "publisher": "Washington University in St. Louis, Atmospheric Composition Analysis Group (Shen et al., 2024)",
+  "homepage": "https://www.satpm.org/v6-gl-02-04",
+  "license": "CC BY 4.0（来源页标注）",
+  "retrieved_utc": "2026-12-01T01:03:39Z",
+  "vintage": "2023 年年均值（V6.GL.02.04，2025-06-23 发布）",
+  "notes": "原件 1.1 MB 原样入库即种子。netCDF 变量 PM25，单位 µg/m³，-999 为缺测。README 记录各版本变更。",
+  "originals": {
+    "pm25_2023": {
+      "url": "https://satpmdata.s3.amazonaws.com/archive/V6GL0204/CNNPM25c0p10/Annual/AS/V6GL02.04.CNNPM25.0p10.AS.202301-202312.nc",
+      "rel_path": "acag/V6GL02.04.CNNPM25.0p10.AS.202301-202312.nc",
+      "sha256": "543de3d4b0a0e97c2b458fc3b737a90b2c7053fc543bcc8646f34bf3c2d574cd",
+      "bytes": 1098438
+    },
+    "readme": {
+      "url": "https://satpmdata.s3.amazonaws.com/archive/V6GL0204/CNNPM25c0p10/README.txt",
+      "rel_path": "acag/README.txt",
+      "sha256": "23e56543480018f856b713e8f17a7a49839db2852ee42ce496465a267aa9c2f7",
+      "bytes": 1814
+    }
+  },
+  "seed_files": {
+    "README.txt": "23e56543480018f856b713e8f17a7a49839db2852ee42ce496465a267aa9c2f7",
+    "V6GL02.04.CNNPM25.0p10.AS.202301-202312.nc": "543de3d4b0a0e97c2b458fc3b737a90b2c7053fc543bcc8646f34bf3c2d574cd"
+  }
+}

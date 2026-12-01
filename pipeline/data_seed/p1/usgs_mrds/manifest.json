@@ -1,0 +1,20 @@
+{
+  "title": "USGS 矿产资源数据系统 MRDS（中国与台湾记录）",
+  "publisher": "U.S. Geological Survey, Mineral Resources Program",
+  "homepage": "https://mrdata.usgs.gov/mrds/",
+  "license": "Public Domain（美国联邦政府作品）",
+  "retrieved_utc": "2026-12-01T01:02:45Z",
+  "vintage": "MRDS 2011 年起停止更新；csv 包 2022-08-23 打包",
+  "notes": "原 zip 26 MB 不入库；种子 deposits.csv 只留 country 为 China、Taiwan 的记录与 14 个字段。",
+  "originals": {
+    "mrds_zip": {
+      "url": "https://mrdata.usgs.gov/mrds/mrds-csv.zip",
+      "rel_path": "mrds/mrds-csv.zip",
+      "sha256": "31be4baaa86b082787bc74989146183db21badf7157db39b3f0a6fe0b38a5477",
+      "bytes": 25791223
+    }
+  },
+  "seed_files": {
+    "deposits.csv": "53e188e5dbfee2a87ce1ab14e050027958308982ace57a4e0fa96cd8c4cfb23c"
+  }
+}

@@ -1,7 +1,8 @@
-# 《坤舆九州志 · TERRA SINICA》全量 30 项公开数据源清单
+# 《坤舆九州志 · TERRA SINICA》全量 31 项公开数据源清单（P1 起地震与台风分列）
 # 采集纪律：
 #   - fetch_mode: auto_direct    -> A 类：由 pipeline/fetch_all.py 从公开直链/API 全自动下载
 #   - fetch_mode: seed_verified  -> B 类：源自官方统计公报/年鉴或开源学术仓，固化至 pipeline/data_seed/ 并附出处、年份与 SHA-256 校验和
+#     P1 起 A 类直链源同样以 seed_verified 归档：清单登记原件 URL/日期/哈希，种子由 seed_p1 从原件逐字节重建
 # 合规红线：
 #   1. 国界与海疆严格遵循自然资源部标准地图口径（含完整 34 省、台湾、钓鱼岛及南海九段线）
 #   2. 严禁接入任何现役军事基地、靶场或驻军涉密数据；以公开航天发射场、大科学装置与历史关隘替代
@@ -171,17 +172,19 @@ sources:
     used_for: "全口径 34 省切换及港澳台独立省/都会详情卡（明确标注币种汇率换算基准年）"
 
   # ==================== 3. 交通网络、港航与国家大动脉 (5 项) ====================
-  - id: osm_hsr
+  - id: osm_rail
     category: transport
-    fetch_mode: auto_direct
+    fetch_mode: seed_verified
     granularity: hex
-    title: "OpenStreetMap 中国高速铁路网与高铁站节点"
-    title_en: "OpenStreetMap China High-Speed Rail Network & Stations"
+    title: "OpenStreetMap 中国高铁线与高铁客运站（Geofabrik 2026-01-01 年度快照抽取）"
+    title_en: "OpenStreetMap China High-Speed Rail Lines & Stations (Geofabrik 2026-01-01 snapshot)"
     publisher: "OpenStreetMap Contributors (Geofabrik)"
     homepage: "https://download.geofabrik.de/asia/china.html"
-    vintage: "2025"
-    license: "ODbL"
-    used_for: "八纵八横高铁地图线网、高铁通达时效视角、复兴号高频走廊骨架"
+    vintage: "2026-01-01"
+    license: "ODbL 1.0"
+    used_for: "最近高铁站直线距离视角（P1）；高铁线骨架留给 P4 商路"
+    seed: "data_seed/p1/osm_rail/（1.4 GB 原件不入库，清单登记 URL、MD5、SHA-256）"
+
 
   - id: osm_expressways
     category: transport
@@ -232,29 +235,34 @@ sources:
     used_for: "地图 Z-85 可悬停多模商路弧线（高铁/民航/水运/能源）及双城运力详情浮窗"
 
   # ==================== 4. 能源、矿产与产业集群 (4 项) ====================
-  - id: wri_gem_power
+  - id: wri_power
     category: energy
-    fetch_mode: auto_direct
+    fetch_mode: seed_verified
     granularity: point
-    title: "WRI Global Power Plant Database & Global Energy Monitor 中国电厂开源集"
-    title_en: "WRI GPPD & Global Energy Monitor China Power Fleet"
-    publisher: "World Resources Institute / Global Energy Monitor"
+    title: "WRI 全球电厂数据库 v1.3.0（中国与台湾记录）"
+    title_en: "WRI Global Power Plant Database v1.3.0 (China & Taiwan records)"
+    publisher: "World Resources Institute"
     homepage: "https://datasets.wri.org/dataset/globalpowerplantdatabase"
-    vintage: "2024"
+    vintage: "v1.3.0（2021，停更）"
     license: "CC BY 4.0"
-    used_for: "火电、水电、核电、风电、光伏大型发电设施斜角圆章、省域清洁能源占比视角、能源顾问"
+    used_for: "电厂点位图层（P1）；省级登记装机汇总与国家能源局 2019 年分类型覆盖率核对作 P2 对照基线"
+    seed: "data_seed/p1/wri_power/"
+    compliance_note: "风电、光伏登记装机仅覆盖官方约 24%、27%，省级清洁能源占比不作视角发布（2026-11-30 主人拍板）"
 
-  - id: usgs_gem_mines
+
+  - id: usgs_mrds
     category: energy
-    fetch_mode: auto_direct
+    fetch_mode: seed_verified
     granularity: point
-    title: "USGS 全球矿产资源与 GEM 中国大型煤矿/铁矿/锂稀土/油气田分布"
-    title_en: "USGS Mineral Resources & GEM China Coal/Oil/Gas/Critical Minerals"
-    publisher: "USGS / Global Energy Monitor"
-    homepage: "https://mrdata.usgs.gov/"
-    vintage: "2024"
-    license: "Public Domain / CC BY 4.0"
-    used_for: "煤炭、铁矿、金/铜、锂、稀土、油气田等战略矿产圆章与资源点分布"
+    title: "USGS 矿产资源数据系统 MRDS（中国与台湾记录）"
+    title_en: "USGS Mineral Resources Data System (China & Taiwan records)"
+    publisher: "USGS"
+    homepage: "https://mrdata.usgs.gov/mrds/"
+    vintage: "2011 年停更（2022-08 打包）"
+    license: "Public Domain"
+    used_for: "矿产点位与省资源组计数（P4 省资源徽章的数据底座）"
+    seed: "data_seed/p1/usgs_mrds/"
+
 
   - id: miit_clusters_listed
     category: economy
@@ -343,38 +351,57 @@ sources:
     license: "学术分类引用"
     used_for: "「汉语方言与民族语系」12 分类着色视角（替代美国宗教传统分类视角）、文化与方言顾问"
 
-  - id: worldclim_era5
+  - id: worldclim
     category: climate
-    fetch_mode: auto_direct
+    fetch_mode: seed_verified
     granularity: hex
-    title: "WorldClim v2.1 / ERA5 中国多年平均降水量与年均气温栅格"
-    title_en: "WorldClim v2.1 30-Year Mean Precipitation & Temperature Grids"
-    publisher: "WorldClim / UC Davis & ECMWF"
-    homepage: "https://www.worldclim.org/"
-    vintage: "1970–2000 / ERA5 1991–2020"
-    license: "CC BY-SA 4.0"
-    used_for: "年均降水量视角（秦岭-淮河 800mm / 400mm 等降水量线清晰可见）与年均气温视角"
+    title: "WorldClim v2.1 1970—2000 年均气温与年降水量（2.5 弧分）"
+    title_en: "WorldClim v2.1 1970–2000 Mean Annual Temperature & Annual Precipitation (2.5 arc-min)"
+    publisher: "WorldClim / Fick & Hijmans (2017)"
+    homepage: "https://www.worldclim.org/data/worldclim21.html"
+    vintage: "1970—2000 常年值"
+    license: "CC BY 4.0（WorldClim 2.1 使用条款）"
+    used_for: "年均降水量视角（秦岭-淮河 800 mm 线、400 mm 线）与年均气温视角"
+    seed: "data_seed/p1/worldclim/（658 MB 原 zip 不入库）"
+
 
   - id: acag_pm25
     category: climate
-    fetch_mode: auto_direct
+    fetch_mode: seed_verified
     granularity: hex
-    title: "ACAG 卫星反演全球地表 PM2.5 年均浓度栅格（V5.GL.04）"
-    title_en: "ACAG Satellite-Derived Annual Surface PM2.5 Grid"
+    title: "ACAG 卫星反演地表 PM2.5 年均值 V6.GL.02.04（亚洲 0.1°，2023）"
+    title_en: "ACAG Satellite-Derived Surface PM2.5 V6.GL.02.04 (Asia 0.1°, 2023)"
     publisher: "Washington University in St. Louis Atmospheric Composition Analysis Group"
-    homepage: "https://sites.wustl.edu/acag/datasets/surface-pm2-5/"
+    homepage: "https://www.satpm.org/v6-gl-02-04"
     vintage: "2023"
-    license: "Open Academic License"
-    used_for: "年均 PM2.5 空气质量视角、宜居与生态评估"
+    license: "CC BY 4.0"
+    used_for: "年均 PM2.5 视角"
+    seed: "data_seed/p1/acag_pm25/（原件原样入库）"
 
-  - id: usgs_eq_ibtracs
+
+  - id: usgs_eq
     category: hazards
-    fetch_mode: auto_direct
+    fetch_mode: seed_verified
     granularity: hex
-    title: "USGS 百年历史地震目录（M≥4.5）+ NOAA IBTrACS 西北太平洋百年台风路径"
-    title_en: "USGS Earthquake Catalog (1920+) & NOAA IBTrACS Western Pacific Typhoon Tracks"
-    publisher: "USGS / NOAA NCEI"
-    homepage: "https://earthquake.usgs.gov/ & https://www.ncei.noaa.gov/products/international-best-track-archive"
-    vintage: "1920–2024"
+    title: "USGS ComCat 地震目录（M≥4.5，1920—2025）"
+    title_en: "USGS ComCat Earthquake Catalog (M4.5+, 1920–2025)"
+    publisher: "USGS Earthquake Hazards Program"
+    homepage: "https://earthquake.usgs.gov/fdsnws/event/1/"
+    vintage: "1920—2025（2026-12-01 UTC 查询）"
     license: "Public Domain"
-    used_for: "百年地震频次视角、百年台风影响频次视角、文化与防灾顾问"
+    used_for: "地震频次视角"
+    seed: "data_seed/p1/usgs_eq/（查询原始响应 gzip 入库）"
+
+  - id: ibtracs
+    category: hazards
+    fetch_mode: seed_verified
+    granularity: hex
+    title: "NOAA IBTrACS v04r01 西北太平洋最佳路径（CMA 分量）"
+    title_en: "NOAA IBTrACS v04r01 Western North Pacific Best Tracks (CMA component)"
+    publisher: "NOAA NCEI / 中国气象局上海台风研究所"
+    homepage: "https://www.ncei.noaa.gov/products/international-best-track-archive"
+    vintage: "1950—2025 年季"
+    license: "Public Domain"
+    used_for: "台风影响频次视角"
+    seed: "data_seed/p1/ibtracs/（115 MB 原件不入库）"
+

@@ -58,7 +58,7 @@ export interface LensMeta {
   name_en: string;
   group: 'people' | 'economy' | 'living' | 'knowledge' | 'culture' | 'climate' | 'land' | 'hazards';
   unit: string;
-  format: 'int' | 'pct' | 'pct_signed' | 'ratio' | 'cny' | 'dec1' | 'm' | 'cat';
+  format: 'int' | 'pct' | 'pct_signed' | 'ratio' | 'cny' | 'dec1' | 'dec2' | 'm' | 'mm' | 'degc' | 'km' | 'cat';
   ramp: string;
   scale?: 'linear' | 'log';
   domain?: [number, number];
@@ -194,6 +194,15 @@ export interface MapLayersData {
   scs_coast?: [number, number][][];
   scs_nine_dash?: [number, number][][];
   scs_islands?: [number, number][];
+  power_plants?: PowerPlantLayer;
+}
+
+// WRI 电厂点位：pts 每项为 [地图 x km, 地图 y km, 装机 MW, fuels 下标]
+export interface PowerPlantLayer {
+  fuels: { code: string; zh: string; en: string; color: string }[];
+  pts: [number, number, number, number][];
+  note_zh: string;
+  note_en: string;
 }
 
 export interface LayerToggles {
@@ -203,4 +212,5 @@ export interface LayerToggles {
   huLine: boolean;
   scsInset: boolean;
   terrainArt: boolean;
+  powerPlants: boolean;
 }

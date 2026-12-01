@@ -1,0 +1,20 @@
+{
+  "title": "WorldClim v2.1 1970—2000 生物气候变量 BIO1（年均气温）与 BIO12（年降水量），2.5 弧分",
+  "publisher": "WorldClim（Fick & Hijmans, 2017, Int. J. Climatol. 37:4302–4315）",
+  "homepage": "https://www.worldclim.org/data/worldclim21.html",
+  "license": "WorldClim 2.1 数据可自由用于研究与非商业用途，引用 Fick & Hijmans (2017)",
+  "retrieved_utc": "2026-12-01T01:32:00Z",
+  "vintage": "1970—2000 年常年值（原 zip Last-Modified 2019-09-10）",
+  "notes": "658 MB 原 zip 不入库（stash 19931c0 的做法是 HTTP Range 读窗口，P1 改为下载整包登记哈希）。种子取 72–136.5°E、2.4–54.5°N 窗口（南界含南海插图），BIO1 ×10 取整、BIO12 取整，写成 int16 两波段 GeoTIFF（deflate + predictor 2），缺测 −32768。",
+  "originals": {
+    "bio_zip": {
+      "url": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_2.5m_bio.zip",
+      "rel_path": "worldclim/wc2.1_2.5m_bio.zip",
+      "sha256": "acdc818765cb362d61c1bd88ee3ae7312e81da54ae2a8d87188bdcbe9b828ace",
+      "bytes": 658405521
+    }
+  },
+  "seed_files": {
+    "wc2.1_2.5m_bio1_bio12_china_int16.tif": "c7ff66c88462db4cb67c5e8b5404bb1f9f678eae858ee9b84d0305cbd9258ddc"
+  }
+}
