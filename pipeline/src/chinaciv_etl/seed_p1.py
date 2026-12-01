@@ -9,10 +9,10 @@ from __future__ import annotations
 
 import argparse
 
-from .p1 import climate
+from .p1 import climate, pm25
 from .p1.archive import load_manifest, write_manifest
 
-SEEDERS = {m.SOURCE: m for m in (climate,)}
+SEEDERS = {m.SOURCE: m for m in (climate, pm25,)}
 
 
 def run(sources: list[str], check: bool) -> None:

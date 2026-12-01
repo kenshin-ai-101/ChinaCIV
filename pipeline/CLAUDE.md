@@ -15,6 +15,7 @@ src/chinaciv_etl/build_p1.py: P1 构建入口，核种子哈希后把七个来�
 src/chinaciv_etl/p1/archive.py: P1 归档底座：原件登记与下载核验、mtime=0 的确定性 gzip、确定性 CSV、写出或 --check 比对
 src/chinaciv_etl/p1/lattice.py: 格网点阵索引：经纬度点立方取整 O(1) 落格、格心邻域计数（可按组去重）、最近点距离、点 → 省（DataV 省面，海上点 60 km 内就近）
 src/chinaciv_etl/p1/climate.py: WorldClim 2.1 BIO1/BIO12 中国窗口 int16 种子（原 zip 不入库）；格网采样在 geo_layers.sample_worldclim
+src/chinaciv_etl/p1/pm25.py: ACAG V6.GL.02.04 2023 年 PM2.5，原件即种子，格心窗口均值
 src/chinaciv_etl/p1/publish.py: P1 产物到前端的唯一出口，只遍历 seed_p1.SEEDERS：各来源自带 LENS_SPECS（口径与色带域）、CATEGORY/USED_FOR、可选 frontend_layer；格网摘要或产物哈希不符即不发布
 src/chinaciv_etl/grid/hex_grid.py: China Albers 25 km 六边形格网；其源码参与 grid_input_digest，改动会使全部格网缓存与 M2 产物失效
 src/chinaciv_etl/spatial/geo_layers.py: 高程、覆被、WorldPop、WorldClim 采样（window_means 为格心窗口均值唯一实现）与矢量美术层

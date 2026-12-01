@@ -3,10 +3,14 @@
   "seed_files": {
     "worldclim": {
       "wc2.1_2.5m_bio1_bio12_china_int16.tif": "c7ff66c88462db4cb67c5e8b5404bb1f9f678eae858ee9b84d0305cbd9258ddc"
+    },
+    "acag_pm25": {
+      "README.txt": "23e56543480018f856b713e8f17a7a49839db2852ee42ce496465a267aa9c2f7",
+      "V6GL02.04.CNNPM25.0p10.AS.202301-202312.nc": "543de3d4b0a0e97c2b458fc3b737a90b2c7053fc543bcc8646f34bf3c2d574cd"
     }
   },
   "parquet_sha256": {
-    "hex_lenses": "d995d34cb8c20288c806767ad7a6cbf6bfcc3139246daf2aa5c490230f033741"
+    "hex_lenses": "5dd361710d7767d08d5d159f7c1dd52f92b987f2078cc8fe91418183841facf9"
   },
   "lenses": {
     "precip_mm": {
@@ -32,6 +36,18 @@
       "p98": 21.79,
       "min": -14.33,
       "max": 28.3
+    },
+    "pm25": {
+      "hexes": 18306,
+      "no_data": 55,
+      "zero": 0,
+      "p02": 8.561,
+      "p05": 9.56,
+      "p50": 22.19,
+      "p95": 49.32,
+      "p98": 60.718,
+      "min": 6.53,
+      "max": 88.88
     }
   },
   "sources": {}
