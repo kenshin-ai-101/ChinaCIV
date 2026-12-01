@@ -1,0 +1,20 @@
+{
+  "title": "NOAA IBTrACS v04r01 西北太平洋最佳路径（CMA 中国气象局分量）",
+  "publisher": "NOAA NCEI（Knapp et al., 2010）；路径与等级来自中国气象局上海台风研究所最佳路径",
+  "homepage": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+  "license": "Public Domain（NOAA）；CMA 最佳路径见 tcdata.typhoon.org.cn 使用说明",
+  "retrieved_utc": "2026-12-01T01:02:50Z",
+  "vintage": "1950—2025 年季（原件 Last-Modified 2026-11-29T15:07:39Z）",
+  "notes": "原件 115 MB 每日原地更新，不入库；种子只留 TRACK_TYPE=main 且有 CMA 定位的点。",
+  "originals": {
+    "wp_csv": {
+      "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.WP.list.v04r01.csv",
+      "rel_path": "ibtracs/ibtracs.WP.list.v04r01.csv",
+      "sha256": "83bf4b39a266b327a80ad2e6a701afb730f3ed7e47cf07891ce207551950e569",
+      "bytes": 114737486
+    }
+  },
+  "seed_files": {
+    "cma_track.csv.gz": "bf9e2a705d275d6d06dbd7957e8cd752ab683805297d9328c392c17678c2a09b"
+  }
+}

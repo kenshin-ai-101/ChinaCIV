@@ -7,10 +7,21 @@
     "acag_pm25": {
       "README.txt": "23e56543480018f856b713e8f17a7a49839db2852ee42ce496465a267aa9c2f7",
       "V6GL02.04.CNNPM25.0p10.AS.202301-202312.nc": "543de3d4b0a0e97c2b458fc3b737a90b2c7053fc543bcc8646f34bf3c2d574cd"
+    },
+    "usgs_eq": {
+      "events.csv.gz": "8b2c9c770d14c17e981df89dd383b393e2c4a9844f5e5217a5f2150f038d7350",
+      "sources/usgs_m45_1920_1960.csv.gz": "d68d7fa63129dfb5339022548b2866d0c9e6052838a318399ad72308c9e843a4",
+      "sources/usgs_m45_1960_1980.csv.gz": "e8edfac13f470ec38b5299743a5597afa45cecd98717d6da978bac623fd0d6ce",
+      "sources/usgs_m45_1980_1995.csv.gz": "4045227c4f6d10c45bb8022dde32b7dbdbaef29dd1cb42858b59eea6dae111c3",
+      "sources/usgs_m45_1995_2010.csv.gz": "99437ef5fa4655881321b0400a0f4babc5a9274b7480daaa6e769689d3ee4e63",
+      "sources/usgs_m45_2010_2026.csv.gz": "a935a134f81ac98d2b68161cda4c7340a141260c84b9bebabbe77faff746bc9c"
+    },
+    "ibtracs": {
+      "cma_track.csv.gz": "bf9e2a705d275d6d06dbd7957e8cd752ab683805297d9328c392c17678c2a09b"
     }
   },
   "parquet_sha256": {
-    "hex_lenses": "5dd361710d7767d08d5d159f7c1dd52f92b987f2078cc8fe91418183841facf9"
+    "hex_lenses": "bbc0c972da6881c57b60208aee322f39f2278d0d0d7107e7cc0b057c5c8b6fd2"
   },
   "lenses": {
     "precip_mm": {
@@ -48,6 +59,42 @@
       "p98": 60.718,
       "min": 6.53,
       "max": 88.88
+    },
+    "seismic_m45_50km": {
+      "hexes": 18361,
+      "no_data": 0,
+      "zero": 7842,
+      "p02": 0.0,
+      "p05": 0.0,
+      "p50": 1.0,
+      "p95": 25.0,
+      "p98": 44.0,
+      "min": 0.0,
+      "max": 833.0
+    },
+    "typhoon_storms_200km": {
+      "hexes": 18361,
+      "no_data": 0,
+      "zero": 13226,
+      "p02": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 74.0,
+      "p98": 135.0,
+      "min": 0.0,
+      "max": 234.0
+    },
+    "typhoon_per_year": {
+      "hexes": 18361,
+      "no_data": 0,
+      "zero": 13226,
+      "p02": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.974,
+      "p98": 1.776,
+      "min": 0.0,
+      "max": 3.079
     }
   },
   "sources": {}

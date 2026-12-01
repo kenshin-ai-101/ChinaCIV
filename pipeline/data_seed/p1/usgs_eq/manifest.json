@@ -1,0 +1,49 @@
+{
+  "title": "USGS ComCat 地震目录（FDSN event 接口，M≥4.5，1920—2025 年，0–56°N、70–137°E）",
+  "publisher": "U.S. Geological Survey, Earthquake Hazards Program",
+  "homepage": "https://earthquake.usgs.gov/fdsnws/event/1/",
+  "license": "Public Domain（美国联邦政府作品）",
+  "retrieved_utc": "2026-12-01T01:04:44Z",
+  "vintage": "1920-01-01 至 2025-12-31（查询时目录版本）",
+  "notes": "目录会持续修订，五段查询的原始响应以下载当日为准，gzip 后归档在 sources/；种子 events.csv.gz 从归档重建（只留 type=earthquake、M≥4.5、1920-01-01 至 2025-12-31，按 id 去重）。",
+  "originals": {
+    "q_1920_1960": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?starttime=1920-01-01T00:00:00&endtime=1960-01-01T00:00:00&minmagnitude=4.5&minlatitude=0&maxlatitude=56&minlongitude=70&maxlongitude=137&orderby=time-asc&format=csv",
+      "rel_path": "usgs_eq/usgs_m45_1920_1960.csv",
+      "sha256": "729e5cd79076f0ccf42f7801bef4d2299a41997bb3e4b5b1a3131c620b6d04ae",
+      "bytes": 315927
+    },
+    "q_1960_1980": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?starttime=1960-01-01T00:00:00&endtime=1980-01-01T00:00:00&minmagnitude=4.5&minlatitude=0&maxlatitude=56&minlongitude=70&maxlongitude=137&orderby=time-asc&format=csv",
+      "rel_path": "usgs_eq/usgs_m45_1960_1980.csv",
+      "sha256": "8b3715b861633dc6f6ad6c042b0774321d061cd2e9d336ba41e1e5f7b553c7a3",
+      "bytes": 862995
+    },
+    "q_1980_1995": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?starttime=1980-01-01T00:00:00&endtime=1995-01-01T00:00:00&minmagnitude=4.5&minlatitude=0&maxlatitude=56&minlongitude=70&maxlongitude=137&orderby=time-asc&format=csv",
+      "rel_path": "usgs_eq/usgs_m45_1980_1995.csv",
+      "sha256": "19dd25b3dd6294bbfdfd44bb71d312daa9f5b1f48952b2ba0ec866eaae3cabc1",
+      "bytes": 1837833
+    },
+    "q_1995_2010": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?starttime=1995-01-01T00:00:00&endtime=2010-01-01T00:00:00&minmagnitude=4.5&minlatitude=0&maxlatitude=56&minlongitude=70&maxlongitude=137&orderby=time-asc&format=csv",
+      "rel_path": "usgs_eq/usgs_m45_1995_2010.csv",
+      "sha256": "a030f675871485639e3847e9e3cda5a10ef936bdcf8618a4577724e42499fbb2",
+      "bytes": 2940606
+    },
+    "q_2010_2026": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?starttime=2010-01-01T00:00:00&endtime=2026-01-01T00:00:00&minmagnitude=4.5&minlatitude=0&maxlatitude=56&minlongitude=70&maxlongitude=137&orderby=time-asc&format=csv",
+      "rel_path": "usgs_eq/usgs_m45_2010_2026.csv",
+      "sha256": "bcf52cf9c3cbd46d7fcb5b7f0830faea62f2ed7bac180739ae64f65dac5d69d9",
+      "bytes": 3535874
+    }
+  },
+  "seed_files": {
+    "events.csv.gz": "8b2c9c770d14c17e981df89dd383b393e2c4a9844f5e5217a5f2150f038d7350",
+    "sources/usgs_m45_1920_1960.csv.gz": "d68d7fa63129dfb5339022548b2866d0c9e6052838a318399ad72308c9e843a4",
+    "sources/usgs_m45_1960_1980.csv.gz": "e8edfac13f470ec38b5299743a5597afa45cecd98717d6da978bac623fd0d6ce",
+    "sources/usgs_m45_1980_1995.csv.gz": "4045227c4f6d10c45bb8022dde32b7dbdbaef29dd1cb42858b59eea6dae111c3",
+    "sources/usgs_m45_1995_2010.csv.gz": "99437ef5fa4655881321b0400a0f4babc5a9274b7480daaa6e769689d3ee4e63",
+    "sources/usgs_m45_2010_2026.csv.gz": "a935a134f81ac98d2b68161cda4c7340a141260c84b9bebabbe77faff746bc9c"
+  }
+}
