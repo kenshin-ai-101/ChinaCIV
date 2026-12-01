@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 types/world 的 LensMeta、Locale、ThemeMode
+ * [OUTPUT]: 对外提供 LENS_GROUPS 视角分组、COLOR_RAMPS 色带、GRANULARITY_LABEL 口径徽章、覆被调色板、
+ *           lensDomain/lensNorm/lensValueAt 色阶换算、formatMetric 等格式化与颜色工具
+ * [POS]: features/lenses 的唯一配置源，被 LensDock、MapTooltip、Minimap 与 HexRenderer 消费；
+ *        视角本身由 meta.lenses 驱动，这里只登记分组、色带与格式
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import type { LensMeta, Locale, ThemeMode } from '../../types/world';
 
 export type Rgb255 = [number, number, number];
@@ -32,6 +40,33 @@ export const COLOR_RAMPS: Record<string, string[]> = {
   typhoon:   ['#161d33', '#22406b', '#2f6f9a', '#45a2b8', '#8fd0cb', '#e2f4ee'],
   // 高铁距离：越近越亮（鎏金），越远越沉（松烟）
   hsr:       ['#f6d77a', '#d9a73e', '#a8783a', '#6e5a3c', '#3e3a34', '#1f1e1c'],
+  // —— P2 省级与地市级视角 ——
+  // 老龄化：石青少年 → 宣纸 → 赭石 → 绛紫老龄
+  aging:     ['#1f4e5a', '#3f7f7a', '#8fb59a', '#e6d9b0', '#d9a066', '#b8623f', '#7a2e3a'],
+  // 城镇化：乡野墨蓝 → 城市灯白
+  urban:     ['#1d2333', '#2f3f63', '#4a6a96', '#7a9cc0', '#b5cde0', '#eef4f7'],
+  // 性别比：女多为青、男多为赭，宣纸色约在 106 附近
+  sex_ratio: ['#2f5d80', '#689faf', '#c4d4cc', '#e6decb', '#cc8575', '#9c383a'],
+  // 学历：紫檀渐亮
+  college:   ['#1a1830', '#33305e', '#55508f', '#8a7fbf', '#c4b6e0', '#f3eefc'],
+  // 收入：鎏金
+  income:    ['#1f1a10', '#4a3a1a', '#80622a', '#b8913c', '#e3c15c', '#fff0b0'],
+  // 财政：石绿
+  fiscal:    ['#14201c', '#24463a', '#3c7258', '#6aa37a', '#a9d1a0', '#eef6d8'],
+  // R&D：天青
+  rd:        ['#0f1c2a', '#1f3c5c', '#2f6a8f', '#4f9fbf', '#8fd0dc', '#e4f6f4'],
+  // 人均 GDP：赭红到金
+  gdp_pc:    ['#1c1410', '#43261c', '#7a3a26', '#b85a32', '#e8944a', '#fcd58a'],
+  // 清洁能源：煤灰 → 水青 → 风光碧
+  clean:     ['#3a3430', '#5b5148', '#6f7a55', '#5fa07a', '#4fb8b0', '#bfeee6'],
+};
+
+/** 视角口径徽章：格网、县级、地市级、省级 */
+export const GRANULARITY_LABEL: Record<string, [string, string]> = {
+  hex: ['格网', 'Hex'],
+  county: ['县级', 'County'],
+  city: ['地市级', 'Prefecture'],
+  state: ['省级', 'Province'],
 };
 
 export const COVER = {

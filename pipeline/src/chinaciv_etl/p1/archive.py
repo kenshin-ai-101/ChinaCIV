@@ -2,7 +2,7 @@
 [INPUT]: 依赖 fetch_all 的 sha256_file，依赖系统 curl 下载原件
 [OUTPUT]: 对外提供 SEED_ROOT/RAW_ROOT 路径、Original 原件登记、ensure_original() 下载并核验、
           gzip_bytes() 确定性压缩、csv_bytes() 确定性 CSV、emit() 写出或 --check 逐字节比对、load_manifest()
-[POS]: p1 包的归档底座。每个来源模块用它把 data_raw/p1 下的原件（大文件不入库）
+[POS]: p1 包的归档底座，P2 经 root 参数复用（data_seed/p2）。每个来源模块用它把 data_raw/p1 下的原件（大文件不入库）
        变成 data_seed/p1/<来源>/ 下可逐字节重建的种子；manifest.json 记录 URL、下载日期、许可与哈希
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 """
@@ -78,19 +78,19 @@ def emit(path: Path, payload: bytes, check: bool) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
-def load_manifest(source: str) -> dict:
-    return json.loads((SEED_ROOT / source / "manifest.json").read_bytes())
+def load_manifest(source: str, root: Path = SEED_ROOT) -> dict:
+    return json.loads((root / source / "manifest.json").read_bytes())
 
 
-def write_manifest(source: str, manifest: dict, check: bool) -> None:
+def write_manifest(source: str, manifest: dict, check: bool, root: Path = SEED_ROOT) -> None:
     payload = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-    emit(SEED_ROOT / source / "manifest.json", payload, check)
+    emit(root / source / "manifest.json", payload, check)
 
 
-def verify_seed_files(source: str) -> dict:
-    """构建前核对种子文件哈希与清单一致，返回清单。"""
-    manifest = load_manifest(source)
+def verify_seed_files(source: str, root: Path = SEED_ROOT) -> dict:
+    """构建前核对种子文件哈希与清单一致，返回清单。root 为阶段种子根（data_seed/p1 或 data_seed/p2）。"""
+    manifest = load_manifest(source, root)
     for name, digest in manifest["seed_files"].items():
-        if sha256_file(SEED_ROOT / source / name) != digest:
+        if sha256_file(root / source / name) != digest:
             raise ValueError(f"Seed checksum mismatch: {source}/{name}")
     return manifest

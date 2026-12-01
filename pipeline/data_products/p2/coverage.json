@@ -1,0 +1,271 @@
+{
+  "grid_input_digest": "8603ca99b2ade0e2b4083ecd118a8711c2aee29b34db85e2d43f4809cfa1c9f1",
+  "seed_files": {
+    "nbs_census7_structure": {
+      "originals/A0101.xls": "0eb1fd5ddff58ca9086f2beed5eb7f3f099cfd4b588fef15dace1e62babb94e1",
+      "originals/A0101a.xls": "a6194a0920039db2c295fd71b83895ab528df26caee850d7c78eb76cb068b163",
+      "originals/A0101b.xls": "b773f9496c1c20b6966754aa2ac80b2a208a8282c68d60d2c87a2baef7f23fd9",
+      "originals/A0101c.xls": "35e27f5b779b0ed9c032dc4987edcfd6711cf60ecc6bbbb3693d3a6138ead6e3",
+      "originals/A0105.xls": "13dcf3bb23b1b8c80c0001b29d3b8e17cd8e2ee565b1aa25d8084f3d9bc76f0a",
+      "originals/A0106.xls": "3b109d6477f7691a6b64295935792819ac9847ac0193baf4bae07da03e1179f8",
+      "originals/A0302.xls": "d2e8f267917f2de18c7987c227579b169a602d4b7d61636de6a0a16f8aee0ea6",
+      "originals/census7_bulletin_4_sex.html": "51cdbafe70dc3b9ae7d9f23c0e2d7326d9f14a1e1cd5098eeab9c80f4c301158",
+      "originals/census7_bulletin_5_age.html": "4c476739b1bfb533174233c594689dd200db9d122d6c21e65d513e35db11dca6",
+      "originals/census7_bulletin_6_education.html": "d42b21dc3a944ed3ff48fd815aaae76f00cffc36877631a1baac875ec06264d4",
+      "province_structure.csv": "f74dc0d86098b0b5ddaf0a13ea7f75edf8e647c3a5c9b16f7672df317f73f68d"
+    }
+  },
+  "parquet_sha256": {
+    "hex_lenses": "508a99cf627c41ed2edc13528300f22d6a9e48b97ea4145d67f96e20eff98890"
+  },
+  "lenses": {
+    "aging_65": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 0.057,
+      "p05": 0.057,
+      "p50": 0.122,
+      "p95": 0.169,
+      "p98": 0.171,
+      "min": 0.057,
+      "max": 0.174
+    },
+    "urbanization": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 0.357,
+      "p05": 0.357,
+      "p50": 0.583,
+      "p95": 0.721,
+      "p98": 0.741,
+      "min": 0.357,
+      "max": 0.893
+    },
+    "sex_ratio": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 99.695,
+      "p05": 100.345,
+      "p50": 104.973,
+      "p95": 110.324,
+      "p98": 113.079,
+      "min": 99.695,
+      "max": 113.079
+    },
+    "college_pct": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 0.108,
+      "p05": 0.11,
+      "p50": 0.149,
+      "p95": 0.187,
+      "p98": 0.187,
+      "min": 0.108,
+      "max": 0.42
+    }
+  },
+  "sources": {
+    "nbs_census7_structure": {
+      "checks": {
+        "provinces": 31,
+        "residents": 1409778724,
+        "residents_equal_m2_county_seed": true,
+        "aging_65_equal_bulletin_5_2": true,
+        "sex_ratio_equal_bulletin_4_1": true,
+        "college_per_100k_equal_bulletin_6_1": true
+      },
+      "province_values": {
+        "110000": {
+          "aging_65": 0.133013,
+          "urbanization": 0.875456,
+          "sex_ratio": 104.65226,
+          "college_pct": 0.419803
+        },
+        "120000": {
+          "aging_65": 0.147533,
+          "urbanization": 0.846995,
+          "sex_ratio": 106.306877,
+          "college_pct": 0.269403
+        },
+        "130000": {
+          "aging_65": 0.139229,
+          "urbanization": 0.600675,
+          "sex_ratio": 102.024766,
+          "college_pct": 0.124177
+        },
+        "140000": {
+          "aging_65": 0.129016,
+          "urbanization": 0.625264,
+          "sex_ratio": 104.059971,
+          "college_pct": 0.173575
+        },
+        "150000": {
+          "aging_65": 0.130521,
+          "urbanization": 0.674763,
+          "sex_ratio": 104.258519,
+          "college_pct": 0.18688
+        },
+        "210000": {
+          "aging_65": 0.174154,
+          "urbanization": 0.721413,
+          "sex_ratio": 99.698287,
+          "college_pct": 0.182157
+        },
+        "220000": {
+          "aging_65": 0.156073,
+          "urbanization": 0.626375,
+          "sex_ratio": 99.694611,
+          "college_pct": 0.167383
+        },
+        "230000": {
+          "aging_65": 0.156134,
+          "urbanization": 0.656127,
+          "sex_ratio": 100.345008,
+          "college_pct": 0.147926
+        },
+        "310000": {
+          "aging_65": 0.162801,
+          "urbanization": 0.892987,
+          "sex_ratio": 107.332029,
+          "college_pct": 0.338718
+        },
+        "320000": {
+          "aging_65": 0.161969,
+          "urbanization": 0.734441,
+          "sex_ratio": 103.152609,
+          "college_pct": 0.186633
+        },
+        "330000": {
+          "aging_65": 0.132673,
+          "urbanization": 0.721701,
+          "sex_ratio": 109.040618,
+          "college_pct": 0.169904
+        },
+        "340000": {
+          "aging_65": 0.150087,
+          "urbanization": 0.583266,
+          "sex_ratio": 103.942073,
+          "college_pct": 0.132804
+        },
+        "350000": {
+          "aging_65": 0.110977,
+          "urbanization": 0.687462,
+          "sex_ratio": 106.941689,
+          "college_pct": 0.14148
+        },
+        "360000": {
+          "aging_65": 0.118858,
+          "urbanization": 0.604369,
+          "sex_ratio": 106.622882,
+          "college_pct": 0.118966
+        },
+        "370000": {
+          "aging_65": 0.151329,
+          "urbanization": 0.630512,
+          "sex_ratio": 102.671767,
+          "college_pct": 0.143838
+        },
+        "410000": {
+          "aging_65": 0.134875,
+          "urbanization": 0.554302,
+          "sex_ratio": 100.603997,
+          "college_pct": 0.117444
+        },
+        "420000": {
+          "aging_65": 0.14587,
+          "urbanization": 0.628896,
+          "sex_ratio": 105.833945,
+          "college_pct": 0.155016
+        },
+        "430000": {
+          "aging_65": 0.148124,
+          "urbanization": 0.587648,
+          "sex_ratio": 104.765857,
+          "college_pct": 0.122391
+        },
+        "440000": {
+          "aging_65": 0.085809,
+          "urbanization": 0.741483,
+          "sex_ratio": 113.079017,
+          "college_pct": 0.156992
+        },
+        "450000": {
+          "aging_65": 0.121973,
+          "urbanization": 0.542044,
+          "sex_ratio": 107.044565,
+          "college_pct": 0.108057
+        },
+        "460000": {
+          "aging_65": 0.104303,
+          "urbanization": 0.602702,
+          "sex_ratio": 112.857065,
+          "college_pct": 0.139189
+        },
+        "500000": {
+          "aging_65": 0.170761,
+          "urbanization": 0.694575,
+          "sex_ratio": 102.208595,
+          "college_pct": 0.154121
+        },
+        "510000": {
+          "aging_65": 0.169317,
+          "urbanization": 0.567266,
+          "sex_ratio": 102.185736,
+          "college_pct": 0.132666
+        },
+        "520000": {
+          "aging_65": 0.115566,
+          "urbanization": 0.531504,
+          "sex_ratio": 104.499361,
+          "college_pct": 0.109519
+        },
+        "530000": {
+          "aging_65": 0.107463,
+          "urbanization": 0.500507,
+          "sex_ratio": 107.164059,
+          "college_pct": 0.11601
+        },
+        "540000": {
+          "aging_65": 0.056732,
+          "urbanization": 0.357294,
+          "sex_ratio": 110.324287,
+          "college_pct": 0.110189
+        },
+        "610000": {
+          "aging_65": 0.133234,
+          "urbanization": 0.626622,
+          "sex_ratio": 104.786844,
+          "college_pct": 0.183967
+        },
+        "620000": {
+          "aging_65": 0.125813,
+          "urbanization": 0.522279,
+          "sex_ratio": 103.101458,
+          "college_pct": 0.145059
+        },
+        "630000": {
+          "aging_65": 0.086782,
+          "urbanization": 0.600842,
+          "sex_ratio": 104.973338,
+          "college_pct": 0.148802
+        },
+        "640000": {
+          "aging_65": 0.09619,
+          "urbanization": 0.649574,
+          "sex_ratio": 103.826623,
+          "college_pct": 0.1734
+        },
+        "650000": {
+          "aging_65": 0.07759,
+          "urbanization": 0.565273,
+          "sex_ratio": 106.852436,
+          "college_pct": 0.165355
+        }
+      }
+    }
+  }
+}
