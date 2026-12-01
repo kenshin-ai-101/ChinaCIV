@@ -7,11 +7,11 @@
 """
 from __future__ import annotations
 
-from .p2 import census_structure
+from .p2 import census_structure, provincial_economy
 from .p2.originals import SEED_ROOT
 from .seed_p1 import cli
 
-SEEDERS = {m.SOURCE: m for m in (census_structure,)}
+SEEDERS = {m.SOURCE: m for m in (census_structure, provincial_economy)}
 
 if __name__ == "__main__":
     cli(__doc__, SEEDERS, SEED_ROOT, "seed_p2")
