@@ -1,0 +1,1830 @@
+{
+  "census_at": "2010-11-01T00:00:00+08:00",
+  "csv_sha256": "c1617da1d689ef948305030a2806dd67283bced74f63ba75b08c5021209feb14",
+  "sources": {
+    "beijing": {
+      "url": "https://www.xzqh.org/show/world/asia/1001-11.htm",
+      "file": "sources/beijing_xzqh_1001-11.htm",
+      "sha256": "db6cce2d683337fe6b940794b9c259eb003c43da5eca92fd5dfb5952ad2c91e1",
+      "scope": "行政区划网 www.XZQH.org，keating 整理。县级以上行政区划表按 2020 区划列 C2010。东城含崇文、西城含宣武；密云、延庆由县改区。"
+    },
+    "tianjin": {
+      "url": "https://www.stats.gov.cn/sj/tjgb/rkpcgb/dfrkpcgb/202302/t20230206_1902083.html",
+      "file": "sources/tianjin_census6_bulletin.html",
+      "sha256": "b71d73753b1916534027dac526f1ff1dac028545e04a73a8b34287ede169c004",
+      "scope": "天津市统计局六普公报第六节分地区常住人口（初步汇总数），与天津七普第二号公报的六普比较口径配对。宁河县、静海县、蓟县分别对应宁河区、静海区、蓟州区。"
+    },
+    "hebei": {
+      "url": "https://www.citypopulation.de/en/china/hebei/admin/",
+      "file": "sources/hebei_citypopulation_admin.html",
+      "sha256": "d914b95b09136d0b7f991a2cf317df1e437510bb232466574895328916bba6f9",
+      "scope": "City Population 据国家和地方普查资料整理。保留来源表 C2010 县数作汇总核对；以下乡镇表按七普归属收录两期人口，分别加总有数的乡镇、街道和功能区。两期小计均与对应县总数核平才计算增速。 如当地七普公报明确对照的两期人数均与种子相符，可直接采用其比较口径；公报不含部分功能区时保留范围差异。",
+      "township_tables": {
+        "1301": {
+          "url": "https://www.citypopulation.de/en/china/townships/shijiazhuang/admin/",
+          "file": "sources/townships/1301_shijiazhuang.html",
+          "sha256": "809dd232ec72ce31731ddbd87b5a75d121f44785ad90889352b9d48f4ac863b3"
+        },
+        "1302": {
+          "url": "https://www.citypopulation.de/en/china/townships/tangshan/admin/",
+          "file": "sources/townships/1302_tangshan.html",
+          "sha256": "e2bd8b51f0fd9f597bdeb23d073934190d0c8ff90f1b417549a0c27f0aabfc72"
+        },
+        "1303": {
+          "url": "https://www.citypopulation.de/en/china/townships/qinhuangdao/admin/",
+          "file": "sources/townships/1303_qinhuangdao.html",
+          "sha256": "4912dedc972c2bd28649d71fee8e55f1ca424fbff89620758710e2b9be30e5e2"
+        },
+        "1304": {
+          "url": "https://www.citypopulation.de/en/china/townships/handan/admin/",
+          "file": "sources/townships/1304_handan.html",
+          "sha256": "964a2d4870f1b3b0e04fe5826507d312f56971f2c8f1778588ac052d1f252388"
+        },
+        "1305": {
+          "url": "https://www.citypopulation.de/en/china/townships/xingtai/admin/",
+          "file": "sources/townships/1305_xingtai.html",
+          "sha256": "4cc9c61081455fd54fa04bbbc65217d75e807567435b9111e72e3a867bca26ac"
+        },
+        "1306": {
+          "url": "https://www.citypopulation.de/en/china/townships/baoding/admin/",
+          "file": "sources/townships/1306_baoding.html",
+          "sha256": "88da5d5a323c9a3c97ac29820e66bb475cea4128eb4fce3158cc8b7a79ff43bf"
+        },
+        "1307": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhangjiakou/admin/",
+          "file": "sources/townships/1307_zhangjiakou.html",
+          "sha256": "828e931dcdccfe4f5442d7b9ad04b8ea2ccdf0b6cc910b0ba080e59c8a907904"
+        },
+        "1308": {
+          "url": "https://www.citypopulation.de/en/china/townships/chengde/admin/",
+          "file": "sources/townships/1308_chengde.html",
+          "sha256": "2e31d6315f1798697b63c47d6e48f27f8ac07841bd860cb0baba47ee327024d4"
+        },
+        "1309": {
+          "url": "https://www.citypopulation.de/en/china/townships/cangzhou/admin/",
+          "file": "sources/townships/1309_cangzhou.html",
+          "sha256": "a57a21045c915563cdaf5460853cf7903c6c41bacefd50bcb6b09000fad861cd"
+        },
+        "1310": {
+          "url": "https://www.citypopulation.de/en/china/townships/langfang/admin/",
+          "file": "sources/townships/1310_langfang.html",
+          "sha256": "e65b8ce8e37016e57f192f52443d9c11581cb3828d5aa8814384a9f7b26dab50"
+        },
+        "1311": {
+          "url": "https://www.citypopulation.de/en/china/townships/hengshui/admin/",
+          "file": "sources/townships/1311_hengshui.html",
+          "sha256": "5fd9ed6834a59ec4cd3f18cd19424ee2b1f0221675dd83cc77f3a0240596251f"
+        }
+      }
+    },
+    "citypopulation": {
+      "url": "https://www.citypopulation.de/en/china/townships/",
+      "scope": "京津冀以外各省：县级 C2010 取 census7_county/sources/citypopulation/ 下的同一批分县表，按七普县界对齐单元合并；乡镇表按七普归属收录两期人口，gzip -n 压缩归档，SHA-256 记的是压缩件。黑龙江、河南、湖南的乡镇表只有 2010 年一列，无法核平，不归档。",
+      "township_tables": {
+        "1401": {
+          "url": "https://www.citypopulation.de/en/china/townships/taiyuan/admin/",
+          "file": "sources/townships_cn/1401_taiyuan.html.gz",
+          "sha256": "35e6b40be597e9ec01c377cfa204450fac7312fb29c36b97c1be504bddbcc6f4"
+        },
+        "1402": {
+          "url": "https://www.citypopulation.de/en/china/townships/datong/admin/",
+          "file": "sources/townships_cn/1402_datong.html.gz",
+          "sha256": "495d67cbe6fa9a4f875a5715b622a01c58ab4bf7df8f40e564f438cb16f925aa"
+        },
+        "1403": {
+          "url": "https://www.citypopulation.de/en/china/townships/yangquan/admin/",
+          "file": "sources/townships_cn/1403_yangquan.html.gz",
+          "sha256": "c9ecf7733ed7f9ab0918a8977d36a13c1ab4cc14751d5610972c3dfaa508d699"
+        },
+        "1404": {
+          "url": "https://www.citypopulation.de/en/china/townships/changzhi/admin/",
+          "file": "sources/townships_cn/1404_changzhi.html.gz",
+          "sha256": "8b15d4fdb6b8877a674b0da709603b4e0be44d2c5de3c73e7458aa18cd036c63"
+        },
+        "1405": {
+          "url": "https://www.citypopulation.de/en/china/townships/jincheng/admin/",
+          "file": "sources/townships_cn/1405_jincheng.html.gz",
+          "sha256": "47a25be8713991ef5d7bac0468e5e4f783946ec2fa7626619dd16fd7f41e4d95"
+        },
+        "1406": {
+          "url": "https://www.citypopulation.de/en/china/townships/shuozhou/admin/",
+          "file": "sources/townships_cn/1406_shuozhou.html.gz",
+          "sha256": "6351fcb305ce23a658cb2e0bf070a014efa8267fa9e8791666a942e82d99fc65"
+        },
+        "1407": {
+          "url": "https://www.citypopulation.de/en/china/townships/jinzhong/admin/",
+          "file": "sources/townships_cn/1407_jinzhong.html.gz",
+          "sha256": "89aa8f21e76b4956464d8d16456c2b24c34c5dbc7f530a63e9aa827133863e7b"
+        },
+        "1408": {
+          "url": "https://www.citypopulation.de/en/china/townships/yuncheng/admin/",
+          "file": "sources/townships_cn/1408_yuncheng.html.gz",
+          "sha256": "48b36abf2464463685bd88c6d686605467ce8773790fed9666789117c9a886ec"
+        },
+        "1409": {
+          "url": "https://www.citypopulation.de/en/china/townships/xinzhou/admin/",
+          "file": "sources/townships_cn/1409_xinzhou.html.gz",
+          "sha256": "829ad699fc90edc20d27245d0e475d9422caf9d292c1c586586e975403a8adb9"
+        },
+        "1410": {
+          "url": "https://www.citypopulation.de/en/china/townships/linfen/admin/",
+          "file": "sources/townships_cn/1410_linfen.html.gz",
+          "sha256": "993a7e7b12eee1084206911848f73c7d374ab60d2902ba05c05b37add32661b2"
+        },
+        "1411": {
+          "url": "https://www.citypopulation.de/en/china/townships/luliang/admin/",
+          "file": "sources/townships_cn/1411_luliang.html.gz",
+          "sha256": "156b2191ad0f456ffcaaa529affca74867ccfaed9231a3f9eeed62c4c4ee7d25"
+        },
+        "1501": {
+          "url": "https://www.citypopulation.de/en/china/townships/hohhot/admin/",
+          "file": "sources/townships_cn/1501_hohhot.html.gz",
+          "sha256": "ccc01121d1ffed5d50d776007b0adab12d332dabc010fdd1d6510d42f36d6235"
+        },
+        "1502": {
+          "url": "https://www.citypopulation.de/en/china/townships/baotou/admin/",
+          "file": "sources/townships_cn/1502_baotou.html.gz",
+          "sha256": "0f1672fb784de2bb7a826168359669100e06dd270abe2a69d4492692d70998fa"
+        },
+        "1503": {
+          "url": "https://www.citypopulation.de/en/china/townships/wuhai/admin/",
+          "file": "sources/townships_cn/1503_wuhai.html.gz",
+          "sha256": "c0a356334691ff15b916f742b32444822f27392a07ed0fbf4f7198400814fd8f"
+        },
+        "1504": {
+          "url": "https://www.citypopulation.de/en/china/townships/chifeng/admin/",
+          "file": "sources/townships_cn/1504_chifeng.html.gz",
+          "sha256": "d84a17c19bd090a87d0ccb6a5ae0068f9aaacd7613dbf5a4d9789751e29ed533"
+        },
+        "1505": {
+          "url": "https://www.citypopulation.de/en/china/townships/tongliao/admin/",
+          "file": "sources/townships_cn/1505_tongliao.html.gz",
+          "sha256": "c341109ce94fc80370b34a8e1a6e51aae717b2c3c643233ef292c2cb44092798"
+        },
+        "1506": {
+          "url": "https://www.citypopulation.de/en/china/townships/ordos/admin/",
+          "file": "sources/townships_cn/1506_ordos.html.gz",
+          "sha256": "41f212d75ed4a55ef913c2933d6dcbbb8db86123391e9ff9e078c3620141b34b"
+        },
+        "1507": {
+          "url": "https://www.citypopulation.de/en/china/townships/hulunbuir/admin/",
+          "file": "sources/townships_cn/1507_hulunbuir.html.gz",
+          "sha256": "e69aeeb71caf93ba4e0c49470ce9ee7559e19c03b4d7842b015a265f1086232e"
+        },
+        "1508": {
+          "url": "https://www.citypopulation.de/en/china/townships/bayannur/admin/",
+          "file": "sources/townships_cn/1508_bayannur.html.gz",
+          "sha256": "de56c9efaad7f0ba72c4d894cf6395eac8950f82f0f4f62fb5254bf02914b678"
+        },
+        "1509": {
+          "url": "https://www.citypopulation.de/en/china/townships/ulanqab/admin/",
+          "file": "sources/townships_cn/1509_ulanqab.html.gz",
+          "sha256": "463b07d56a9b0647f12fb3a82fc6acebf5c38767540d31b61e9019d83df03c6b"
+        },
+        "1522": {
+          "url": "https://www.citypopulation.de/en/china/townships/hinggan/admin/",
+          "file": "sources/townships_cn/1522_hinggan.html.gz",
+          "sha256": "d9abeca50028d1c7e90c5e86fa6d3fdac1e629b7f6574cacf4bdf44c2b4e730c"
+        },
+        "1525": {
+          "url": "https://www.citypopulation.de/en/china/townships/xilingol/admin/",
+          "file": "sources/townships_cn/1525_xilingol.html.gz",
+          "sha256": "ae337757b1acc240ba7b68f9f6f6984ca0c723e6564fc2204be3c611dcc48238"
+        },
+        "1529": {
+          "url": "https://www.citypopulation.de/en/china/townships/alxa/admin/",
+          "file": "sources/townships_cn/1529_alxa.html.gz",
+          "sha256": "b6aed174860e8dfc9172372e8e6e2d038169b26db32efa1170225b7b579275f3"
+        },
+        "2101": {
+          "url": "https://www.citypopulation.de/en/china/townships/shenyang/admin/",
+          "file": "sources/townships_cn/2101_shenyang.html.gz",
+          "sha256": "4930ab56a492cfc961992d9df686b049c8b28ce835d7f2b0106c921b2c3066cb"
+        },
+        "2102": {
+          "url": "https://www.citypopulation.de/en/china/townships/dalian/admin/",
+          "file": "sources/townships_cn/2102_dalian.html.gz",
+          "sha256": "03eef3e0bab4157a333b5908386ec4528a3d1ff7715ed2f5249feb8a46472f7a"
+        },
+        "2103": {
+          "url": "https://www.citypopulation.de/en/china/townships/anshan/admin/",
+          "file": "sources/townships_cn/2103_anshan.html.gz",
+          "sha256": "3ac6be0dc2787b93bcd4b09530cd1f22deca4d83a17d533d06b7031fec1e09bc"
+        },
+        "2104": {
+          "url": "https://www.citypopulation.de/en/china/townships/fushun/admin/",
+          "file": "sources/townships_cn/2104_fushun.html.gz",
+          "sha256": "73db2a2c332cc30d2d74b6d33f29a7a6ac8d65b2f68a213d602dd5b393b8c689"
+        },
+        "2105": {
+          "url": "https://www.citypopulation.de/en/china/townships/benxi/admin/",
+          "file": "sources/townships_cn/2105_benxi.html.gz",
+          "sha256": "3d0fb353afd9442461699c2573bd7bbb94df3355b776943ce3162a5084ed1263"
+        },
+        "2106": {
+          "url": "https://www.citypopulation.de/en/china/townships/dandong/admin/",
+          "file": "sources/townships_cn/2106_dandong.html.gz",
+          "sha256": "c41cd96585bb9e1a2faef18404bc4666e1c2471c3a9f823465072a8687b1073c"
+        },
+        "2107": {
+          "url": "https://www.citypopulation.de/en/china/townships/jinzhou/admin/",
+          "file": "sources/townships_cn/2107_jinzhou.html.gz",
+          "sha256": "0f4ac9bbf14e61b988ac628f202271bf559516f573db583b011ce5ac82dcbe16"
+        },
+        "2108": {
+          "url": "https://www.citypopulation.de/en/china/townships/yingkou/admin/",
+          "file": "sources/townships_cn/2108_yingkou.html.gz",
+          "sha256": "373c64514c79bfc239acf99315df4e8b4a1bfced2fafe32558b20a8a9299de4d"
+        },
+        "2109": {
+          "url": "https://www.citypopulation.de/en/china/townships/fuxin/admin/",
+          "file": "sources/townships_cn/2109_fuxin.html.gz",
+          "sha256": "77ebbed3aa717714439c648e71b7eecb135995b750aa0bef713be1ba5b53fb12"
+        },
+        "2110": {
+          "url": "https://www.citypopulation.de/en/china/townships/liaoyang/admin/",
+          "file": "sources/townships_cn/2110_liaoyang.html.gz",
+          "sha256": "71c6c4fce3ac45e8e822c0810c99ee8f55f7f179e2dffdc6b7d84ad30f471b0c"
+        },
+        "2111": {
+          "url": "https://www.citypopulation.de/en/china/townships/panjin/admin/",
+          "file": "sources/townships_cn/2111_panjin.html.gz",
+          "sha256": "caefebae3ce57865335c9327087284a27ffbad85041cb669d92dafbc747705e2"
+        },
+        "2112": {
+          "url": "https://www.citypopulation.de/en/china/townships/tieling/admin/",
+          "file": "sources/townships_cn/2112_tieling.html.gz",
+          "sha256": "aee072db09018168620eb832168955d36cc2f844910607cd25337c987c4525c2"
+        },
+        "2113": {
+          "url": "https://www.citypopulation.de/en/china/townships/chaoyang/admin/",
+          "file": "sources/townships_cn/2113_chaoyang.html.gz",
+          "sha256": "b7c6ff7900bc9a2c23cdfe69faa4fcbbfa5a13660e64a1c6ec4de66c334fbb20"
+        },
+        "2114": {
+          "url": "https://www.citypopulation.de/en/china/townships/huludao/admin/",
+          "file": "sources/townships_cn/2114_huludao.html.gz",
+          "sha256": "c2abdcb1a35b3c28a816eea6d4579cbbff72525aa61ff13f07f142c9fcb96f5e"
+        },
+        "2201": {
+          "url": "https://www.citypopulation.de/en/china/townships/changchun/admin/",
+          "file": "sources/townships_cn/2201_changchun.html.gz",
+          "sha256": "07c710242abf051290c8130f14f2a79e70e9c4de8f08f4c7d19df7f350ec3a08"
+        },
+        "2202": {
+          "url": "https://www.citypopulation.de/en/china/townships/jilin/admin/",
+          "file": "sources/townships_cn/2202_jilin.html.gz",
+          "sha256": "193b4d2c9f031f1d4fc60870c2ab800b69834d3c6f88b3d7e5d0624453afd2bf"
+        },
+        "2203": {
+          "url": "https://www.citypopulation.de/en/china/townships/siping/admin/",
+          "file": "sources/townships_cn/2203_siping.html.gz",
+          "sha256": "6b2e9a12d6e387f154884d3c4984698860dc58c8b714ed8975a4ee9a2e3ce049"
+        },
+        "2204": {
+          "url": "https://www.citypopulation.de/en/china/townships/liaoyuan/admin/",
+          "file": "sources/townships_cn/2204_liaoyuan.html.gz",
+          "sha256": "512f54e881c6e54a9e219f7b242a6a40ca80a6eeccebaba3b6ef0ba6fded7e4b"
+        },
+        "2205": {
+          "url": "https://www.citypopulation.de/en/china/townships/tonghua/admin/",
+          "file": "sources/townships_cn/2205_tonghua.html.gz",
+          "sha256": "4d23fd4a8f36559938395bc471d75a4f71f3c608a5d6e62206544ecaec255e1b"
+        },
+        "2206": {
+          "url": "https://www.citypopulation.de/en/china/townships/baishan/admin/",
+          "file": "sources/townships_cn/2206_baishan.html.gz",
+          "sha256": "a928803a4c88ee57a28e2171ab9b5144540f829436f5d6cbcea5b05ff3fd229d"
+        },
+        "2207": {
+          "url": "https://www.citypopulation.de/en/china/townships/songyuan/admin/",
+          "file": "sources/townships_cn/2207_songyuan.html.gz",
+          "sha256": "50bfc8218b1946af4bdcd474572c37dc8f4b507477628b359632245fb40ff4a0"
+        },
+        "2208": {
+          "url": "https://www.citypopulation.de/en/china/townships/baicheng/admin/",
+          "file": "sources/townships_cn/2208_baicheng.html.gz",
+          "sha256": "11ccce2be0a4b738f106c18e4a88028576cff0cc642b688ceeec6e2fb793239b"
+        },
+        "2224": {
+          "url": "https://www.citypopulation.de/en/china/townships/yanbian/admin/",
+          "file": "sources/townships_cn/2224_yanbian.html.gz",
+          "sha256": "4a8013daaa342f9cd3beed3d8e029adec815c33db0977a810d0da746b6db3cf5"
+        },
+        "3101": {
+          "url": "https://www.citypopulation.de/en/china/townships/shanghai/admin/",
+          "file": "sources/townships_cn/3101_shanghai.html.gz",
+          "sha256": "b100682d8d21cd387c03e8cdc0f8a925c1faf8007071c3d77df110611f382b5c"
+        },
+        "3201": {
+          "url": "https://www.citypopulation.de/en/china/townships/nanjing/admin/",
+          "file": "sources/townships_cn/3201_nanjing.html.gz",
+          "sha256": "b96f962ad884c11448c0b910aae335f0bf1ab37e997e213bab5ffa6572b2dd1e"
+        },
+        "3202": {
+          "url": "https://www.citypopulation.de/en/china/townships/wuxi/admin/",
+          "file": "sources/townships_cn/3202_wuxi.html.gz",
+          "sha256": "c983b602f7532239e919feee39b21e093a65e0d3852c1c70c72e0801881a659f"
+        },
+        "3203": {
+          "url": "https://www.citypopulation.de/en/china/townships/xuzhou/admin/",
+          "file": "sources/townships_cn/3203_xuzhou.html.gz",
+          "sha256": "aa371f69e05f6f8761be4956d5cb1f5a450211b2b3081ff113efb79653fe1d00"
+        },
+        "3204": {
+          "url": "https://www.citypopulation.de/en/china/townships/changzhou/admin/",
+          "file": "sources/townships_cn/3204_changzhou.html.gz",
+          "sha256": "f22b4bd134dd468b80d0e723f142b01ca97c5eaf0804185dad554d186965b5b3"
+        },
+        "3205": {
+          "url": "https://www.citypopulation.de/en/china/townships/suzhou/admin/",
+          "file": "sources/townships_cn/3205_suzhou.html.gz",
+          "sha256": "bdd8f007fadaf9c1a36832506a2c57ea7ca798ee75895fbd43b575de9fa0806e"
+        },
+        "3206": {
+          "url": "https://www.citypopulation.de/en/china/townships/nantong/admin/",
+          "file": "sources/townships_cn/3206_nantong.html.gz",
+          "sha256": "6fc56055df1e4517dea5b08abea4666d1bee6c4a210826dc61763174a75c0500"
+        },
+        "3207": {
+          "url": "https://www.citypopulation.de/en/china/townships/lianyungang/admin/",
+          "file": "sources/townships_cn/3207_lianyungang.html.gz",
+          "sha256": "e932157e1d299ae80b1fa6b7df30c4b5b30c203e27e274b7b527f7d41a1060dc"
+        },
+        "3208": {
+          "url": "https://www.citypopulation.de/en/china/townships/huaian/admin/",
+          "file": "sources/townships_cn/3208_huaian.html.gz",
+          "sha256": "7ab203cf28db36dd7c3c9c4df42aedcc1a5b89a349e30f848e0db6dbe97480b4"
+        },
+        "3209": {
+          "url": "https://www.citypopulation.de/en/china/townships/yancheng/admin/",
+          "file": "sources/townships_cn/3209_yancheng.html.gz",
+          "sha256": "047c7330bc55410d978dd0b9deac1ebeae10602706f72421e4f35d90c89315d9"
+        },
+        "3210": {
+          "url": "https://www.citypopulation.de/en/china/townships/yangzhou/admin/",
+          "file": "sources/townships_cn/3210_yangzhou.html.gz",
+          "sha256": "192e357115933a9fd1ca824905ac033bc0c033e05c22f1b28f7b8507275a1ce2"
+        },
+        "3211": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhenjiang/admin/",
+          "file": "sources/townships_cn/3211_zhenjiang.html.gz",
+          "sha256": "af3df95b01ca67511bbf68bee6184f5719c6d5aca4c70e92f0cdd5c22d1a2e17"
+        },
+        "3212": {
+          "url": "https://www.citypopulation.de/en/china/townships/taizhoujiangsu/admin/",
+          "file": "sources/townships_cn/3212_taizhoujiangsu.html.gz",
+          "sha256": "d2d4884a923750f3e5776a157bd087e51af9e987d6043179c74926499647efc0"
+        },
+        "3213": {
+          "url": "https://www.citypopulation.de/en/china/townships/suqian/admin/",
+          "file": "sources/townships_cn/3213_suqian.html.gz",
+          "sha256": "a2feff36601c6f1bd97016a1cc228b645d93133c9cde7e50b3ce9b939384aa77"
+        },
+        "3301": {
+          "url": "https://www.citypopulation.de/en/china/townships/hangzhou/admin/",
+          "file": "sources/townships_cn/3301_hangzhou.html.gz",
+          "sha256": "bd6ef19098e41f991c1581aaeeff1c659f7458dd253a1dd9b2d645ff2b714cd2"
+        },
+        "3302": {
+          "url": "https://www.citypopulation.de/en/china/townships/ningbo/admin/",
+          "file": "sources/townships_cn/3302_ningbo.html.gz",
+          "sha256": "737ba14b56739165ec5374d9fe0e9bd85d3cffa5ffcbf977e8c9d2b246e239bd"
+        },
+        "3303": {
+          "url": "https://www.citypopulation.de/en/china/townships/wenzhou/admin/",
+          "file": "sources/townships_cn/3303_wenzhou.html.gz",
+          "sha256": "b605605e29bddd8aad2d63fc960f1b87698cbad049b9c3f19583eac4141d4361"
+        },
+        "3304": {
+          "url": "https://www.citypopulation.de/en/china/townships/jiaxing/admin/",
+          "file": "sources/townships_cn/3304_jiaxing.html.gz",
+          "sha256": "903ccfaafef2955876d20fbe04b5e755981dff538ecc167d42a70b67fc73882a"
+        },
+        "3305": {
+          "url": "https://www.citypopulation.de/en/china/townships/huzhou/admin/",
+          "file": "sources/townships_cn/3305_huzhou.html.gz",
+          "sha256": "8af6f54996683bf732e97d3b515d62213bcb4c46722483d4f35e173b9e0708a4"
+        },
+        "3306": {
+          "url": "https://www.citypopulation.de/en/china/townships/shaoxing/admin/",
+          "file": "sources/townships_cn/3306_shaoxing.html.gz",
+          "sha256": "ca0a3b0c32d31032c30e613b98970d501d8e81f9ed28bff207d70f0deaa15f5f"
+        },
+        "3307": {
+          "url": "https://www.citypopulation.de/en/china/townships/jinhua/admin/",
+          "file": "sources/townships_cn/3307_jinhua.html.gz",
+          "sha256": "115e0ce681d8018f131efa0775c5d903b0127ffe50193b058a6212bd0b55cc1b"
+        },
+        "3308": {
+          "url": "https://www.citypopulation.de/en/china/townships/quzhou/admin/",
+          "file": "sources/townships_cn/3308_quzhou.html.gz",
+          "sha256": "7567ff1d12baf57cc15738afed869b108d36ef06f95b6a8dbf31530991317361"
+        },
+        "3309": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhoushan/admin/",
+          "file": "sources/townships_cn/3309_zhoushan.html.gz",
+          "sha256": "c55731813163bc1d016097edff27f95d95f1162228d75390debb40437a1fe080"
+        },
+        "3310": {
+          "url": "https://www.citypopulation.de/en/china/townships/taizhouzhejiang/admin/",
+          "file": "sources/townships_cn/3310_taizhouzhejiang.html.gz",
+          "sha256": "350b60caa8af23ca164c932aff52df1ff63358500d1773c7818744b03df01604"
+        },
+        "3311": {
+          "url": "https://www.citypopulation.de/en/china/townships/lishui/admin/",
+          "file": "sources/townships_cn/3311_lishui.html.gz",
+          "sha256": "69e95de5c7caab8c92220267044abac2b8393dda8ae58304ba72fd98ca51f220"
+        },
+        "3401": {
+          "url": "https://www.citypopulation.de/en/china/townships/hefei/admin/",
+          "file": "sources/townships_cn/3401_hefei.html.gz",
+          "sha256": "7a92e23b5e49238a965798b0ec7d92f3e12b008a4da317df67dfba09b049e208"
+        },
+        "3402": {
+          "url": "https://www.citypopulation.de/en/china/townships/wuhu/admin/",
+          "file": "sources/townships_cn/3402_wuhu.html.gz",
+          "sha256": "a7c1a7448c895ad3e720fed0ebb323b09becd33d21f3bbaadcc8d0669dc81fcc"
+        },
+        "3403": {
+          "url": "https://www.citypopulation.de/en/china/townships/bengbu/admin/",
+          "file": "sources/townships_cn/3403_bengbu.html.gz",
+          "sha256": "17fc51d2cc35a8f3f1cbae6c32f4e68876a308ce1e1bbc52028487dd485a0dd7"
+        },
+        "3404": {
+          "url": "https://www.citypopulation.de/en/china/townships/huainan/admin/",
+          "file": "sources/townships_cn/3404_huainan.html.gz",
+          "sha256": "b9cf977414b35cd59c27e0e5360020411403f24f13b6c532a270f639d4c654dc"
+        },
+        "3405": {
+          "url": "https://www.citypopulation.de/en/china/townships/maanshan/admin/",
+          "file": "sources/townships_cn/3405_maanshan.html.gz",
+          "sha256": "ba345019d6ddd9bf0b4d02effabbcccc57b8369d6a155a1ab9d353731a681b89"
+        },
+        "3406": {
+          "url": "https://www.citypopulation.de/en/china/townships/huaibei/admin/",
+          "file": "sources/townships_cn/3406_huaibei.html.gz",
+          "sha256": "a0fe50503badb4136fa9096e29ceb6fc07408c49c51ce93e389f3299d20a0862"
+        },
+        "3407": {
+          "url": "https://www.citypopulation.de/en/china/townships/tongling/admin/",
+          "file": "sources/townships_cn/3407_tongling.html.gz",
+          "sha256": "8ceee851171f44c303f19d57587abfaf54df971751f831c142d3beb5403ad8dc"
+        },
+        "3408": {
+          "url": "https://www.citypopulation.de/en/china/townships/anqing/admin/",
+          "file": "sources/townships_cn/3408_anqing.html.gz",
+          "sha256": "851f7d4640913ce3ec79f254d08f7c8befa614a5b8fd2efc19c08e6d329ec347"
+        },
+        "3410": {
+          "url": "https://www.citypopulation.de/en/china/townships/huangshan/admin/",
+          "file": "sources/townships_cn/3410_huangshan.html.gz",
+          "sha256": "edfb682c42090597d35d299f079e4641f97bf7d15be5a8a34eeb9cf4e49084ce"
+        },
+        "3411": {
+          "url": "https://www.citypopulation.de/en/china/townships/chuzhou/admin/",
+          "file": "sources/townships_cn/3411_chuzhou.html.gz",
+          "sha256": "908edf1666e48c5eda8deda013ddd2499cc5c6e28ab2e21944aad518ac9211f5"
+        },
+        "3412": {
+          "url": "https://www.citypopulation.de/en/china/townships/fuyang/admin/",
+          "file": "sources/townships_cn/3412_fuyang.html.gz",
+          "sha256": "9f7c73f6284a348ef27aaa6f5f46af5f7b45a7a245663679968c8aa1e2122c9f"
+        },
+        "3413": {
+          "url": "https://www.citypopulation.de/en/china/townships/suzhouanhui/admin/",
+          "file": "sources/townships_cn/3413_suzhouanhui.html.gz",
+          "sha256": "adb19264a546a12c902c09e8981c9c62e5c3d3302db8315c310c2be18be64267"
+        },
+        "3415": {
+          "url": "https://www.citypopulation.de/en/china/townships/luan/admin/",
+          "file": "sources/townships_cn/3415_luan.html.gz",
+          "sha256": "c529c790d08ca65089e0fec958cc88fe8f3e7b4f26c683b07e78dea47eeb00b8"
+        },
+        "3416": {
+          "url": "https://www.citypopulation.de/en/china/townships/bozhou/admin/",
+          "file": "sources/townships_cn/3416_bozhou.html.gz",
+          "sha256": "22d123cd9ced65fd100e155218521297280ec150ae1689b8d14a357cabc5bb18"
+        },
+        "3417": {
+          "url": "https://www.citypopulation.de/en/china/townships/chizhou/admin/",
+          "file": "sources/townships_cn/3417_chizhou.html.gz",
+          "sha256": "9e3e8de7207201da21a881c46c66608d618f44f7b43fc2f9412c425cb346edad"
+        },
+        "3418": {
+          "url": "https://www.citypopulation.de/en/china/townships/xuancheng/admin/",
+          "file": "sources/townships_cn/3418_xuancheng.html.gz",
+          "sha256": "eb55d1fdf3e26fa05e27317c4275efc8d5f5d9585fe7c24899a0b8717d33736e"
+        },
+        "3501": {
+          "url": "https://www.citypopulation.de/en/china/townships/fuzhou/admin/",
+          "file": "sources/townships_cn/3501_fuzhou.html.gz",
+          "sha256": "b2a6eef8bdd8a032e11048d1f5960fa54b3366f1467ef4572a1542e4a295324c"
+        },
+        "3502": {
+          "url": "https://www.citypopulation.de/en/china/townships/xiamen/admin/",
+          "file": "sources/townships_cn/3502_xiamen.html.gz",
+          "sha256": "cd11d0388f7af9b08fc9b8cd916cf2ccc1d1a345ba0d9fcd3493a5a3c0c69c89"
+        },
+        "3503": {
+          "url": "https://www.citypopulation.de/en/china/townships/putian/admin/",
+          "file": "sources/townships_cn/3503_putian.html.gz",
+          "sha256": "d4bc03427c46ea7a2732afe2db8eab5184a1e8c65ce47905c9b5ed105ea0abb2"
+        },
+        "3504": {
+          "url": "https://www.citypopulation.de/en/china/townships/sanming/admin/",
+          "file": "sources/townships_cn/3504_sanming.html.gz",
+          "sha256": "55c3103aa6b59540d7d58bb3d365ba89a947aeb2200e9f6a0f065e6152756307"
+        },
+        "3505": {
+          "url": "https://www.citypopulation.de/en/china/townships/quanzhou/admin/",
+          "file": "sources/townships_cn/3505_quanzhou.html.gz",
+          "sha256": "8686213d91414a176207570039730c8028e3b0d1cbdc8113526dfb4121c4bcd0"
+        },
+        "3506": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhangzhou/admin/",
+          "file": "sources/townships_cn/3506_zhangzhou.html.gz",
+          "sha256": "91f2fdfc54296eaef551e8cb91f7831237683576f22afc7ed3b4ed5334cae870"
+        },
+        "3507": {
+          "url": "https://www.citypopulation.de/en/china/townships/nanping/admin/",
+          "file": "sources/townships_cn/3507_nanping.html.gz",
+          "sha256": "a0874d08c62afc0746572c0980151520ead3cbef61513dff912dc6d9be0e9c42"
+        },
+        "3508": {
+          "url": "https://www.citypopulation.de/en/china/townships/longyan/admin/",
+          "file": "sources/townships_cn/3508_longyan.html.gz",
+          "sha256": "ba880f1b1d6aeaa34309336524b2b92bbdb3588afb6493b8f26fe4e1620a88a5"
+        },
+        "3509": {
+          "url": "https://www.citypopulation.de/en/china/townships/ningde/admin/",
+          "file": "sources/townships_cn/3509_ningde.html.gz",
+          "sha256": "47a3093994dbedab5825c7dbcd20289214e1b3f69616ff141687f01f5008920c"
+        },
+        "3601": {
+          "url": "https://www.citypopulation.de/en/china/townships/nanchang/admin/",
+          "file": "sources/townships_cn/3601_nanchang.html.gz",
+          "sha256": "eceb16e86e4a788d3f3c3a80c887b9f78903233aa1de5b32572985be1a093ee8"
+        },
+        "3602": {
+          "url": "https://www.citypopulation.de/en/china/townships/jingdezhen/admin/",
+          "file": "sources/townships_cn/3602_jingdezhen.html.gz",
+          "sha256": "1222f0458109f6b04deadec346dc9491374bf3a22b7458d48233a3a69c7ca01c"
+        },
+        "3603": {
+          "url": "https://www.citypopulation.de/en/china/townships/pingxiang/admin/",
+          "file": "sources/townships_cn/3603_pingxiang.html.gz",
+          "sha256": "cd640d68e26569976992d21d245dbef83baebc5737b375fb83682bfa9b710c07"
+        },
+        "3604": {
+          "url": "https://www.citypopulation.de/en/china/townships/jiujiang/admin/",
+          "file": "sources/townships_cn/3604_jiujiang.html.gz",
+          "sha256": "b2ee7d1f4bcca8afa0691d98df72f2cd20ef6f2dea4262ae592825c4ffa51df6"
+        },
+        "3605": {
+          "url": "https://www.citypopulation.de/en/china/townships/xinyu/admin/",
+          "file": "sources/townships_cn/3605_xinyu.html.gz",
+          "sha256": "902bfcd999f6b901e6999421fe75bc88c7bfc10a135534f13736866f1f6af883"
+        },
+        "3606": {
+          "url": "https://www.citypopulation.de/en/china/townships/yingtan/admin/",
+          "file": "sources/townships_cn/3606_yingtan.html.gz",
+          "sha256": "0fefbc3fd355eed15bc4337ce71cf2476dafb7093c80e1d4b59cf180b395fc7b"
+        },
+        "3607": {
+          "url": "https://www.citypopulation.de/en/china/townships/ganzhou/admin/",
+          "file": "sources/townships_cn/3607_ganzhou.html.gz",
+          "sha256": "4b217582fa125bf4c43f51eb57803f5f6b423b025d609495b140d79315b021e5"
+        },
+        "3608": {
+          "url": "https://www.citypopulation.de/en/china/townships/jian/admin/",
+          "file": "sources/townships_cn/3608_jian.html.gz",
+          "sha256": "0e6f06ea4456134e80489e7b0bbe408725e19ae02507609290570aeff743f6ff"
+        },
+        "3609": {
+          "url": "https://www.citypopulation.de/en/china/townships/yichunjiangxi/admin/",
+          "file": "sources/townships_cn/3609_yichunjiangxi.html.gz",
+          "sha256": "6fdc163256a28127eec91610d46b7fb42be7a814db7ecfd9e231635f7941cf0e"
+        },
+        "3610": {
+          "url": "https://www.citypopulation.de/en/china/townships/fuzhoujiangxi/admin/",
+          "file": "sources/townships_cn/3610_fuzhoujiangxi.html.gz",
+          "sha256": "4d28c0a5098e0ad34e6e1a689a16ddaac63fdc114137f49bc769d006c47da108"
+        },
+        "3611": {
+          "url": "https://www.citypopulation.de/en/china/townships/shangrao/admin/",
+          "file": "sources/townships_cn/3611_shangrao.html.gz",
+          "sha256": "1658cf8e91c7108cc2e088a876532963cb7592cd80bd319bd86cd75c5a8a4b06"
+        },
+        "3701": {
+          "url": "https://www.citypopulation.de/en/china/townships/jinan/admin/",
+          "file": "sources/townships_cn/3701_jinan.html.gz",
+          "sha256": "12ddb18c5ec69f755797639022d2c5897cd96f44aa6647cbf4f470393a0e4af9"
+        },
+        "3702": {
+          "url": "https://www.citypopulation.de/en/china/townships/qingdao/admin/",
+          "file": "sources/townships_cn/3702_qingdao.html.gz",
+          "sha256": "4771bd840e228022e65d471a88ffa48a76c606c33670cb51e02459c48e6c5356"
+        },
+        "3703": {
+          "url": "https://www.citypopulation.de/en/china/townships/zibo/admin/",
+          "file": "sources/townships_cn/3703_zibo.html.gz",
+          "sha256": "f6d3ce5b51a2fd1423b92021448ea1cdb5db34548e390370c1e220acb3e9a56a"
+        },
+        "3704": {
+          "url": "https://www.citypopulation.de/en/china/townships/zaozhuang/admin/",
+          "file": "sources/townships_cn/3704_zaozhuang.html.gz",
+          "sha256": "0d7e0336f344045da656293f89fc1742f1de0218bea0f39bb073834908225691"
+        },
+        "3705": {
+          "url": "https://www.citypopulation.de/en/china/townships/dongying/admin/",
+          "file": "sources/townships_cn/3705_dongying.html.gz",
+          "sha256": "fee3b5cb2c801a3622d89e3bed9ceef9d1959a16cec41ed9be766712a671a2bd"
+        },
+        "3706": {
+          "url": "https://www.citypopulation.de/en/china/townships/yantai/admin/",
+          "file": "sources/townships_cn/3706_yantai.html.gz",
+          "sha256": "17baddf6a91fd4ecca3cd9e914de257a4501835ac1e17e8be73dc7dd0de2d5ec"
+        },
+        "3707": {
+          "url": "https://www.citypopulation.de/en/china/townships/weifang/admin/",
+          "file": "sources/townships_cn/3707_weifang.html.gz",
+          "sha256": "a818909c042be65b41a8fa0c6b0062c3c86162fb374c1bd639b7e423234fbfdb"
+        },
+        "3708": {
+          "url": "https://www.citypopulation.de/en/china/townships/jining/admin/",
+          "file": "sources/townships_cn/3708_jining.html.gz",
+          "sha256": "9802d8b77bf1d21691bdbcc1cc58d17454022eec4efa4b07759dfa1c546340f5"
+        },
+        "3709": {
+          "url": "https://www.citypopulation.de/en/china/townships/taian/admin/",
+          "file": "sources/townships_cn/3709_taian.html.gz",
+          "sha256": "e96baf49e8f079eed8c9cb8d4427434d136f4421c5f591c3d6c245fb549fc5bf"
+        },
+        "3710": {
+          "url": "https://www.citypopulation.de/en/china/townships/weihai/admin/",
+          "file": "sources/townships_cn/3710_weihai.html.gz",
+          "sha256": "2bbab67f996db1a1d8af7cd754dbe1c9766e5c665a59950fa4679256df490f03"
+        },
+        "3711": {
+          "url": "https://www.citypopulation.de/en/china/townships/rizhao/admin/",
+          "file": "sources/townships_cn/3711_rizhao.html.gz",
+          "sha256": "9750deb6af20910166d2423bdd9f5347c3d6e2bc39ee998072367ea5308881c7"
+        },
+        "3713": {
+          "url": "https://www.citypopulation.de/en/china/townships/linyi/admin/",
+          "file": "sources/townships_cn/3713_linyi.html.gz",
+          "sha256": "fb7c99a6a0c36f3a2fe177787995a0a13a2ad8e4554e62ca1565dc1675ac9b04"
+        },
+        "3714": {
+          "url": "https://www.citypopulation.de/en/china/townships/dezhou/admin/",
+          "file": "sources/townships_cn/3714_dezhou.html.gz",
+          "sha256": "0b6887ad40bd5c42b730780995e51343ccbaebd2f011a95a9588d75c447316a5"
+        },
+        "3715": {
+          "url": "https://www.citypopulation.de/en/china/townships/liaocheng/admin/",
+          "file": "sources/townships_cn/3715_liaocheng.html.gz",
+          "sha256": "142bdd0d85e6dc4c28e2b58536eae1b389d9643aa4ec47e50353e7243ff03e24"
+        },
+        "3716": {
+          "url": "https://www.citypopulation.de/en/china/townships/binzhou/admin/",
+          "file": "sources/townships_cn/3716_binzhou.html.gz",
+          "sha256": "9bb841f139a43662813abae03a324ab5d90ba4a8a2b5e5ec7e6f1b4229fa3142"
+        },
+        "3717": {
+          "url": "https://www.citypopulation.de/en/china/townships/heze/admin/",
+          "file": "sources/townships_cn/3717_heze.html.gz",
+          "sha256": "a17b74199814bdd651ae6d38c70bbb33875f597fec3f66a9f091855509efeb26"
+        },
+        "4201": {
+          "url": "https://www.citypopulation.de/en/china/townships/wuhan/admin/",
+          "file": "sources/townships_cn/4201_wuhan.html.gz",
+          "sha256": "869a9e1b31e974e30e8e10c136eedde8dd1c3041bf08339015aee5653b53ac22"
+        },
+        "4202": {
+          "url": "https://www.citypopulation.de/en/china/townships/huangshi/admin/",
+          "file": "sources/townships_cn/4202_huangshi.html.gz",
+          "sha256": "98d7f41131571ddfeee4944c53bbfd041c6d7563c871f22bc4dfb115859cc99d"
+        },
+        "4203": {
+          "url": "https://www.citypopulation.de/en/china/townships/shiyan/admin/",
+          "file": "sources/townships_cn/4203_shiyan.html.gz",
+          "sha256": "5820590b2c8e3e00b7b1b743ead6582bba6b1cd332fe92fdb85d8b39d028c8ce"
+        },
+        "4205": {
+          "url": "https://www.citypopulation.de/en/china/townships/yichang/admin/",
+          "file": "sources/townships_cn/4205_yichang.html.gz",
+          "sha256": "da7977e1c50f3f53be224a190736cbb02db9e3ba351f66a9fd8b6b1d87a5bbf6"
+        },
+        "4206": {
+          "url": "https://www.citypopulation.de/en/china/townships/xiangyang/admin/",
+          "file": "sources/townships_cn/4206_xiangyang.html.gz",
+          "sha256": "344c048364e819ac4e036a9908e5e84ec4735002ee86da5bec05504898d5f00a"
+        },
+        "4207": {
+          "url": "https://www.citypopulation.de/en/china/townships/ezhou/admin/",
+          "file": "sources/townships_cn/4207_ezhou.html.gz",
+          "sha256": "e0b94113801dc2aba942feb1607660659af18c9f8fce15fc2c9c8aa353061005"
+        },
+        "4208": {
+          "url": "https://www.citypopulation.de/en/china/townships/jingmen/admin/",
+          "file": "sources/townships_cn/4208_jingmen.html.gz",
+          "sha256": "7f8b2f3df5350957ecfb453b5e504671b2824ec321d31b16f181d8ac9b889d61"
+        },
+        "4209": {
+          "url": "https://www.citypopulation.de/en/china/townships/xiaogan/admin/",
+          "file": "sources/townships_cn/4209_xiaogan.html.gz",
+          "sha256": "027d215407d26b7c2aa8092b194f25d200c99680c6783be0f04e5a0d2a12a73b"
+        },
+        "4210": {
+          "url": "https://www.citypopulation.de/en/china/townships/jingzhou/admin/",
+          "file": "sources/townships_cn/4210_jingzhou.html.gz",
+          "sha256": "19bd8eb5421ed6ac1b765ab7a1e3765c6cf940315cca89b71758d1927489f4b4"
+        },
+        "4211": {
+          "url": "https://www.citypopulation.de/en/china/townships/huanggang/admin/",
+          "file": "sources/townships_cn/4211_huanggang.html.gz",
+          "sha256": "bf02da0ca705968a9444e2f9bd44b932063133cb2763e3bdf0f6078c07c36314"
+        },
+        "4212": {
+          "url": "https://www.citypopulation.de/en/china/townships/xianning/admin/",
+          "file": "sources/townships_cn/4212_xianning.html.gz",
+          "sha256": "a0ebb604176cc3585ac5657dcc40e7410cbffa95ea5a894d28b68f3a9de3d85c"
+        },
+        "4213": {
+          "url": "https://www.citypopulation.de/en/china/townships/suizhou/admin/",
+          "file": "sources/townships_cn/4213_suizhou.html.gz",
+          "sha256": "6b69be9d976a165ce35e040011b6997c742444beb6bf59c6cfc4c03997a6de44"
+        },
+        "4228": {
+          "url": "https://www.citypopulation.de/en/china/townships/enshi/admin/",
+          "file": "sources/townships_cn/4228_enshi.html.gz",
+          "sha256": "fc80fa232e054d1eccc73187097e6472a9856ff6789f4c9731e9b7b3060c7559"
+        },
+        "4290": {
+          "url": "https://www.citypopulation.de/en/china/townships/xiantao/admin/",
+          "file": "sources/townships_cn/4290_xiantao.html.gz",
+          "sha256": "3c3da74618872c367f25559a047b7f91760f411966a90a4031e02b90a04bde57"
+        },
+        "4401": {
+          "url": "https://www.citypopulation.de/en/china/townships/guangzhou/admin/",
+          "file": "sources/townships_cn/4401_guangzhou.html.gz",
+          "sha256": "a49d3533a33d44071e4ab512040ff34cb4e17e260e2d59fd723724762fcf7cba"
+        },
+        "4402": {
+          "url": "https://www.citypopulation.de/en/china/townships/shaoguan/admin/",
+          "file": "sources/townships_cn/4402_shaoguan.html.gz",
+          "sha256": "a0bc4d35dd2f1bd9eebd80c4aa197f0953be233f9906ff1f3274f9f9e6a88ee5"
+        },
+        "4403": {
+          "url": "https://www.citypopulation.de/en/china/townships/shenzhen/admin/",
+          "file": "sources/townships_cn/4403_shenzhen.html.gz",
+          "sha256": "20f8bca2d7d034c88fbb27cdf976cbed80ac75ca427b1925153aa298d97465b7"
+        },
+        "4404": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhuhai/admin/",
+          "file": "sources/townships_cn/4404_zhuhai.html.gz",
+          "sha256": "496c2c52143f08c44c5b5a5fbdddeeaa78e13f5acc210693c6abb75911583031"
+        },
+        "4405": {
+          "url": "https://www.citypopulation.de/en/china/townships/shantou/admin/",
+          "file": "sources/townships_cn/4405_shantou.html.gz",
+          "sha256": "1fe642c0fb8813425029e24b47dcb00e3dc716b7a143564b1891f5a34189cb5e"
+        },
+        "4406": {
+          "url": "https://www.citypopulation.de/en/china/townships/foshan/admin/",
+          "file": "sources/townships_cn/4406_foshan.html.gz",
+          "sha256": "e5f89fb8aa7e238a3d18e0b076388180b43433477651cff598dcc016bc7cb6a3"
+        },
+        "4407": {
+          "url": "https://www.citypopulation.de/en/china/townships/jiangmen/admin/",
+          "file": "sources/townships_cn/4407_jiangmen.html.gz",
+          "sha256": "0889eef5f91299df3ef563357b47f0d8ca9e7f7924dad4e29fee226c12ab124a"
+        },
+        "4408": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhanjiang/admin/",
+          "file": "sources/townships_cn/4408_zhanjiang.html.gz",
+          "sha256": "ca24972baf15891ed4fc8d5c075835c9774cdba348025a14d6e2a8d92c6a153a"
+        },
+        "4409": {
+          "url": "https://www.citypopulation.de/en/china/townships/maoming/admin/",
+          "file": "sources/townships_cn/4409_maoming.html.gz",
+          "sha256": "c08a5d492c0be319402e776a7fae5acc21078a6085631197fbad6a944656ee40"
+        },
+        "4412": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhaoqing/admin/",
+          "file": "sources/townships_cn/4412_zhaoqing.html.gz",
+          "sha256": "51734e9c47b91e0cdfccfe15b3389c330e264cba52384911c5397f1121f991e7"
+        },
+        "4413": {
+          "url": "https://www.citypopulation.de/en/china/townships/huizhou/admin/",
+          "file": "sources/townships_cn/4413_huizhou.html.gz",
+          "sha256": "b926b9dc5bf6050daa9772400251ab5aa7e15e532bd77aa34ffbb77bf8eb713d"
+        },
+        "4414": {
+          "url": "https://www.citypopulation.de/en/china/townships/meizhou/admin/",
+          "file": "sources/townships_cn/4414_meizhou.html.gz",
+          "sha256": "ebdf2e4114899af52765d6c651cc1db95b0352da1ecb601c5b86de8a10e4d967"
+        },
+        "4415": {
+          "url": "https://www.citypopulation.de/en/china/townships/shanwei/admin/",
+          "file": "sources/townships_cn/4415_shanwei.html.gz",
+          "sha256": "6ebcc33c581b8bf6ea72249b72a8c696033ca4c37d2d683ca20bb25edc7f52a0"
+        },
+        "4416": {
+          "url": "https://www.citypopulation.de/en/china/townships/heyuan/admin/",
+          "file": "sources/townships_cn/4416_heyuan.html.gz",
+          "sha256": "11f8411ec2dd7c6f2cc3ad8f3607474be0e44770f8c2bd2d354df8e05f026e76"
+        },
+        "4417": {
+          "url": "https://www.citypopulation.de/en/china/townships/yangjiang/admin/",
+          "file": "sources/townships_cn/4417_yangjiang.html.gz",
+          "sha256": "db7b14a8c753b0f7c0ed11a56a86ee28db87603e8a529e611566e73790ff5a6f"
+        },
+        "4418": {
+          "url": "https://www.citypopulation.de/en/china/townships/qingyuan/admin/",
+          "file": "sources/townships_cn/4418_qingyuan.html.gz",
+          "sha256": "e53e13cd40251a23e2bb75021eebbcfaa7febe2f0b47959bbf3b0b45ab4a7235"
+        },
+        "4419": {
+          "url": "https://www.citypopulation.de/en/china/townships/dongguan/admin/",
+          "file": "sources/townships_cn/4419_dongguan.html.gz",
+          "sha256": "b7fbee7a81c169d83c3a937186804656dc396dabf751fe6afd02501b853829ad"
+        },
+        "4451": {
+          "url": "https://www.citypopulation.de/en/china/townships/chaozhou/admin/",
+          "file": "sources/townships_cn/4451_chaozhou.html.gz",
+          "sha256": "200ac6a574d9a7316fbd425b9376346c53a4ccb5a4f3ba4aba1b267e48a5e1ee"
+        },
+        "4452": {
+          "url": "https://www.citypopulation.de/en/china/townships/jieyang/admin/",
+          "file": "sources/townships_cn/4452_jieyang.html.gz",
+          "sha256": "f9cca6656178a171fddf036f7eb8d1def8869eff38cb0f3538011081ebfb6706"
+        },
+        "4453": {
+          "url": "https://www.citypopulation.de/en/china/townships/yunfu/admin/",
+          "file": "sources/townships_cn/4453_yunfu.html.gz",
+          "sha256": "3fa1c1dc14a73bfd4ffce85124183422851e8548830a9ada4fd6dc3224793a6c"
+        },
+        "4501": {
+          "url": "https://www.citypopulation.de/en/china/townships/nanning/admin/",
+          "file": "sources/townships_cn/4501_nanning.html.gz",
+          "sha256": "fc6e0661533dedddbfb34d8945a4e9bb5abb85ec3ecda5b2a0cca65707bfe622"
+        },
+        "4502": {
+          "url": "https://www.citypopulation.de/en/china/townships/liuzhou/admin/",
+          "file": "sources/townships_cn/4502_liuzhou.html.gz",
+          "sha256": "2acb999df07fbc6042c98270fd76fac7e95c8aa507351a867d0f992c6b0cf9f3"
+        },
+        "4503": {
+          "url": "https://www.citypopulation.de/en/china/townships/guilin/admin/",
+          "file": "sources/townships_cn/4503_guilin.html.gz",
+          "sha256": "bd20d8f61e1bcce7f65bb81b6e1673289f592ed06ded617a59047dac5ae1f501"
+        },
+        "4504": {
+          "url": "https://www.citypopulation.de/en/china/townships/wuzhou/admin/",
+          "file": "sources/townships_cn/4504_wuzhou.html.gz",
+          "sha256": "cb7a650414c7656b99269e3685b68bb5abf0187eff30f1fcef2ea035a112a378"
+        },
+        "4505": {
+          "url": "https://www.citypopulation.de/en/china/townships/beihai/admin/",
+          "file": "sources/townships_cn/4505_beihai.html.gz",
+          "sha256": "a4d262971a039948c14a3f84bc35b09f9817054e4d4612b81205d952efd443a2"
+        },
+        "4506": {
+          "url": "https://www.citypopulation.de/en/china/townships/fangchenggang/admin/",
+          "file": "sources/townships_cn/4506_fangchenggang.html.gz",
+          "sha256": "1d926c0f0af9e9ba867b2bf81b6522d4a01a6bbbb9ee4f0d4233db56beb5644a"
+        },
+        "4507": {
+          "url": "https://www.citypopulation.de/en/china/townships/qinzhou/admin/",
+          "file": "sources/townships_cn/4507_qinzhou.html.gz",
+          "sha256": "146348c6f717b8eb6eafd87f2a7f6111a66f1086b3fdb58bdf5e80159fb05970"
+        },
+        "4508": {
+          "url": "https://www.citypopulation.de/en/china/townships/guigang/admin/",
+          "file": "sources/townships_cn/4508_guigang.html.gz",
+          "sha256": "9f57b642276a98640a42993ebf289eb4b34901d1edc67e2a513e38a28f8cfeb8"
+        },
+        "4509": {
+          "url": "https://www.citypopulation.de/en/china/townships/yulinguangxi/admin/",
+          "file": "sources/townships_cn/4509_yulinguangxi.html.gz",
+          "sha256": "a9c25de6c53e8b4aee9533ead48fe3aa2217e947fdda14bf7a53c4a97533515d"
+        },
+        "4510": {
+          "url": "https://www.citypopulation.de/en/china/townships/baise/admin/",
+          "file": "sources/townships_cn/4510_baise.html.gz",
+          "sha256": "97618a32ada19569dc800d88d55aed654bbe6244768f3c95c34ec0e65d558a25"
+        },
+        "4511": {
+          "url": "https://www.citypopulation.de/en/china/townships/hezhou/admin/",
+          "file": "sources/townships_cn/4511_hezhou.html.gz",
+          "sha256": "f290d6e0b7ca4a7694a50dc1f2176b38875f52fd7bacff721d7ebd9284b2613c"
+        },
+        "4512": {
+          "url": "https://www.citypopulation.de/en/china/townships/hechi/admin/",
+          "file": "sources/townships_cn/4512_hechi.html.gz",
+          "sha256": "76027dfa81596ee997eed1df8424b80ae7ca4f485a7f039d8f97ea4ecb6ba8e3"
+        },
+        "4513": {
+          "url": "https://www.citypopulation.de/en/china/townships/laibin/admin/",
+          "file": "sources/townships_cn/4513_laibin.html.gz",
+          "sha256": "2c3ac8aee442b17a88d58b211442e331afb1ffe1497b927ae60343f7ea9f1660"
+        },
+        "4514": {
+          "url": "https://www.citypopulation.de/en/china/townships/chongzuo/admin/",
+          "file": "sources/townships_cn/4514_chongzuo.html.gz",
+          "sha256": "11ce719bf05a4753fd53b0c0395d586d6f7ba0ec031e0d0a9cca2ac7d318d7db"
+        },
+        "4601": {
+          "url": "https://www.citypopulation.de/en/china/townships/haikou/admin/",
+          "file": "sources/townships_cn/4601_haikou.html.gz",
+          "sha256": "001c7437bfddd25ce086d2eb19b92b756e96c98cf047f00175abbcc9e8fa6216"
+        },
+        "4604": {
+          "url": "https://www.citypopulation.de/en/china/townships/danzhou/admin/",
+          "file": "sources/townships_cn/4604_danzhou.html.gz",
+          "sha256": "4a7c979f3c7ced12f9483a132335f2f13a28585a254aae9ec040071542723d62"
+        },
+        "4690": {
+          "url": "https://www.citypopulation.de/en/china/townships/hainan/admin/",
+          "file": "sources/townships_cn/4690_hainan.html.gz",
+          "sha256": "3801dd5ed8ed238863da80fbdf0fc2fa838aead6d5d7a7367a7942ee0656b0a7"
+        },
+        "5001": {
+          "url": "https://www.citypopulation.de/en/china/townships/chongqing/admin/",
+          "file": "sources/townships_cn/5001_chongqing.html.gz",
+          "sha256": "1e1945cdb170a6f4dc3631d1d913fbc84b75016c03d851b6cf437cba419dd423"
+        },
+        "5101": {
+          "url": "https://www.citypopulation.de/en/china/townships/chengdu/admin/",
+          "file": "sources/townships_cn/5101_chengdu.html.gz",
+          "sha256": "7f2b92c11ff3f3537305625452b1d8991ed33b927a8764210c041d0cdfe1dbb9"
+        },
+        "5103": {
+          "url": "https://www.citypopulation.de/en/china/townships/zigong/admin/",
+          "file": "sources/townships_cn/5103_zigong.html.gz",
+          "sha256": "f3ebb71cee7741456428ad18590358c0239838271eb47632b2b76ab73e2e3969"
+        },
+        "5104": {
+          "url": "https://www.citypopulation.de/en/china/townships/panzhihua/admin/",
+          "file": "sources/townships_cn/5104_panzhihua.html.gz",
+          "sha256": "2a4aefb0e05ba31ed60493cd0841b2142bdb0754bdb859b1ca56743adf76f29a"
+        },
+        "5105": {
+          "url": "https://www.citypopulation.de/en/china/townships/luzhou/admin/",
+          "file": "sources/townships_cn/5105_luzhou.html.gz",
+          "sha256": "066e65993fdf856d93e69c5d5c55f0a3c140e441e5b4d3db7ba8f3b4fe3f77e9"
+        },
+        "5106": {
+          "url": "https://www.citypopulation.de/en/china/townships/deyang/admin/",
+          "file": "sources/townships_cn/5106_deyang.html.gz",
+          "sha256": "0bc18b0f74ca6a7f8876ede24f23e1b5103a559c7362223a2c4017da33f39005"
+        },
+        "5107": {
+          "url": "https://www.citypopulation.de/en/china/townships/mianyang/admin/",
+          "file": "sources/townships_cn/5107_mianyang.html.gz",
+          "sha256": "53deda841836c85f9a96b90519af6fcc43ecceaedc01da91134d29db9821a36f"
+        },
+        "5108": {
+          "url": "https://www.citypopulation.de/en/china/townships/guangyuan/admin/",
+          "file": "sources/townships_cn/5108_guangyuan.html.gz",
+          "sha256": "d1c7c138bfa77fc7fe236819c59ec77d1f32dfc095cc9becedbd616fb23bffc1"
+        },
+        "5109": {
+          "url": "https://www.citypopulation.de/en/china/townships/suining/admin/",
+          "file": "sources/townships_cn/5109_suining.html.gz",
+          "sha256": "1fb0d6712e36c57f1af6d6f066553ef91b76a2f55dfa361b525a512e90090d92"
+        },
+        "5110": {
+          "url": "https://www.citypopulation.de/en/china/townships/neijiang/admin/",
+          "file": "sources/townships_cn/5110_neijiang.html.gz",
+          "sha256": "701eff66513408d985618ec0f29572dcb4865400beeaa7d5e3b43e7f86b954b9"
+        },
+        "5111": {
+          "url": "https://www.citypopulation.de/en/china/townships/leshan/admin/",
+          "file": "sources/townships_cn/5111_leshan.html.gz",
+          "sha256": "aa068b3381aa13115590ce3a1138df541a7bc15749b0bdc48d46910d504cbc8c"
+        },
+        "5113": {
+          "url": "https://www.citypopulation.de/en/china/townships/nanchong/admin/",
+          "file": "sources/townships_cn/5113_nanchong.html.gz",
+          "sha256": "b9fca5e7570f5126b649b028668b649ad849fb4354de1697a5f7e6dd7452cde1"
+        },
+        "5114": {
+          "url": "https://www.citypopulation.de/en/china/townships/meishan/admin/",
+          "file": "sources/townships_cn/5114_meishan.html.gz",
+          "sha256": "3ebe18e804981de366a240a63947fcb1adfce74eaf1d7bc7eae6fc2e1b66cc72"
+        },
+        "5115": {
+          "url": "https://www.citypopulation.de/en/china/townships/yibin/admin/",
+          "file": "sources/townships_cn/5115_yibin.html.gz",
+          "sha256": "fe954804ab34b52c07ff48cabac32eeda01734ea3376d302759d57b9803bcc16"
+        },
+        "5116": {
+          "url": "https://www.citypopulation.de/en/china/townships/guangan/admin/",
+          "file": "sources/townships_cn/5116_guangan.html.gz",
+          "sha256": "8259511915785af53fb24fcb970fa21928b08ce71060893523c462e8e5fdc78d"
+        },
+        "5117": {
+          "url": "https://www.citypopulation.de/en/china/townships/dazhou/admin/",
+          "file": "sources/townships_cn/5117_dazhou.html.gz",
+          "sha256": "2e3afa4f019d4dd1eacaa35e65c68a706960c62dd5edb3271748498c28943676"
+        },
+        "5118": {
+          "url": "https://www.citypopulation.de/en/china/townships/yaan/admin/",
+          "file": "sources/townships_cn/5118_yaan.html.gz",
+          "sha256": "6c78aed5e06ee386a628a4d33a719825149ff42ed8d921f2876161fd82c31f2c"
+        },
+        "5119": {
+          "url": "https://www.citypopulation.de/en/china/townships/bazhong/admin/",
+          "file": "sources/townships_cn/5119_bazhong.html.gz",
+          "sha256": "3c071621f486894b939ad666ac7baffb1c69bc2cd34753b4552eca713337bd76"
+        },
+        "5120": {
+          "url": "https://www.citypopulation.de/en/china/townships/ziyang/admin/",
+          "file": "sources/townships_cn/5120_ziyang.html.gz",
+          "sha256": "7d502988235dbeaa858f004872d914715c5861dce271b07d755c2ccc52c82c2b"
+        },
+        "5132": {
+          "url": "https://www.citypopulation.de/en/china/townships/ngawa/admin/",
+          "file": "sources/townships_cn/5132_ngawa.html.gz",
+          "sha256": "6df586322eb893eb97c480e212036a9bb7d68c75e06a937656d76651b6c67e6a"
+        },
+        "5133": {
+          "url": "https://www.citypopulation.de/en/china/townships/garze/admin/",
+          "file": "sources/townships_cn/5133_garze.html.gz",
+          "sha256": "a9725f46aea1c14154be443f7a03abd43b8a4865b27043795a63d0b391f39cde"
+        },
+        "5134": {
+          "url": "https://www.citypopulation.de/en/china/townships/liangshan/admin/",
+          "file": "sources/townships_cn/5134_liangshan.html.gz",
+          "sha256": "8db32ee102dd96b73d1e2822c82c2e7491cd4a46cffd118959a9c34dbb21b81d"
+        },
+        "5201": {
+          "url": "https://www.citypopulation.de/en/china/townships/guiyang/admin/",
+          "file": "sources/townships_cn/5201_guiyang.html.gz",
+          "sha256": "d2de4f4c5996486abd202320eccd1cbe5a00f5709c636dcc52abca07edfc6dcb"
+        },
+        "5202": {
+          "url": "https://www.citypopulation.de/en/china/townships/liupanshui/admin/",
+          "file": "sources/townships_cn/5202_liupanshui.html.gz",
+          "sha256": "259af4ae41d3673362d25bce155a93ce5afe283ee0801855d96d4a8d18649f91"
+        },
+        "5203": {
+          "url": "https://www.citypopulation.de/en/china/townships/zunyi/admin/",
+          "file": "sources/townships_cn/5203_zunyi.html.gz",
+          "sha256": "ca929fe927beedd10eeaefcd0d2d38004155dcd16738c4152982918f66f8cbe7"
+        },
+        "5204": {
+          "url": "https://www.citypopulation.de/en/china/townships/anshun/admin/",
+          "file": "sources/townships_cn/5204_anshun.html.gz",
+          "sha256": "56f0d5fcd6e73ad21598c04b235988786f08bf5b7b9de725925f17a79c87225d"
+        },
+        "5205": {
+          "url": "https://www.citypopulation.de/en/china/townships/bijie/admin/",
+          "file": "sources/townships_cn/5205_bijie.html.gz",
+          "sha256": "276e4cb97da01c8985e1f77a7aaa6c581713b65dd2e32e12d8792bcc18e43423"
+        },
+        "5206": {
+          "url": "https://www.citypopulation.de/en/china/townships/tongren/admin/",
+          "file": "sources/townships_cn/5206_tongren.html.gz",
+          "sha256": "eac6575088b07b3df99dbd9222874950154699660d4fa458bfab117665616b5b"
+        },
+        "5223": {
+          "url": "https://www.citypopulation.de/en/china/townships/qianxinan/admin/",
+          "file": "sources/townships_cn/5223_qianxinan.html.gz",
+          "sha256": "9cab994b2f77747a1a741aee744577fdb592654795a509d4015c6809a917d8e3"
+        },
+        "5226": {
+          "url": "https://www.citypopulation.de/en/china/townships/qiandongnan/admin/",
+          "file": "sources/townships_cn/5226_qiandongnan.html.gz",
+          "sha256": "4b04b603045d26711efedd38ebb64f29d7a74c18c7af947b08db8bae7cdfc105"
+        },
+        "5227": {
+          "url": "https://www.citypopulation.de/en/china/townships/qiannan/admin/",
+          "file": "sources/townships_cn/5227_qiannan.html.gz",
+          "sha256": "8cec82fd5d7fcfca01dff2ee56619ddb9bf94158916af873ce4fd075d36c1ad4"
+        },
+        "5301": {
+          "url": "https://www.citypopulation.de/en/china/townships/kunming/admin/",
+          "file": "sources/townships_cn/5301_kunming.html.gz",
+          "sha256": "559971eb207ba2a7d3ea10afd545e7247e33297830965dc9960262fe1c8cf86c"
+        },
+        "5303": {
+          "url": "https://www.citypopulation.de/en/china/townships/qujing/admin/",
+          "file": "sources/townships_cn/5303_qujing.html.gz",
+          "sha256": "6f0aac685f75ad5e114ce2a207b263bb8010e0dd4826caedbe2f63db3c947f03"
+        },
+        "5304": {
+          "url": "https://www.citypopulation.de/en/china/townships/yuxi/admin/",
+          "file": "sources/townships_cn/5304_yuxi.html.gz",
+          "sha256": "6cd505b6ac510ee11542e742bc5d37f30599088be482aadca5e2d8fff7f3ce43"
+        },
+        "5305": {
+          "url": "https://www.citypopulation.de/en/china/townships/baoshan/admin/",
+          "file": "sources/townships_cn/5305_baoshan.html.gz",
+          "sha256": "05110b7b61beb1ea3ce90bf6b4d3ff4c3904baf9d9800feef2b037fc1a407f2f"
+        },
+        "5306": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhaotong/admin/",
+          "file": "sources/townships_cn/5306_zhaotong.html.gz",
+          "sha256": "f71a9abb12f7376e20cff5289780bba848b54ce6d04575839ffa0b641e917112"
+        },
+        "5307": {
+          "url": "https://www.citypopulation.de/en/china/townships/lijiang/admin/",
+          "file": "sources/townships_cn/5307_lijiang.html.gz",
+          "sha256": "b5d519999f09d349853d325e4c75c2559c74c39989ad719bdfd4153080a5b055"
+        },
+        "5308": {
+          "url": "https://www.citypopulation.de/en/china/townships/puer/admin/",
+          "file": "sources/townships_cn/5308_puer.html.gz",
+          "sha256": "7d4197fbd696aa841bfc785ff58c4c49afda947128e76e1384f9e28e30d5e2c6"
+        },
+        "5309": {
+          "url": "https://www.citypopulation.de/en/china/townships/lincang/admin/",
+          "file": "sources/townships_cn/5309_lincang.html.gz",
+          "sha256": "3e2d53c8555490e1a494571b5a5b29267761319944ab965c61a4386f6c2ada0d"
+        },
+        "5323": {
+          "url": "https://www.citypopulation.de/en/china/townships/chuxiong/admin/",
+          "file": "sources/townships_cn/5323_chuxiong.html.gz",
+          "sha256": "0b0099cecba9c7305f1b9dddb92340c2da45215d8a683583921589284e0a9ed0"
+        },
+        "5325": {
+          "url": "https://www.citypopulation.de/en/china/townships/honghe/admin/",
+          "file": "sources/townships_cn/5325_honghe.html.gz",
+          "sha256": "ba78303dd598a8133fee64abc746066430aa3185f9e736e1801fb311696786ed"
+        },
+        "5326": {
+          "url": "https://www.citypopulation.de/en/china/townships/wenshan/admin/",
+          "file": "sources/townships_cn/5326_wenshan.html.gz",
+          "sha256": "4cea2131a29d621c7864a135ecc7cd98b7cb3cbbd411b0dcb93bf6126df33c9d"
+        },
+        "5328": {
+          "url": "https://www.citypopulation.de/en/china/townships/xishuangbanna/admin/",
+          "file": "sources/townships_cn/5328_xishuangbanna.html.gz",
+          "sha256": "a41f47a75475bbc44219ce01f2aa7db31648bc9b6e8873b153447c96f848a6c6"
+        },
+        "5329": {
+          "url": "https://www.citypopulation.de/en/china/townships/dali/admin/",
+          "file": "sources/townships_cn/5329_dali.html.gz",
+          "sha256": "e4756e04034efafa951a652b3a0572f3563274a2788b5fd1f0af2ce55e1067af"
+        },
+        "5331": {
+          "url": "https://www.citypopulation.de/en/china/townships/dehong/admin/",
+          "file": "sources/townships_cn/5331_dehong.html.gz",
+          "sha256": "46cdf946ebb10649a7aeb8b809b55da4805501c45fe8668fea392c579ad8b889"
+        },
+        "5333": {
+          "url": "https://www.citypopulation.de/en/china/townships/nujiang/admin/",
+          "file": "sources/townships_cn/5333_nujiang.html.gz",
+          "sha256": "e329ecb60c06ecbff2cdf59eea8ecd8417eb68bacd4d6588eb1a1da5d8c5a5e3"
+        },
+        "5334": {
+          "url": "https://www.citypopulation.de/en/china/townships/diqing/admin/",
+          "file": "sources/townships_cn/5334_diqing.html.gz",
+          "sha256": "7a7e8fc613c37723cfc29d2943c5b31da7b33eedd164786a86d798ea81e89c33"
+        },
+        "5401": {
+          "url": "https://www.citypopulation.de/en/china/townships/lhasa/admin/",
+          "file": "sources/townships_cn/5401_lhasa.html.gz",
+          "sha256": "3c5f4ece81d6520914b693bacb97287e9b558fbe8387eae9bde5017c48b5f7ca"
+        },
+        "5402": {
+          "url": "https://www.citypopulation.de/en/china/townships/xigaze/admin/",
+          "file": "sources/townships_cn/5402_xigaze.html.gz",
+          "sha256": "24ad0c718da6d91f67086d43692815b9cbd7300581dea8d39e0de252d76cb65a"
+        },
+        "5403": {
+          "url": "https://www.citypopulation.de/en/china/townships/qamdo/admin/",
+          "file": "sources/townships_cn/5403_qamdo.html.gz",
+          "sha256": "035de7125d29a16cbbd111e315d327cdfdc0a97669bae45f865da06d40c84c17"
+        },
+        "5404": {
+          "url": "https://www.citypopulation.de/en/china/townships/nyingchi/admin/",
+          "file": "sources/townships_cn/5404_nyingchi.html.gz",
+          "sha256": "3e3cca908d1b4d9d2e72ef09d06d29a4863914c3556688a534ae9ba78c94605d"
+        },
+        "5405": {
+          "url": "https://www.citypopulation.de/en/china/townships/shannan/admin/",
+          "file": "sources/townships_cn/5405_shannan.html.gz",
+          "sha256": "5157dd54257e178ae58531fe18517b114c49a21645861cc0be9276655b180f74"
+        },
+        "5406": {
+          "url": "https://www.citypopulation.de/en/china/townships/nagqu/admin/",
+          "file": "sources/townships_cn/5406_nagqu.html.gz",
+          "sha256": "35df4d20ae4ab322eaed6c08bedb299ece114c3114875b768997d48eeb22f1a8"
+        },
+        "5425": {
+          "url": "https://www.citypopulation.de/en/china/townships/ngari/admin/",
+          "file": "sources/townships_cn/5425_ngari.html.gz",
+          "sha256": "0df4f1114900c3913504a0774353ffd454edb0825c4c33cf493b0d3f95d74c88"
+        },
+        "6101": {
+          "url": "https://www.citypopulation.de/en/china/townships/xian/admin/",
+          "file": "sources/townships_cn/6101_xian.html.gz",
+          "sha256": "35c7e9d035f792ac29a1035c8fae4d8e94cff2f077e79d4bea311b908cf99809"
+        },
+        "6102": {
+          "url": "https://www.citypopulation.de/en/china/townships/tongchuan/admin/",
+          "file": "sources/townships_cn/6102_tongchuan.html.gz",
+          "sha256": "21c991be9256b01deaf7cac1666fb0217c0a5c7822e24073a4cdac32194995c7"
+        },
+        "6103": {
+          "url": "https://www.citypopulation.de/en/china/townships/baoji/admin/",
+          "file": "sources/townships_cn/6103_baoji.html.gz",
+          "sha256": "10b34cac574c69e2c33669ab5f0868f3674395e5f0127dfa27ddda4efcb7e9d8"
+        },
+        "6104": {
+          "url": "https://www.citypopulation.de/en/china/townships/xianyang/admin/",
+          "file": "sources/townships_cn/6104_xianyang.html.gz",
+          "sha256": "e2a2c94e21586e780ce4c488bdd4e23dd9b909934dca836294cca710d3a0a58b"
+        },
+        "6105": {
+          "url": "https://www.citypopulation.de/en/china/townships/weinan/admin/",
+          "file": "sources/townships_cn/6105_weinan.html.gz",
+          "sha256": "aa1a3618b107f3e0aa1d8bba3f5e9bcd86219ec5b9f1b8c9d6e6899fc92a349f"
+        },
+        "6106": {
+          "url": "https://www.citypopulation.de/en/china/townships/yanan/admin/",
+          "file": "sources/townships_cn/6106_yanan.html.gz",
+          "sha256": "ce55fa27852199f1e1556c3a22b85905798c87443bb43e3925ba5b0dc27caa86"
+        },
+        "6107": {
+          "url": "https://www.citypopulation.de/en/china/townships/hanzhong/admin/",
+          "file": "sources/townships_cn/6107_hanzhong.html.gz",
+          "sha256": "62d423a81d60ac769e085e9144a40026b54ea2cd12a56fea896fef515adace40"
+        },
+        "6108": {
+          "url": "https://www.citypopulation.de/en/china/townships/yulinshaanxi/admin/",
+          "file": "sources/townships_cn/6108_yulinshaanxi.html.gz",
+          "sha256": "822904ec5dea0d1247a3889dfeb339b0a4926f456408a86d1e566e74c992fd43"
+        },
+        "6109": {
+          "url": "https://www.citypopulation.de/en/china/townships/ankang/admin/",
+          "file": "sources/townships_cn/6109_ankang.html.gz",
+          "sha256": "fef0318591f68990777e5f2483acb1ca964d68aec5ac31c7f1f6cc7b76c6c370"
+        },
+        "6110": {
+          "url": "https://www.citypopulation.de/en/china/townships/shangluo/admin/",
+          "file": "sources/townships_cn/6110_shangluo.html.gz",
+          "sha256": "9b89790d5e507f0f684c766c014a3173c897e7b8b2b1a52ef2e4f9ebb28943cf"
+        },
+        "6201": {
+          "url": "https://www.citypopulation.de/en/china/townships/lanzhou/admin/",
+          "file": "sources/townships_cn/6201_lanzhou.html.gz",
+          "sha256": "fed482cac438e9c5308ebffbe9b3114e9876e38178249b7b72eb11fa6ecca017"
+        },
+        "6202": {
+          "url": "https://www.citypopulation.de/en/china/townships/jiayuguan/admin/",
+          "file": "sources/townships_cn/6202_jiayuguan.html.gz",
+          "sha256": "a75c433143671a969e151047b3402683357e207ffe5dde792222db133dea746c"
+        },
+        "6203": {
+          "url": "https://www.citypopulation.de/en/china/townships/jinchang/admin/",
+          "file": "sources/townships_cn/6203_jinchang.html.gz",
+          "sha256": "e59443e624ab64e826a2605c8b3b28c93c828367795fc9daaa56d1a16fab3aee"
+        },
+        "6204": {
+          "url": "https://www.citypopulation.de/en/china/townships/baiyin/admin/",
+          "file": "sources/townships_cn/6204_baiyin.html.gz",
+          "sha256": "554ead0d25d61d54270745704183c35a3cdd0345003beb3777e1cce651444311"
+        },
+        "6205": {
+          "url": "https://www.citypopulation.de/en/china/townships/tianshui/admin/",
+          "file": "sources/townships_cn/6205_tianshui.html.gz",
+          "sha256": "112e8c649ac929e6d5b945e7b2eff77d62e0259226b6abb66e79533bb593c692"
+        },
+        "6206": {
+          "url": "https://www.citypopulation.de/en/china/townships/wuwei/admin/",
+          "file": "sources/townships_cn/6206_wuwei.html.gz",
+          "sha256": "d9a28ca2b2593bfa387f9499ee209ffd71898a8d6f52bdf7c72de697f63c0820"
+        },
+        "6207": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhangye/admin/",
+          "file": "sources/townships_cn/6207_zhangye.html.gz",
+          "sha256": "7d0c93ac697ecb3c734c3746dace8b485e39d58455658b3be37923fcfcd72cd4"
+        },
+        "6208": {
+          "url": "https://www.citypopulation.de/en/china/townships/pingliang/admin/",
+          "file": "sources/townships_cn/6208_pingliang.html.gz",
+          "sha256": "0d9858adc7ce442136b9d8bc28505cbe197e670642404d1097aee2919bf6b8c0"
+        },
+        "6209": {
+          "url": "https://www.citypopulation.de/en/china/townships/jiuquan/admin/",
+          "file": "sources/townships_cn/6209_jiuquan.html.gz",
+          "sha256": "9c817abcfc4fce1a119554de2efccc4895ea46b7776533263fc394cf38d3feb4"
+        },
+        "6210": {
+          "url": "https://www.citypopulation.de/en/china/townships/qingyang/admin/",
+          "file": "sources/townships_cn/6210_qingyang.html.gz",
+          "sha256": "670874405242271d4a95298cc647a05abd2aaed3f31398c4abe547f4025e0906"
+        },
+        "6211": {
+          "url": "https://www.citypopulation.de/en/china/townships/dingxi/admin/",
+          "file": "sources/townships_cn/6211_dingxi.html.gz",
+          "sha256": "5ca6c2c8f6b9cd30ec6bc9290b7b7793228611fa35624ffb14ce5368277de487"
+        },
+        "6212": {
+          "url": "https://www.citypopulation.de/en/china/townships/longnan/admin/",
+          "file": "sources/townships_cn/6212_longnan.html.gz",
+          "sha256": "50bc20886b0e1d732e4ce27e5d84013b0976753410a42af692d2d717a61d3c56"
+        },
+        "6229": {
+          "url": "https://www.citypopulation.de/en/china/townships/linxia/admin/",
+          "file": "sources/townships_cn/6229_linxia.html.gz",
+          "sha256": "a41fce1fb14d9058cb22fa52b966187ad26941d42ac2969dab36d1ce9aa32a36"
+        },
+        "6230": {
+          "url": "https://www.citypopulation.de/en/china/townships/gannan/admin/",
+          "file": "sources/townships_cn/6230_gannan.html.gz",
+          "sha256": "da56170359424bd8162e4cbce04643cffe21e8f4b5fc5547134022c9a50d7277"
+        },
+        "6301": {
+          "url": "https://www.citypopulation.de/en/china/townships/xining/admin/",
+          "file": "sources/townships_cn/6301_xining.html.gz",
+          "sha256": "6a1c51d5023baf868673890239841665cc911362fe042ecc20b17ad95c8f9211"
+        },
+        "6302": {
+          "url": "https://www.citypopulation.de/en/china/townships/haidong/admin/",
+          "file": "sources/townships_cn/6302_haidong.html.gz",
+          "sha256": "9e8bcd781a61a2cbd42068cafee8ed279e4154364b52b76dde21f81387fd6279"
+        },
+        "6322": {
+          "url": "https://www.citypopulation.de/en/china/townships/haibei/admin/",
+          "file": "sources/townships_cn/6322_haibei.html.gz",
+          "sha256": "8557beea67b90cc1722e60368ab758554602e423e3fbfa752c874a2884edabf4"
+        },
+        "6323": {
+          "url": "https://www.citypopulation.de/en/china/townships/huangnan/admin/",
+          "file": "sources/townships_cn/6323_huangnan.html.gz",
+          "sha256": "7ae11d83cd3543cb425975bee68383c9835926cc750f64ad41fd39baaf391e1a"
+        },
+        "6325": {
+          "url": "https://www.citypopulation.de/en/china/townships/hainanqinghai/admin/",
+          "file": "sources/townships_cn/6325_hainanqinghai.html.gz",
+          "sha256": "be4ad9508eeb66b622dd1b82312cdef6ad23f22eaf3cbc848d2a425091d3d80e"
+        },
+        "6326": {
+          "url": "https://www.citypopulation.de/en/china/townships/golog/admin/",
+          "file": "sources/townships_cn/6326_golog.html.gz",
+          "sha256": "83daacb3acc4bfeb3909d22dedbfaca077c2108eb9d33d86bc398d87c3d6fa70"
+        },
+        "6327": {
+          "url": "https://www.citypopulation.de/en/china/townships/yushu/admin/",
+          "file": "sources/townships_cn/6327_yushu.html.gz",
+          "sha256": "7ad798f0875a0fec1e268de55021b5d9cb8b631b4230ff64776f0b4497241c64"
+        },
+        "6328": {
+          "url": "https://www.citypopulation.de/en/china/townships/haixi/admin/",
+          "file": "sources/townships_cn/6328_haixi.html.gz",
+          "sha256": "c95183f1240ce1c3d7faf86aa38ce2864aef986efde405e1cbbfdbacfad4d0ef"
+        },
+        "6401": {
+          "url": "https://www.citypopulation.de/en/china/townships/yinchuan/admin/",
+          "file": "sources/townships_cn/6401_yinchuan.html.gz",
+          "sha256": "f52882d3ada0e6ed5b6fe033295cecc7f3bea01b4fde36e0e6033a4f87fc6609"
+        },
+        "6402": {
+          "url": "https://www.citypopulation.de/en/china/townships/shizuishan/admin/",
+          "file": "sources/townships_cn/6402_shizuishan.html.gz",
+          "sha256": "324b4ca67dec69b8049046ef0517e00d2aa39c3fb0d5e4f3227376e556e2be4a"
+        },
+        "6403": {
+          "url": "https://www.citypopulation.de/en/china/townships/wuzhong/admin/",
+          "file": "sources/townships_cn/6403_wuzhong.html.gz",
+          "sha256": "bc9cba7ba907899aeb8215cb99bd784f71048e02dfeb7793d1d0c21e5540bcaa"
+        },
+        "6404": {
+          "url": "https://www.citypopulation.de/en/china/townships/guyuan/admin/",
+          "file": "sources/townships_cn/6404_guyuan.html.gz",
+          "sha256": "2262e65adb9a936a498e46a824fb930ecfa359663b01ab1992ab91f714e71310"
+        },
+        "6405": {
+          "url": "https://www.citypopulation.de/en/china/townships/zhongwei/admin/",
+          "file": "sources/townships_cn/6405_zhongwei.html.gz",
+          "sha256": "0defbd9d8fecb27a5a676e262de889d68537aeeaf574ff3e05eb467d7f060f14"
+        },
+        "6501": {
+          "url": "https://www.citypopulation.de/en/china/townships/urumqi/admin/",
+          "file": "sources/townships_cn/6501_urumqi.html.gz",
+          "sha256": "df7997b3cf50cac82fc81f3f0ab6f9aef8348d571a5bb8600ab7e57e7679ff7e"
+        },
+        "6502": {
+          "url": "https://www.citypopulation.de/en/china/townships/karamay/admin/",
+          "file": "sources/townships_cn/6502_karamay.html.gz",
+          "sha256": "26e01adce81bd94d15ee9871b204656818f6d4e5bf4ac5e4cd1a13fbd74ca5b4"
+        },
+        "6504": {
+          "url": "https://www.citypopulation.de/en/china/townships/turpan/admin/",
+          "file": "sources/townships_cn/6504_turpan.html.gz",
+          "sha256": "b4089537242f3e56a95bdd2fd738a47f492e38f0e0bb4ad6f5e0926457824b20"
+        },
+        "6505": {
+          "url": "https://www.citypopulation.de/en/china/townships/kumul/admin/",
+          "file": "sources/townships_cn/6505_kumul.html.gz",
+          "sha256": "397190f53e292e4f86e767575091332da112996bbfa4beb865dc367976f2fbf9"
+        },
+        "6523": {
+          "url": "https://www.citypopulation.de/en/china/townships/changji/admin/",
+          "file": "sources/townships_cn/6523_changji.html.gz",
+          "sha256": "006ab317a51de9608b822b9981a8e1cc6f86a5520e8c5db704159970016ba30f"
+        },
+        "6527": {
+          "url": "https://www.citypopulation.de/en/china/townships/bortala/admin/",
+          "file": "sources/townships_cn/6527_bortala.html.gz",
+          "sha256": "2910268aef26624f348b73ec10e2af6a1c002d5fb2aeba85bc258404f5e06175"
+        },
+        "6528": {
+          "url": "https://www.citypopulation.de/en/china/townships/bayingolin/admin/",
+          "file": "sources/townships_cn/6528_bayingolin.html.gz",
+          "sha256": "a3a413ecdb8c4e56a0331ed2e3442dd1c6d029494ccc0e9e287eeec155769b87"
+        },
+        "6529": {
+          "url": "https://www.citypopulation.de/en/china/townships/aksu/admin/",
+          "file": "sources/townships_cn/6529_aksu.html.gz",
+          "sha256": "dec9f6c9d5e904e1ed0fd9056f504433481cb33deb31309142e58256dba769a3"
+        },
+        "6530": {
+          "url": "https://www.citypopulation.de/en/china/townships/kizilsu/admin/",
+          "file": "sources/townships_cn/6530_kizilsu.html.gz",
+          "sha256": "978bd620b9dcc106ae8c6f08f06626b6f96defe3d13e80860b103521d76b5797"
+        },
+        "6531": {
+          "url": "https://www.citypopulation.de/en/china/townships/kashi/admin/",
+          "file": "sources/townships_cn/6531_kashi.html.gz",
+          "sha256": "eba6abc51990df70189ef73bb72789951b6ae54f12d084e121a6bb9a04e5a63f"
+        },
+        "6532": {
+          "url": "https://www.citypopulation.de/en/china/townships/hotan/admin/",
+          "file": "sources/townships_cn/6532_hotan.html.gz",
+          "sha256": "4ce87aaedab58d26366b5ac429f513efa383c40520ab71b0a7430c69f93669fa"
+        },
+        "6540": {
+          "url": "https://www.citypopulation.de/en/china/townships/ili/admin/",
+          "file": "sources/townships_cn/6540_ili.html.gz",
+          "sha256": "100947bb099c284e4e27d6a3012b21789e130dd276f7ba9b18802162be67e867"
+        },
+        "6542": {
+          "url": "https://www.citypopulation.de/en/china/townships/tacheng/admin/",
+          "file": "sources/townships_cn/6542_tacheng.html.gz",
+          "sha256": "eb80a76fb66db1c2e20ebdec1f934c3a35ceac3bcd637767d3a3d53c31cd7bec"
+        },
+        "6543": {
+          "url": "https://www.citypopulation.de/en/china/townships/altay/admin/",
+          "file": "sources/townships_cn/6543_altay.html.gz",
+          "sha256": "80c4af3f6aa7c28c5989f818bac1842f136b82764bc0e29d76a620b12b99c995"
+        },
+        "6590": {
+          "url": "https://www.citypopulation.de/en/china/townships/shihezi/admin/",
+          "file": "sources/townships_cn/6590_shihezi.html.gz",
+          "sha256": "cb08c08266e41ea80d0b2b4d52ae2812d826cc7e455cb22a437407ab2965835f"
+        }
+      },
+      "townships_2010_only": [
+        "23",
+        "41",
+        "43"
+      ]
+    }
+  },
+  "controls_notes": "各级控制值顺序为六普、七普。京津按直辖市，河北按分县整理表含开发区的 11 地市；石家庄含辛集，保定含定州及雄安。河北采用七普公报回溯数 71854210，与六普初步公报相差 8 人；天津采用两份地方公报共用的 12938224，六普国家年鉴详表为 12938693。",
+  "control_urls": [
+    "https://www.stats.gov.cn/sj/pcsj/rkpc/6rp/html/A0101a.htm",
+    "https://www.stats.gov.cn/sj/zxfb/202303/t20230301_1919255.html",
+    "https://www.xiongan.gov.cn/2021-05/20/c_1211164212.htm",
+    "https://stats.tj.gov.cn/ztzl_52045/wqhg/rkpchg/zk/html/fu0101.pdf"
+  ],
+  "retrocast_unreconciled_provinces": {
+    "provinces": [
+      "15",
+      "46",
+      "52",
+      "65"
+    ],
+    "decided": "2026-11-30 项目主人拍板",
+    "note": "内蒙古、海南、贵州、新疆有 2020 乡镇表，但大量县的乡镇 2010 数不全而无法核平。retrocast 口径下这些县照用 City Population 回溯 C2010 并标 source_retrocast_unverified；乡镇小计与来源数矛盾的县（township_contradicts_source）仍留空。"
+  },
+  "controls": {
+    "11": [
+      19612368,
+      21893095
+    ],
+    "12": [
+      12938224,
+      13866009
+    ],
+    "13": [
+      71854210,
+      74610235
+    ],
+    "14": [
+      35712101,
+      34915616
+    ],
+    "15": [
+      24706291,
+      24049155
+    ],
+    "21": [
+      43746323,
+      42591407
+    ],
+    "22": [
+      27452815,
+      24073453
+    ],
+    "23": [
+      38313991,
+      31850088
+    ],
+    "31": [
+      23019196,
+      24870895
+    ],
+    "32": [
+      78660941,
+      84748016
+    ],
+    "33": [
+      54426891,
+      64567588
+    ],
+    "34": [
+      59500468,
+      61027171
+    ],
+    "35": [
+      36894217,
+      41540086
+    ],
+    "36": [
+      44567797,
+      45188635
+    ],
+    "37": [
+      95792719,
+      101527453
+    ],
+    "41": [
+      94029939,
+      99365519
+    ],
+    "42": [
+      57237727,
+      57752557
+    ],
+    "43": [
+      65700762,
+      66444864
+    ],
+    "44": [
+      104320459,
+      126012510
+    ],
+    "45": [
+      46023761,
+      50126804
+    ],
+    "46": [
+      8671485,
+      10081232
+    ],
+    "50": [
+      28846170,
+      32054159
+    ],
+    "51": [
+      80417528,
+      83674866
+    ],
+    "52": [
+      34748556,
+      38562148
+    ],
+    "53": [
+      45966766,
+      47209277
+    ],
+    "54": [
+      3000666,
+      3648100
+    ],
+    "61": [
+      37327379,
+      39528999
+    ],
+    "62": [
+      25575263,
+      25019831
+    ],
+    "63": [
+      5626723,
+      5923957
+    ],
+    "64": [
+      6301350,
+      7202654
+    ],
+    "65": [
+      21815815,
+      25852345
+    ],
+    "1301": [
+      10163788,
+      11235086
+    ],
+    "1302": [
+      7577289,
+      7717983
+    ],
+    "1303": [
+      2987605,
+      3136879
+    ],
+    "1304": [
+      9174683,
+      9413990
+    ],
+    "1305": [
+      7104103,
+      7111106
+    ],
+    "1306": [
+      11273644,
+      11544036
+    ],
+    "1307": [
+      4345485,
+      4118908
+    ],
+    "1308": [
+      3473201,
+      3354444
+    ],
+    "1309": [
+      7054800,
+      7300783
+    ],
+    "1310": [
+      4358839,
+      5464087
+    ],
+    "1311": [
+      4340773,
+      4212933
+    ]
+  },
+  "county_bulletins": {
+    "130204": {
+      "title": "古冶区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/15174.html",
+      "file": "sources/bulletins/130204.html",
+      "residents_2010": 358461,
+      "residents_2020": 317932,
+      "sha256": "5c75e14d6f0d3aade7a0baea2f004f7f3b5b5d73c1dbd5c25646a5118c044ac9"
+    },
+    "130208": {
+      "title": "丰润区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tangshan.huanbohainews.com.cn/2021-06/25/content_50031062.html",
+      "file": "sources/bulletins/130208.html",
+      "residents_2010": 786132,
+      "residents_2020": 800740,
+      "sha256": "ce111903aa121bdc787f04ff939110c97dfdc81402335b5b453a9b893dd4d177"
+    },
+    "130225": {
+      "title": "乐亭县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://m.thepaper.cn/baijiahao_13352425",
+      "file": "sources/bulletins/130225.html",
+      "residents_2010": null,
+      "residents_2020": 389198,
+      "sha256": "43c283d90930b7684226cf98826199db997d0c962b70594a1a840ee7a0ba7cc6"
+    },
+    "130229": {
+      "title": "玉田县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/13871.html",
+      "file": "sources/bulletins/130229.html",
+      "residents_2010": 684833,
+      "residents_2020": 664906,
+      "sha256": "22cb9a10714cc9bcf9fe97e5013e7414e7bce44682e6f86410170cf20e3d2f29"
+    },
+    "130283": {
+      "title": "迁安市第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/13159.html",
+      "file": "sources/bulletins/130283.html",
+      "residents_2010": 728160,
+      "residents_2020": 776752,
+      "sha256": "86da467903aca99e20390850096e0f2e80f74753f802cb4d57c0748c6475ddc6"
+    },
+    "130528": {
+      "title": "宁晋县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://www.thepaper.cn/newsDetail_forward_13428944",
+      "file": "sources/bulletins/130528.html",
+      "residents_2010": 764828,
+      "residents_2020": 745389,
+      "sha256": "1e3db77b4165fb92cbc5334cd3b0de63706023c46c919e1cdc4dfa2dbc3a12fb"
+    },
+    "130535": {
+      "title": "临西县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/16586.html",
+      "file": "sources/bulletins/130535.html",
+      "residents_2010": 343384,
+      "residents_2020": 326968,
+      "sha256": "2131c4912c9c619891f1cdecc0eec213166bd3b3b72c1f4b37fffdb2c4e9efdf"
+    },
+    "130803": {
+      "title": "双滦区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/15406.html",
+      "file": "sources/bulletins/130803.html",
+      "residents_2010": 146878,
+      "residents_2020": 187361,
+      "sha256": "beec855d886d1b9378d1f7fb2fe4d9d962af9bf0c68b6cbcd2d529010b8ab05c"
+    },
+    "130826": {
+      "title": "丰宁满族自治县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://www.fengning.gov.cn/art/2021/5/31/art_4489_821541.html",
+      "file": "sources/bulletins/130826.html",
+      "residents_2010": 357029,
+      "residents_2020": 326353,
+      "sha256": "507ce45dab440ab42ac1b11675737304c55d3bef5c75261cdc3ff1c31a7d6b7b"
+    },
+    "130984": {
+      "title": "河间市第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/13848.html",
+      "file": "sources/bulletins/130984.html",
+      "residents_2010": 810306,
+      "residents_2020": 795198,
+      "sha256": "68222ce96fe7cb055c0959e74faf1a5cb2f6021ed9c17b8a03abde0007091c73"
+    },
+    "131002": {
+      "title": "安次区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/14830.html",
+      "file": "sources/bulletins/131002.html",
+      "residents_2010": 367670,
+      "residents_2020": 479826,
+      "sha256": "4a6343eda8c13b8efdab072369e272c1c46ad24e9d90f7bc5de4617477b1b586"
+    },
+    "131003": {
+      "title": "广阳区第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/13331.html",
+      "file": "sources/bulletins/131003.html",
+      "residents_2010": 415689,
+      "residents_2020": 538798,
+      "sha256": "6fa441098b426e5b0ee718d79d9ce15ec99bad89c358ca33a9674c53d2af94a8"
+    },
+    "131023": {
+      "title": "永清县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/18172.html",
+      "file": "sources/bulletins/131023.html",
+      "residents_2010": 356481,
+      "residents_2020": 384767,
+      "sha256": "6912a3cdd3b867cceeb4d621a8fa0ef59d7fd14e86fc4995281832b81624c6e1"
+    },
+    "131028": {
+      "title": "大厂回族自治县第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://tjgb.hongheiku.com/15466.html",
+      "file": "sources/bulletins/131028.html",
+      "residents_2010": 118474,
+      "residents_2020": 171366,
+      "sha256": "ffd454a8bbeed52236691e503be75da36adafbda15e4c416b43e4ff08491420a"
+    },
+    "131081": {
+      "title": "霸州市第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://maptable.com/tjgb/2020/%E5%BB%8A%E5%9D%8A%E5%B8%82/%E9%9C%B8%E5%B7%9E%E5%B8%82/report/lang-fang-shi-ba-zhou-shi-di-qi-ci-quan-guo-ren-kou-pu-cha-gong-bao-2",
+      "file": "sources/bulletins/131081.html",
+      "residents_2010": 622975,
+      "residents_2020": 743226,
+      "sha256": "cc986dc6653318ee8bafc96e9924cb2b29261aa98c76a1c792122e1035fa3bcb"
+    },
+    "131082": {
+      "title": "三河市第七次全国人口普查公报 · 常住人口总量",
+      "url": "https://m.thepaper.cn/newsDetail_forward_13166025",
+      "file": "sources/bulletins/131082.html",
+      "residents_2010": 652042,
+      "residents_2020": 965075,
+      "sha256": "5f63a0753c2f00c4a3c6f9132eee2840e2ae871d203c8c09511a36ca603272d5"
+    },
+    "131182": {
+      "title": "深州市第七次全国人口普查公报 · 常住人口总量",
+      "url": "http://www.shenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=b2a49f929b674c95bdd8503f1da5e7ec.pdf",
+      "file": "sources/bulletins/131182.pdf",
+      "residents_2010": 566087,
+      "residents_2020": 482289,
+      "sha256": "7277384e39b21970a7826df8fffd118a8f6e009c0ad924dd2df7fbc9a8ea057f"
+    }
+  },
+  "province_controls": {
+    "publisher": "国家统计局",
+    "title": "中国 2010 年人口普查资料 表 1-1 各地区户数、人口数和性别比",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/6rp/html/A0101a.htm",
+    "file": "sources/nbs_census6_A0101a.htm",
+    "sha256": "e4d9492c39a5825524815a16d51335421e0fe0fb904db9df165f33303d34e6f2"
+  },
+  "control_gaps_2010": {
+    "54": {
+      "gap": 1499,
+      "note": "City Population 那曲市 2010 年分县回溯数合计 460,882，比其地市行与六普公报 462,381 少 1,499 人（2012 年新设双湖县，2010 年值为整百估算 10,500）。西藏 2010 控制数按分县合计 3,000,666，比六普年鉴 3,002,165 少 1,499 人。"
+    }
+  }
+}

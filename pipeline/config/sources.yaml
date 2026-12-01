@@ -101,13 +101,14 @@ sources:
     granularity: county
     title: "第七次全国人口普查（2020）分县汇总数据（附六普 2010 对比）"
     title_en: "China 7th National Population Census (2020) County Summary"
-    publisher: "国家统计局、地方统计局；河北分县数据由 City Population 整理"
+    publisher: "国家统计局、地方统计局；京津以外分县数据由 City Population 整理（第三方汇编，各省合计与国家统计局逐人核对）"
     seed_manifest: "data_seed/census7_county/manifest.json"
-    coverage: "2020 年常住人口覆盖北京 16 区、天津 16 区和河北 167 个县级单元"
+    baseline_manifest: "data_seed/census6_county/manifest.json"
+    coverage: "大陆 31 省七普覆盖 2,847 县级单元（金门不填），六普至七普可比增速覆盖 2,396 县（默认 retrocast 口径），451 县缺失原因见 coverage.json"
     homepage: "https://www.stats.gov.cn/sj/pcsj/rkpc/d7c/"
     vintage: "2020 (对比 2010)"
-    license: "京津为政府公开统计出版物，河北分县整理表见种子来源清单"
-    used_for: "2,844 县人口、十年增速、65+ 老龄化率、大专及以上学历、城镇化率、人均住房与流动人口"
+    license: "京津公报与国家统计局分省表为政府公开统计出版物，City Population 分县与乡镇表见种子来源清单"
+    used_for: "2,848 县级单元人口、十年增速、65+ 老龄化率、大专及以上学历、城镇化率、人均住房与流动人口"
 
   - id: stats_gdp
     category: economy

@@ -15,6 +15,7 @@ export const LENS_GROUPS: { id: LensMeta['group']; label: string; labelEn: strin
 
 export const COLOR_RAMPS: Record<string, string[]> = {
   density:   ['#140d2e', '#441f73', '#973889', '#e0635b', '#f8b249', '#fff4ad'],
+  pop_growth: ['#9c383a', '#b95950', '#cc8575', '#e0b5a1', '#e6decb', '#c4d4cc', '#95bbc5', '#689faf', '#497e99', '#305d80'],
   elevation: ['#224e3d', '#4c8252', '#a8b76a', '#cca262', '#a66b46', '#7d5a50', '#dce6ee'],
   forest:    ['#0b1f12', '#144222', '#1f6d34', '#3c984d', '#82c480', '#d8f1d0'],
   cropland:  ['#161e06', '#334a12', '#5b761b', '#8aa62d', '#bdd459', '#f0f8bc'],

@@ -45,11 +45,11 @@ npm run dev
 
 ## M2 · 七普分县人口与县域格网
 
-2020 年 11 月 1 日零时，京津冀 199 个县级单元共有 110,369,339 名常住人口。按六位县级代码和名称匹配 M1 所用的 DataV areas_v3 县界（2021 年 5 月版），再按 WorldPop 权重将各县人口分配到 25 km 格网。[七普种子表](pipeline/data_seed/census7_county/residents_2020.csv) · [来源清单](pipeline/data_seed/census7_county/manifest.json)
+2020 年 11 月 1 日零时，大陆 31 省 2,847 个县级单元共有 1,409,778,724 名常住人口（七普全国总数减现役军人），各省合计与国家统计局七普公报逐人相等。按六位县级代码和名称匹配 M1 所用的 DataV areas_v3 县界（2021 年 5 月版），再按 WorldPop 权重将各县人口分配到 25 km 格网。京津取当地统计局公报，其余省份取 City Population 分县表（第三方汇编），原件归档在种子目录，`seed_census7 --check` 可逐字节重建种子。[七普种子表](pipeline/data_seed/census7_county/residents_2020.csv) · [来源清单](pipeline/data_seed/census7_county/manifest.json) · [口径说明](docs/m2_pop_growth.md)
 
-[京津冀格网人口表](pipeline/data_products/m2/jingjinji_hex_population.parquet) 每格一行，共 473 格，`hex_id` 对应 M1 的 `world_hex.json` 数组下标。`beijing_residents`、`tianjin_residents`、`hebei_residents` 分列三地分配到该格的人数，`region_residents` 汇总其中有权重的交片。127 格同时与区外县界相交（`touches_outside_region`），这些格子只计入京津冀一侧。省份与格子没有交集时贡献为 0。区域内缺少有效权重的交片数记入 `missing_raster_pieces`，某省或全区域在该格的交片全部缺测时，对应人数留空。
+[全国格网人口表](pipeline/data_products/m2/hex_population.parquet) 每格一行，共 18,262 格，`hex_id` 对应 M1 的 `world_hex.json` 数组下标。`residents_2020` 汇总格内有权重的交片人数，`provinces` 是格内省份数（1,982 格横跨省界），`missing_raster_pieces` 是缺少有效人口像元的交片数，`touches_uncensused` 标记含未普查县（金门）交片的格子。
 
-[全国县域格网交叉表](pipeline/data_products/m2/hex_county_crosswalk.parquet) 每行对应一个县与一个格子的交集，支持用 Polars 或 DuckDB 按 `hex_id` 或 `county_code` 查询。
+[全国县域格网交叉表](pipeline/data_products/m2/hex_county_crosswalk.parquet) 每行对应一个县级单元与一个格子的交集，共 37,227 行、2,848 个县级单元（含不设县的东莞、中山、儋州、嘉峪关四市），支持用 Polars 或 DuckDB 按 `hex_id` 或 `county_code` 查询。
 
 | 字段 | 口径 |
 | --- | --- |
@@ -59,13 +59,24 @@ npm run dev
 | `worldpop_mass`、`county_pop_weight` | 交片内 WorldPop 2020 估算人口及其在本县有效交片中的占比，边缘像元按相交比例计入 |
 | `residents_2020_allocated` | 以交片人口权重分配的七普人数，采用最大余数法取整，逐县回加等于种子表人数 |
 
-未接入七普的县保留几何记录，人口字段为 `null`。京津冀有 5 个交片缺少有效人口像元，涉及滨海新区、黄骅市、滦南县和乐亭县。各县总人口按本县有观测的交片分配。原始县界局部重叠，单格原始面积比例之和最高为 1.0179。需要格内相对面积时使用 `share_of_mapped_hex`。[覆盖报告](pipeline/data_products/m2/coverage.json)
+金门县保留几何记录，人口字段为 `null`。全国有 378 个交片缺少有效人口像元，各县总人口按本县有观测的交片分配；南沙区整体落在 WorldPop 栅格外，退回按交片面积分配。原始县界局部重叠，单格原始面积比例之和最高为 1.0179。需要格内相对面积时使用 `share_of_mapped_hex`。[覆盖报告](pipeline/data_products/m2/coverage.json)
 
-在完成 M1 数据构建后，运行以下命令可重建交叉表并验证逐县人口守恒。
+### 全国十年人口增速（2010—2020）
+
+十年增速 = (七普 − 六普) ÷ 六普，两期都是常住人口，按 2020 年县级区划比较。全国从 1,332,808,901 人增至 1,409,778,724 人，增长 5.78%。2,396 个县级单元可计算增速，覆盖 2020 年常住人口的 78.1%；451 个县因六普数无法按新边界核验等原因留空，仍计入省与全国合计。逐省覆盖、口径判断与缺失原因见 [增速口径](docs/m2_pop_growth.md) 和 [不可比县清单](docs/m2_pop_growth_missing.md)。
+
+县级 C2010 是来源按七普区划回溯的，须经乡镇两期小计核平或县公报印证才计算增速。黑龙江、河南、湖南的乡镇表没有 2020 列，内蒙古、海南、贵州、新疆的乡镇 2010 数大量缺失，默认口径 `retrocast` 下这七省无法核平的县照用来源回溯数并标注 `source_retrocast_unverified`（与乡镇小计矛盾的县除外）；`--comparability strict` 则全部留空。
+
+[县级增速表](pipeline/data_products/m2/county_growth.parquet) 列出两期人数、乡镇小计、`comparison_basis`、`missing_reason` 和 `pop_growth`。格网人口表的 `pop_growth` 是各县增速按交片七普人数加权的平均值，只要有一个交片缺少增速，该格就留空。前端"十年人口增速"视角发布 12,507 格，色带为对称截断的 −30%～+30%。
+
+在完成 M1 数据构建后，运行以下命令可从归档原件重建种子、交叉表与增速，验证逐县人口守恒，并把增速视角发布到前端。
 
 ```bash
 cd pipeline
 uv run python -m chinaciv_etl.fetch_counties
-uv run python -m chinaciv_etl.build_census7
+uv run python -m chinaciv_etl.seed_census7 --check   # 从归档原件逐字节重建七普种子
+uv run python -m chinaciv_etl.seed_census6 --check   # 从归档原件逐字节重建六普种子
+uv run python -m chinaciv_etl.build_census7          # 默认 --comparability retrocast
+uv run python -m chinaciv_etl.build_all              # 读取 M2 产物，写入 pop_growth 视角
 uv run python -m unittest discover -s tests
 ```
