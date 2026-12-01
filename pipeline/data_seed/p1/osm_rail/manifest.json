@@ -16,7 +16,8 @@
     }
   },
   "seed_files": {
-    "hsr_lines.csv.gz": "0c2bb32efca949bf8c176adda31666fb038e7ea67f490366397403af6b9a9f12",
-    "hsr_stations.csv": "bb2dead750d7d3905f38ae22cb74255aea232a7b58909af8793bb6955f352c33"
+    "hsr_lines.csv.gz": "cb84b20454bd0d9b3768f097d414750dbe702ef23f7b27d13b715f3859c61300",
+    "hsr_station_funnel.json": "1a96854dc3786892823b86086cf9fb9f75d780fa8421733c1bb910d729ec9535",
+    "hsr_stations.csv": "d73765b958948782a3c30d40e206a9f08d3c53ae277ef60f6fe42426c6c230c4"
   }
 }

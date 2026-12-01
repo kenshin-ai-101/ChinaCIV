@@ -27,12 +27,13 @@
       "deposits.csv": "53e188e5dbfee2a87ce1ab14e050027958308982ace57a4e0fa96cd8c4cfb23c"
     },
     "osm_rail": {
-      "hsr_lines.csv.gz": "0c2bb32efca949bf8c176adda31666fb038e7ea67f490366397403af6b9a9f12",
-      "hsr_stations.csv": "bb2dead750d7d3905f38ae22cb74255aea232a7b58909af8793bb6955f352c33"
+      "hsr_lines.csv.gz": "cb84b20454bd0d9b3768f097d414750dbe702ef23f7b27d13b715f3859c61300",
+      "hsr_station_funnel.json": "1a96854dc3786892823b86086cf9fb9f75d780fa8421733c1bb910d729ec9535",
+      "hsr_stations.csv": "d73765b958948782a3c30d40e206a9f08d3c53ae277ef60f6fe42426c6c230c4"
     }
   },
   "parquet_sha256": {
-    "hex_lenses": "7c864d43afcc5a330051f93384964afad2358031a11c9d745afa560ccee84fa7",
+    "hex_lenses": "b70aa44764c57a95e333007bf5d2b517d63a7fc89ce360bbfd709c7669bf2928",
     "power_plants": "323f92d5779e525bb54c5442f86be785abffbc8a596b082b2dbdeb6e0065e6e3",
     "power_provinces": "55003123226cecb59ad0b6a42d2d396518d6a0149e64d25b34c47d08257dc898",
     "mines": "908b46bcc972d3b00670d58ee149317d3c3f4ccf62317168d717a6f70bdc6567",
@@ -112,16 +113,16 @@
       "max": 3.079
     },
     "hsr_km": {
-      "hexes": 18361,
-      "no_data": 0,
+      "hexes": 18264,
+      "no_data": 97,
       "zero": 0,
-      "p02": 5.77,
-      "p05": 10.2,
-      "p50": 139.03,
-      "p95": 1049.68,
-      "p98": 1217.45,
+      "p02": 6.513,
+      "p05": 11.34,
+      "p50": 144.955,
+      "p95": 1221.829,
+      "p98": 1399.383,
       "min": 0.34,
-      "max": 1531.54
+      "max": 1632.82
     }
   },
   "sources": {
@@ -201,12 +202,19 @@
       }
     },
     "osm_rail": {
-      "stations": 2108,
-      "stations_distinct": 2100,
-      "stations_node": 2082,
-      "stations_way": 26,
-      "hsr_ways": 86529,
-      "hsr_way_km": 99073
+      "stations": 1567,
+      "funnel": {
+        "1_near_loose_hsr_records": 2213,
+        "2_near_highspeed_yes_records": 1942,
+        "3_without_yards": 1920,
+        "4_hsr_side_or_relation_member": 1600,
+        "5_stations_after_same_name_merge": 1567,
+        "in_relation": 1132
+      },
+      "stations_node": 1479,
+      "stations_way": 88,
+      "hsr_ways": 80942,
+      "hsr_way_km": 91072
     }
   }
 }

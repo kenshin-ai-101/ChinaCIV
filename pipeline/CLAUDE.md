@@ -18,7 +18,7 @@ src/chinaciv_etl/p1/climate.py: WorldClim 2.1 BIO1/BIO12 中国窗口 int16 种�
 src/chinaciv_etl/p1/pm25.py: ACAG V6.GL.02.04 2023 年 PM2.5，原件即种子，格心窗口均值
 src/chinaciv_etl/p1/seismic.py: USGS 目录五段原始响应 gzip 入库 → events 种子；格心 50 km 内 M≥4.5 次数
 src/chinaciv_etl/p1/typhoon.py: IBTrACS 西北太平洋 CMA 分量种子；热带风暴及以上路径加密后，格心 200 km 内不同台风数
-src/chinaciv_etl/p1/rail.py: OSM 年度快照经 GDAL OSM 驱动（osmconf_rail.ini）抽高铁线与高铁站种子；格心到最近高铁站直线距离
+src/chinaciv_etl/p1/rail.py: OSM 年度快照经 GDAL OSM 驱动（osmconf_rail.ini）抽高铁线与车站、pyosmium 读高铁线路关系成员；按 highspeed=yes 线、编组场、线路关系或高铁侧、同名合并逐步筛出 1,567 座高铁站并写漏斗计数；格心到最近高铁站直线距离，台湾不在分区内留空
 src/chinaciv_etl/p1/power.py: WRI 电厂中国与台湾记录种子、归省、逐省登记装机与清洁占比（P2 基线，不发布）、对国家能源局 2019 分类型核对
 src/chinaciv_etl/p1/mines.py: MRDS 中国与台湾记录种子、归省、12 个资源组与逐省计数（P4 省资源徽章底座）
 src/chinaciv_etl/p1/publish.py: P1 产物到前端的唯一出口，只遍历 seed_p1.SEEDERS：各来源自带 LENS_SPECS（口径与色带域）、CATEGORY/USED_FOR、可选 frontend_layer；格网摘要或产物哈希不符即不发布

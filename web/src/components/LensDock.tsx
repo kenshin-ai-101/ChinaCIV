@@ -1,7 +1,15 @@
+/**
+ * [INPUT]: 依赖 store/useAppStore 的视角、切片与图层状态，依赖 features/lenses/lensConfig 的 LENS_GROUPS、色带与格式化
+ * [OUTPUT]: 对外提供 LensDock 组件（右下角视角坞、分组视角菜单、40 柱直方图图例、图层开关、电厂点位图例）
+ * [POS]: components 中视角交互的唯一入口，被 App 渲染；视角按钮完全由 meta.lenses 与 LENS_GROUPS 驱动，
+ *        每组一个按钮，视角增多不会加长坞站
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   Building2,
+  ChevronUp,
   CloudRain,
   Layers,
   Map as MapIcon,
@@ -19,6 +27,7 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import {
+  LENS_GROUPS,
   formatMetric,
   lensDomain,
   lensNorm,
@@ -45,8 +54,8 @@ const LAYER_ITEMS: { key: keyof LayerToggles; label: string; labelEn: string; de
 ];
 
 // ----------------------------------------------------------------------------
-// 坞站按钮由 meta.lenses 驱动：管线新增视角即自动出现，这里只登记图标与短名
-// 未登记的视角回落到通用图标与完整名称，不会被静默隐藏
+// 坞站按钮由 meta.lenses 驱动：每个视角分组一个按钮，组内视角在弹出菜单中选择；
+// 这里只登记图标与短名，未登记的视角回落到通用图标与完整名称，不会被静默隐藏
 // ----------------------------------------------------------------------------
 const DOCK_CHIPS: Record<string, { icon: LucideIcon; label: string; labelEn: string }> = {
   density: { icon: Users, label: '人口密度', labelEn: 'Density' },
@@ -67,6 +76,7 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }
   const { locale, isEn, L } = useL();
   const { activeLensId, setLens, bandSlice, setBandSlice, layers, toggleLayer, setAlmanacOpen, mode } = useAppStore();
   const [mapMenuOpen, setMapMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<LensMeta['group'] | null>(null);
   const dragStartBinRef = useRef<number | null>(null);
   const pinnedSliceRef = useRef(false);
   const [hoverBin, setHoverBin] = useState<number | null>(null);
@@ -77,6 +87,20 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }
   }, [activeLensId]);
 
   const lensById = useMemo(() => new Map(lenses.map((l) => [l.id, l])), [lenses]);
+
+  // 坞站按 LENS_GROUPS 顺序每组一个按钮；空组不显示
+  const lensGroups = useMemo(
+    () =>
+      LENS_GROUPS.map((group) => ({ group, items: lenses.filter((l) => l.group === group.id) })).filter(
+        (g) => g.items.length > 0,
+      ),
+    [lenses],
+  );
+  const openGroupItems = openGroup ? lensGroups.find((g) => g.group.id === openGroup)?.items ?? null : null;
+  const chipLabel = (lens: LensMeta) => {
+    const chip = DOCK_CHIPS[lens.id];
+    return chip ? L(chip.label, chip.labelEn) : isEn ? lens.name_en : lens.name;
+  };
   const activeLens = activeLensId ? lensById.get(activeLensId) ?? null : null;
 
   const activeLayersCount = useMemo(
@@ -275,11 +299,34 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }
         </div>
       )}
 
+      {/* 视角分组菜单：坞站每组一个按钮，组内视角在此展开，视角再多坞站也不会变长 */}
+      {openGroupItems && (
+        <div className="atlas-panel-brass pointer-events-auto rounded-xl p-1.5 flex flex-col gap-0.5 min-w-[180px]" role="menu">
+          {openGroupItems.map((lens) => {
+            const Icon = DOCK_CHIPS[lens.id]?.icon ?? Layers;
+            return (
+              <button
+                key={lens.id}
+                role="menuitem"
+                onClick={() => {
+                  setLens(lens.id);
+                  setOpenGroup(null);
+                }}
+                className={`dock-btn justify-start ${activeLensId === lens.id ? 'active' : ''}`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{isEn ? lens.name_en : lens.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Bottom-Right Strategy Lens Dock */}
-      <div className="atlas-panel-brass pointer-events-auto flex items-center gap-1 p-1 rounded-xl overflow-x-auto">
+      <div className="atlas-panel-brass pointer-events-auto flex items-center gap-1 p-1 rounded-xl overflow-x-auto max-w-full">
         <button
           onClick={() => setMapMenuOpen(!mapMenuOpen)}
-          className={`dock-btn ${mapMenuOpen ? 'active' : ''}`}
+          className={`dock-btn shrink-0 ${mapMenuOpen ? 'active' : ''}`}
           title={L('开关省界、城市横幅、江河、胡焕庸线与南海诸岛插图', 'Toggle borders, rivers, Hu Line & South China Sea inset')}
         >
           <MapIcon className="w-3.5 h-3.5" />
@@ -294,23 +341,29 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }
 
         <div className="h-5 w-px bg-[var(--border-hairline)] mx-0.5 shrink-0" />
 
-        <button onClick={() => setLens(null)} className={`dock-btn ${activeLensId === null ? 'active' : ''}`}>
+        <button onClick={() => { setLens(null); setOpenGroup(null); }} className={`dock-btn shrink-0 ${activeLensId === null ? 'active' : ''}`}>
           <Mountain className="w-3.5 h-3.5" />
           <span>{L('山河地形', 'Terrain')}</span>
         </button>
 
-        {lenses.map((lens) => {
-          const chip = DOCK_CHIPS[lens.id];
-          const Icon = chip?.icon ?? Layers;
+        {lensGroups.map(({ group, items }) => {
+          const active = items.find((l) => l.id === activeLensId);
+          const shown = active ?? items[0];
+          const Icon = DOCK_CHIPS[shown.id]?.icon ?? Layers;
+          const single = items.length === 1;
+          const label = single || active ? chipLabel(shown) : isEn ? group.labelEn : group.label;
           return (
             <button
-              key={lens.id}
-              onClick={() => setLens(lens.id)}
-              className={`dock-btn ${activeLensId === lens.id ? 'active' : ''}`}
-              title={isEn ? lens.name_en : lens.name}
+              key={group.id}
+              onClick={() => (single ? setLens(shown.id) : setOpenGroup(openGroup === group.id ? null : group.id))}
+              className={`dock-btn shrink-0 ${active ? 'active' : ''} ${openGroup === group.id ? 'ring-1 ring-[var(--brass)]' : ''}`}
+              title={isEn ? group.labelEn : group.label}
+              aria-haspopup={single ? undefined : 'menu'}
+              aria-expanded={single ? undefined : openGroup === group.id}
             >
               <Icon className="w-3.5 h-3.5" />
-              <span>{chip ? L(chip.label, chip.labelEn) : isEn ? lens.name_en : lens.name}</span>
+              <span>{label}</span>
+              {!single && <ChevronUp className="w-3 h-3 opacity-60" />}
             </button>
           );
         })}
