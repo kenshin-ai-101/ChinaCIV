@@ -25,12 +25,16 @@
     },
     "usgs_mrds": {
       "deposits.csv": "53e188e5dbfee2a87ce1ab14e050027958308982ace57a4e0fa96cd8c4cfb23c"
+    },
+    "osm_rail": {
+      "hsr_lines.csv.gz": "0c2bb32efca949bf8c176adda31666fb038e7ea67f490366397403af6b9a9f12",
+      "hsr_stations.csv": "bb2dead750d7d3905f38ae22cb74255aea232a7b58909af8793bb6955f352c33"
     }
   },
   "parquet_sha256": {
-    "hex_lenses": "bbc0c972da6881c57b60208aee322f39f2278d0d0d7107e7cc0b057c5c8b6fd2",
+    "hex_lenses": "7c864d43afcc5a330051f93384964afad2358031a11c9d745afa560ccee84fa7",
     "power_plants": "323f92d5779e525bb54c5442f86be785abffbc8a596b082b2dbdeb6e0065e6e3",
-    "power_provinces": "89cda84278e2988eb1b9acb0be6ecf3e23b91ab313f1902b787b2254cd7d9330",
+    "power_provinces": "38988126445dbaf9093a5a0d2daa21aac72aee756f564937bb4e8707bbaedf0d",
     "mines": "908b46bcc972d3b00670d58ee149317d3c3f4ccf62317168d717a6f70bdc6567",
     "mine_provinces": "539723ab494e58ed6833302d95d0711468f6d1378714d5510c6c8c9f65c6194e"
   },
@@ -106,6 +110,18 @@
       "p98": 1.776,
       "min": 0.0,
       "max": 3.079
+    },
+    "hsr_km": {
+      "hexes": 18361,
+      "no_data": 0,
+      "zero": 0,
+      "p02": 5.77,
+      "p05": 10.2,
+      "p50": 139.03,
+      "p95": 1049.68,
+      "p98": 1217.45,
+      "min": 0.34,
+      "max": 1531.54
     }
   },
   "sources": {
@@ -183,6 +199,14 @@
         "rare": 27,
         "w_sn_mo_sb": 154
       }
+    },
+    "osm_rail": {
+      "stations": 2108,
+      "stations_distinct": 2100,
+      "stations_node": 2082,
+      "stations_way": 26,
+      "hsr_ways": 86529,
+      "hsr_way_km": 99073
     }
   }
 }

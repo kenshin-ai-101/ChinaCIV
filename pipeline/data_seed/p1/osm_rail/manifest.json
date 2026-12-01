@@ -1,0 +1,22 @@
+{
+  "title": "OpenStreetMap 中国高铁线与高铁客运站（Geofabrik 中国 2026-01-01 年度快照抽取）",
+  "publisher": "OpenStreetMap contributors，Geofabrik GmbH 打包",
+  "homepage": "https://download.geofabrik.de/asia/china.html",
+  "license": "ODbL 1.0（© OpenStreetMap contributors）",
+  "retrieved_utc": "2026-12-01T01:25:00Z",
+  "vintage": "OSM 数据截至 2026-01-01（Geofabrik 年度快照长期保留；每日快照会过期）",
+  "notes": "1.4 GB 原件不入库。Geofabrik 发布的 MD5 为 017f33a8f7e4c58fae8b7902b5e15f77。抽取规则：高铁线 = railway=rail 且 highspeed=yes 或 maxspeed≥200 km/h；高铁站 = railway=station/halt（点或闭合 way 形心），剔除 station=subway/light_rail/monorail/tram/funicular/miniature 与 train=no，距高铁线 ≤300 m。GDAL OSM 驱动配置见 src/chinaciv_etl/p1/osmconf_rail.ini。",
+  "originals": {
+    "china_pbf": {
+      "url": "https://download.geofabrik.de/asia/china/china-260101.osm.pbf",
+      "rel_path": "osm/china-260101.osm.pbf",
+      "sha256": "907a1278d6320b55aaa0ffbb91d96eb45b1fb72a485c54704e7555f60189f218",
+      "bytes": 1442173286,
+      "md5": "017f33a8f7e4c58fae8b7902b5e15f77"
+    }
+  },
+  "seed_files": {
+    "hsr_lines.csv.gz": "0c2bb32efca949bf8c176adda31666fb038e7ea67f490366397403af6b9a9f12",
+    "hsr_stations.csv": "bb2dead750d7d3905f38ae22cb74255aea232a7b58909af8793bb6955f352c33"
+  }
+}
