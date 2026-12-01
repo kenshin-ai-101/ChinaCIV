@@ -28,6 +28,17 @@
       "originals/yearbook2024_C03-09.jpg": "05bf391de9d2d9e2e54627960c387824a7b2247c3af536db2ffe59943f91666b",
       "prefecture_gdp.csv": "658ff3a55aebdd4b5f551c7ff01bb9ba6fb0df26a0927a97c4f704de265e6343",
       "yearbook_gdp_transcribed.csv": "da6d548f1baabd0509c7292407d0a9037d42598e50625a6c0de7489e57380ce6"
+    },
+    "official_power_capacity_2022": {
+      "originals/bulletin2022_140000.html": "ad98eaa4c1743ce40d41d0f7bcec0e0544836c1029b0364e938e0759319a500d",
+      "originals/bulletin2022_340000.html": "cba397304dc88b5ea8d4b756f834af816c23680bfb799a12279fa3ddfe7c7c3b",
+      "originals/bulletin2022_350000.html": "76a4fced5772b117f56aa1c2dfcec5522dc29b450ebef13802e789cdeb3451f9",
+      "originals/bulletin2022_370000.html": "c28782ee3a70496da21059e434e1a3f415f2f80522ce7d47d829f74beb64fff6",
+      "originals/bulletin2022_410000.html": "a0a41668f1a9c7ddf03d758224b8b397bf21ef26a1ebc71395069a2438d0f152",
+      "originals/bulletin2022_520000.html": "519f8e71f3138a91c6f2c021b0ae7e269745330c04f88b78944de6df18a8672f",
+      "originals/bulletin2022_620000.html": "31051488211eddf42a13c31cc0172bf168e91b388cf2cc4e6a0bbca0b403c93e",
+      "originals/bulletin2022_640000.html": "f7098ebe0ed020e141988fce7b1e5d8b4adda96d81a0418b30d2124f38433d0a",
+      "province_capacity_2022.csv": "df579c338cf97e41b872f43552485bfe39d22e7f6da6beeb8033711ebaec0b91"
     }
   },
   "parquet_sha256": {
@@ -883,6 +894,112 @@
             "2023": 8626.0
           },
           "not_comparable": "省内年份不一"
+        }
+      }
+    },
+    "official_power_capacity_2022": {
+      "year": 2022,
+      "full": 6,
+      "partial": 2,
+      "missing": 23,
+      "published": false,
+      "missing_reasons": {
+        "北京": "公报未写发电装机",
+        "天津": "公报未写发电装机",
+        "河北": "统计局只给栏目列表，本次未定位到公报正文页",
+        "内蒙古": "统计局公报页返回 JS 校验页（56 字节），未绕过",
+        "辽宁": "统计局只给栏目列表，本次未定位到公报正文页",
+        "吉林": "公报未写发电装机",
+        "黑龙江": "公报未写发电装机",
+        "上海": "公报未写发电装机",
+        "江苏": "统计局公报页 HTTP 403（WAF），未绕过",
+        "浙江": "公报未写发电装机",
+        "江西": "省政府页只挂 PDF 附件，本次未取得正文",
+        "湖北": "公报未写发电装机",
+        "湖南": "公报网页未写发电装机（装机见省发改委《湖南省能源发展报告2022》，非公报）",
+        "广东": "公报只写当年新增骨干电源装机，无年末总装机",
+        "广西": "统计局公报页 HTTP 404",
+        "海南": "公报未写发电装机",
+        "重庆": "公报未写发电装机",
+        "四川": "公报未写发电装机",
+        "云南": "省政府公报页 HTTP 404",
+        "西藏": "公报未写发电装机（装机见计划执行报告，非公报）",
+        "陕西": "公报未写发电装机（装机见统计局《2022年陕西省能源产业运行情况》，非公报）",
+        "青海": "统计局官网未取得公报正文（装机见省能源局《清洁能源发展报告2022》，非公报）",
+        "新疆": "公报未写发电装机"
+      },
+      "official_vs_wri": {
+        "140000": {
+          "province": "山西",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 120795.0,
+          "official_2022_clean_share": 0.3508,
+          "wri_total_mw": 68526.0,
+          "wri_clean_share": 0.0835
+        },
+        "340000": {
+          "province": "安徽",
+          "status": "partial",
+          "basis": "新能源和可再生能源/总装机（火电只给燃煤口径）",
+          "official_2022_total_mw": 92190.0,
+          "official_2022_clean_share": 0.3917,
+          "wri_total_mw": 53053.2,
+          "wri_clean_share": 0.0816
+        },
+        "350000": {
+          "province": "福建",
+          "status": "full",
+          "basis": "(水+核+风+光)/总装机",
+          "official_2022_total_mw": 75310.0,
+          "official_2022_clean_share": 0.5107,
+          "wri_total_mw": 44007.5,
+          "wri_clean_share": 0.3334
+        },
+        "370000": {
+          "province": "山东",
+          "status": "partial",
+          "basis": "可再生能源占比（公报原值，不含核电）",
+          "official_2022_total_mw": null,
+          "official_2022_clean_share": 0.38,
+          "wri_total_mw": 86734.5,
+          "wri_clean_share": 0.0641
+        },
+        "410000": {
+          "province": "河南",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 119466.6,
+          "official_2022_clean_share": 0.3913,
+          "wri_total_mw": 64824.4,
+          "wri_clean_share": 0.0789
+        },
+        "520000": {
+          "province": "贵州",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 80872.7,
+          "official_2022_clean_share": 0.531,
+          "wri_total_mw": 44022.0,
+          "wri_clean_share": 0.3194
+        },
+        "620000": {
+          "province": "甘肃",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 67808.0,
+          "official_2022_clean_share": 0.6589,
+          "wri_total_mw": 41767.6,
+          "wri_clean_share": 0.5034
+        },
+        "640000": {
+          "province": "宁夏",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 64745.0,
+          "official_2022_clean_share": 0.4897,
+          "wri_total_mw": 30676.6,
+          "wri_clean_share": 0.2834
         }
       }
     }

@@ -19,6 +19,7 @@ src/chinaciv_etl/p2/tables.py: 国家统计局年鉴 xls 与公报网页分省�
 src/chinaciv_etl/p2/provincial.py: 省级口径共用层：省值铺到格（主导省，港澳台留空）、色带域按 31 省分布外扩取整
 src/chinaciv_etl/p2/census_structure.py: 七普省级结构（官方年鉴 xls）：老龄化、城镇化、性别比、大专及以上；省人口对 M2 县种子、比率对七普公报逐省全等
 src/chinaciv_etl/p2/prefecture_gdp.py: 地市人均 GDP（英文维基固定修订，第三方）：拼音匹配加清单声明、重复值抄录错误剔除、直辖市取年鉴 2022；逐省对同年年鉴省 GDP（2022 年起年鉴只有图片，人工转录并逐行校验三产之和）
+src/chinaciv_etl/p2/clean_power.py: 2022 年省统计公报的分类型发电装机与清洁占比（官方），逐省登记覆盖与缺失原因；完整口径不足 20 省，不发布视角，只与 WRI 基线对照
 src/chinaciv_etl/p2/provincial_economy.py: 2020 年省级收入、人均一般公共预算收入、R&D 强度（统计年鉴 2021 与科技经费公报）；对地方合计与全国 R&D 核对
 src/chinaciv_etl/p1/archive.py: P1 归档底座（load/write_manifest、verify_seed_files 带 root 参数供 P2 复用）：原件登记与下载核验、mtime=0 的确定性 gzip、确定性 CSV、写出或 --check 比对
 src/chinaciv_etl/p1/lattice.py: 格网点阵索引：经纬度点立方取整 O(1) 落格、格心邻域计数（可按组去重）、最近点距离、点 → 省（DataV 省面，海上点 60 km 内就近）

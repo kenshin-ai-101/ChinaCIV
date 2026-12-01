@@ -107,6 +107,22 @@ class P2LensTest(unittest.TestCase):
         self.assertIsNone(value("gdp_per_cap", (80.26, 41.17)))  # 阿克苏市：剔除行留空
         self.assertIsNone(value("gdp_per_cap", HONG_KONG))
 
+    # ------------------------------------------------------------------ 省级清洁能源装机（2022，不发布）
+    @requires("official_power_capacity_2022")
+    def test_clean_power_coverage_gate(self):
+        from chinaciv_etl.p2 import clean_power as cp
+        report = cp.report()
+        self.assertEqual(report["full"] + report["partial"] + report["missing"], 31)
+        self.assertLess(report["full"], cp.MIN_PROVINCES_TO_PUBLISH)
+        self.assertFalse(report["published"])
+        self.assertEqual(cp.LENS_SPECS, [])
+        meta = json.loads((WEB_DATA_DIR / "meta.json").read_bytes())
+        self.assertNotIn("clean_energy_share", [m["id"] for m in meta["lenses"]])
+        df = cp.load()
+        gs = df.filter(pl.col("prov_adcode") == "620000").row(0, named=True)
+        self.assertAlmostEqual(gs["clean_share"], round(1 - 23126.0 / 67808.0, 4))
+        self.assertTrue(df.filter(pl.col("status") == "missing")["basis"].is_not_null().all())  # 每个缺失省都写了原因
+
     # ------------------------------------------------------------------ 前端
     def test_frontend_arrays_and_metadata(self):
         world = json.loads((WEB_DATA_DIR / "world_hex.json").read_bytes())
