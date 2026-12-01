@@ -110,16 +110,18 @@ class P1LensTest(unittest.TestCase):
     def test_hsr_stations(self):
         from chinaciv_etl.p1 import rail
         st = rail.load_stations()
-        self.assertTrue(all(float(s["dist_to_hsr_m"]) <= rail.STATION_BUFFER_M for s in st))
+        overrides = {o["name"] for o in load_manifest("osm_rail")["station_overrides"]}
+        self.assertTrue(all(float(s["dist_to_hsr_m"]) <= rail.STATION_BUFFER_M for s in st if s["name"] not in overrides))
         self.assertFalse(any(s["name"].endswith("场") for s in st))
         funnel = REPORT["sources"]["osm_rail"]["funnel"]
-        steps = [v for k, v in sorted(funnel.items()) if k[0].isdigit()]
+        steps = [v for k, v in sorted(funnel.items()) if k[0].isdigit() and "overrides" not in k]
+        self.assertEqual(funnel["4b_manifest_overrides_added"], len(overrides))
         self.assertEqual(steps, sorted(steps, reverse=True))  # 漏斗逐步收紧
         self.assertEqual(steps[-1], len(st))
         # 国铁集团 2024-11：高铁车站超 1,300 座；本口径须落在其 1.0—1.25 倍内，超出即需重新拆解
         self.assertTrue(1300 <= len(st) <= 1625, len(st))
         names = {s["name"] for s in st}
-        for hub in ("北京南", "上海虹桥", "广州南", "汉口", "成都东", "西安北", "香港西九龍 Hong Kong West Kowloon"):
+        for hub in (*overrides, "北京南", "上海虹桥", "广州南", "汉口", "成都东", "西安北", "香港西九龍 Hong Kong West Kowloon"):
             self.assertIn(hub, names)
         self.assertLess(_value("hsr_km", 116.39, 39.9), 15)       # 北京
         self.assertGreater(_value("hsr_km", 91.13, 29.65), 150)   # 拉萨（无高铁）

@@ -7,7 +7,7 @@
        种子是从中抽出的高铁线（简化几何）与高铁客运站两张小表，由本模块逐字节重建。
        高铁线 = railway=rail 且 highspeed=yes（不含只有 maxspeed≥200 的提速普速线）；车站含点、闭合 way 与多边形；高铁站 = 客运 railway=station/halt
        距高铁线 ≤300 m、名称不以「场」结尾，且属于高铁线路关系成员或离高铁线不比离普速正线远，同名 3 km 内合为一站；
-       每步计数写入 hsr_station_funnel.json。视角是格心到最近高铁站的直线距离，不是通行时间
+       每步计数写入 hsr_station_funnel.json；规则无法表达的漏判站由清单 station_overrides 逐站声明并说明理由。视角是格心到最近高铁站的直线距离，不是通行时间
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 """
 from __future__ import annotations
@@ -150,6 +150,14 @@ def render_seed(manifest: dict, check: bool) -> dict[str, str]:
     funnel["3_without_yards"] = int(step.sum())
     step &= cand["in_relation"] | (cand["dist_m"] <= cand["dist_conv"])  # 合建站多为高铁线路关系成员
     funnel["4_hsr_side_or_relation_member"] = int(step.sum())
+    # 清单逐站声明的漏判站（OSM 标注缺陷，规则放宽会引入大量误判，理由见 manifest.station_overrides）
+    keys = pd.Series([f"{t[0]}{i}" for t, i in zip(cand["osm_type"], cand["osm_id"])], index=cand.index)
+    overrides = {o["osm"]: o["name"] for o in manifest.get("station_overrides", [])}
+    hit = keys.isin(overrides) & ~step
+    if set(keys[keys.isin(overrides)]) != set(overrides):
+        raise ValueError(f"Station overrides not found among passenger stations: {set(overrides) - set(keys)}")
+    step |= hit
+    funnel["4b_manifest_overrides_added"] = int(hit.sum())
     kept = cand[step].copy()
 
     # 同名且 3 km 内的多个记录合为一站，保留离高铁线最近的一条

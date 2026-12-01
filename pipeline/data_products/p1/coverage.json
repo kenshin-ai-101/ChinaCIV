@@ -28,12 +28,12 @@
     },
     "osm_rail": {
       "hsr_lines.csv.gz": "cb84b20454bd0d9b3768f097d414750dbe702ef23f7b27d13b715f3859c61300",
-      "hsr_station_funnel.json": "1a96854dc3786892823b86086cf9fb9f75d780fa8421733c1bb910d729ec9535",
-      "hsr_stations.csv": "d73765b958948782a3c30d40e206a9f08d3c53ae277ef60f6fe42426c6c230c4"
+      "hsr_station_funnel.json": "e2adcee410c9c3ccfca453996ce3060c7c03fad5ca294446b5f738338b18e7ff",
+      "hsr_stations.csv": "a6e71785f1f6c75e0e5f0e26cf89c4b8eeb8035788d7a661417275c4b1136834"
     }
   },
   "parquet_sha256": {
-    "hex_lenses": "b70aa44764c57a95e333007bf5d2b517d63a7fc89ce360bbfd709c7669bf2928",
+    "hex_lenses": "3cfb19322d1541f97f1e3f55c667eb3179017ebec3789f33e1a99dc7fa654321",
     "power_plants": "323f92d5779e525bb54c5442f86be785abffbc8a596b082b2dbdeb6e0065e6e3",
     "power_provinces": "55003123226cecb59ad0b6a42d2d396518d6a0149e64d25b34c47d08257dc898",
     "mines": "908b46bcc972d3b00670d58ee149317d3c3f4ccf62317168d717a6f70bdc6567",
@@ -202,16 +202,17 @@
       }
     },
     "osm_rail": {
-      "stations": 1567,
+      "stations": 1570,
       "funnel": {
         "1_near_loose_hsr_records": 2213,
         "2_near_highspeed_yes_records": 1942,
         "3_without_yards": 1920,
         "4_hsr_side_or_relation_member": 1600,
-        "5_stations_after_same_name_merge": 1567,
-        "in_relation": 1132
+        "4b_manifest_overrides_added": 3,
+        "5_stations_after_same_name_merge": 1570,
+        "in_relation": 1134
       },
-      "stations_node": 1479,
+      "stations_node": 1482,
       "stations_way": 88,
       "hsr_ways": 80942,
       "hsr_way_km": 91072

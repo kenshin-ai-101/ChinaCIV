@@ -17,7 +17,24 @@
   },
   "seed_files": {
     "hsr_lines.csv.gz": "cb84b20454bd0d9b3768f097d414750dbe702ef23f7b27d13b715f3859c61300",
-    "hsr_station_funnel.json": "1a96854dc3786892823b86086cf9fb9f75d780fa8421733c1bb910d729ec9535",
-    "hsr_stations.csv": "d73765b958948782a3c30d40e206a9f08d3c53ae277ef60f6fe42426c6c230c4"
-  }
+    "hsr_station_funnel.json": "e2adcee410c9c3ccfca453996ce3060c7c03fad5ca294446b5f738338b18e7ff",
+    "hsr_stations.csv": "a6e71785f1f6c75e0e5f0e26cf89c4b8eeb8035788d7a661417275c4b1136834"
+  },
+  "station_overrides": [
+    {
+      "osm": "n7780210950",
+      "name": "北京西",
+      "reason": "京广高铁动车组经「京广高速京西联络线」进出北京西，该段 OSM 标 maxspeed 60—80 且无 highspeed，最近的 highspeed=yes 线在 5 km 外。按「属于高速线路关系且距该关系线路 ≤300 m」放宽会同时纳入陇海线上的窑村、中原（同样挂在高速联络线关系上的普速/货运站），规则无法区分，故逐站声明"
+    },
+    {
+      "osm": "n6165448992",
+      "name": "樟木头东",
+      "reason": "莞惠城际在 OSM 只标 maxspeed=200、无 highspeed；按「城际关系成员且近 200 km/h 关系线路」放宽会新增 58 座站（长株潭、广佛肇等城际站，多数不计入国铁高铁车站口径），故逐站声明"
+    },
+    {
+      "osm": "n7555690994",
+      "name": "内江南",
+      "reason": "成渝高铁内江南站节点距高铁线 49 m、距并行普速线 17 m，被「高铁侧」规则排除；放宽为 30 m 容差会新增 122 座普速站，故逐站声明"
+    }
+  ]
 }
