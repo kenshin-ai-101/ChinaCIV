@@ -1,0 +1,38 @@
+{
+  "grid_input_digest": "8603ca99b2ade0e2b4083ecd118a8711c2aee29b34db85e2d43f4809cfa1c9f1",
+  "seed_files": {
+    "worldclim": {
+      "wc2.1_2.5m_bio1_bio12_china_int16.tif": "c7ff66c88462db4cb67c5e8b5404bb1f9f678eae858ee9b84d0305cbd9258ddc"
+    }
+  },
+  "parquet_sha256": {
+    "hex_lenses": "d995d34cb8c20288c806767ad7a6cbf6bfcc3139246daf2aa5c490230f033741"
+  },
+  "lenses": {
+    "precip_mm": {
+      "hexes": 18209,
+      "no_data": 152,
+      "zero": 0,
+      "p02": 29.5,
+      "p05": 36.9,
+      "p50": 484.5,
+      "p95": 1639.32,
+      "p98": 1783.168,
+      "min": 12.4,
+      "max": 3569.4
+    },
+    "temp_c": {
+      "hexes": 18209,
+      "no_data": 152,
+      "zero": 8,
+      "p02": -7.26,
+      "p05": -5.736,
+      "p50": 7.03,
+      "p95": 19.54,
+      "p98": 21.79,
+      "min": -14.33,
+      "max": 28.3
+    }
+  },
+  "sources": {}
+}

@@ -20,6 +20,18 @@ export const COLOR_RAMPS: Record<string, string[]> = {
   forest:    ['#0b1f12', '#144222', '#1f6d34', '#3c984d', '#82c480', '#d8f1d0'],
   cropland:  ['#161e06', '#334a12', '#5b761b', '#8aa62d', '#bdd459', '#f0f8bc'],
   builtup:   ['#13141c', '#2e3044', '#4e5070', '#797aa3', '#adaed1', '#eaeaf7'],
+  // 降水：戈壁赭黄 → 草原青灰 → 江南石青 → 岭南深靛，800 mm 处落在青绿过渡带
+  precip:    ['#6b4a26', '#a78549', '#c9c27f', '#6fa79a', '#2f7896', '#1d4479', '#16234f'],
+  // 气温：雪峰冰蓝 → 宣纸米白（≈9 °C）→ 赭石 → 南海朱砂
+  temp:      ['#1b2f6b', '#3f6eb0', '#8fb7d6', '#ece4c8', '#e2a65d', '#c2593a', '#7a1f24'],
+  // PM2.5：青瓷净空 → 秋香 → 赭石 → 绛紫重污染，中点 35 µg/m³（国标二级）落在秋香—赭石之间
+  pm25:      ['#2c6f73', '#6fa58a', '#c9c779', '#e0a052', '#c2593a', '#7d2a43', '#3f1a3a'],
+  // 地震：岩灰 → 赭红 → 熔岩亮橙，对数色阶
+  seismic:   ['#1c1d22', '#3d3237', '#6e3a35', '#a8483a', '#db6d3a', '#f6a84c', '#ffe3a0'],
+  // 台风：深海靛 → 风暴青 → 浪白
+  typhoon:   ['#161d33', '#22406b', '#2f6f9a', '#45a2b8', '#8fd0cb', '#e2f4ee'],
+  // 高铁距离：越近越亮（鎏金），越远越沉（松烟）
+  hsr:       ['#f6d77a', '#d9a73e', '#a8783a', '#6e5a3c', '#3e3a34', '#1f1e1c'],
 };
 
 export const COVER = {
@@ -255,6 +267,14 @@ export function formatMetric(val: number | null | undefined, fmt: string, locale
     }
     case 'm':
       return `${Math.round(val).toLocaleString('en-US')} m`;
+    case 'mm':
+      return `${Math.round(val).toLocaleString('en-US')} mm`;
+    case 'degc':
+      return `${val.toFixed(1)} °C`;
+    case 'km':
+      return `${val >= 100 ? Math.round(val) : val.toFixed(1)} km`;
+    case 'dec2':
+      return val.toFixed(2);
     case 'cny':
       return `¥${Math.round(val).toLocaleString('en-US')}`;
     case 'ratio':

@@ -638,6 +638,28 @@ export function renderMapOverlay(ctx: CanvasRenderingContext2D, rc: OverlayRende
       ctx.restore();
     }
 
+    // Z-60: WRI 电厂点位（面积 ∝ 装机，颜色按主燃料）。大厂后画，避免被小厂遮住
+    if (toggles.powerPlants && layers.power_plants) {
+      const pp = layers.power_plants;
+      const order = pp.pts.map((_, i) => i).sort((a, b) => pp.pts[a][2] - pp.pts[b][2]);
+      const k = Math.max(0.35, Math.min(1.6, Rpx / 18));
+      ctx.save();
+      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = isInkGold ? 'rgba(10,14,20,0.85)' : 'rgba(250,246,236,0.9)';
+      for (const i of order) {
+        const [px, py, mw, fi] = pp.pts[i];
+        const [sx, sy] = camera.worldToScreen(px, py);
+        if (sx < -20 || sy < -20 || sx > w + 20 || sy > h + 20) continue;
+        const r = Math.max(1.4, Math.sqrt(Math.max(mw, 1)) * 0.11 * k);
+        ctx.fillStyle = pp.fuels[fi]?.color ?? '#999';
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath(); ctx.arc(sx, sy, r, 0, TAU); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     // Z-60: 3D Chinese City Skylines + Beijing Tiananmen/Temple of Heaven Landmark
     if (toggles.terrainArt) {
       drawCityTilesOverlay(ctx, camera, world, topo, dpr);

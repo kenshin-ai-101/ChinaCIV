@@ -1,4 +1,11 @@
-"""Spatial sampling (ETOPO1, EarthEnv 1-km Land Cover, WorldPop 1-km) & DataV vector overlays."""
+"""
+Spatial sampling (ETOPO1, EarthEnv 1-km Land Cover, WorldPop 1-km, WorldClim) & DataV vector overlays.
+
+[INPUT]: 依赖 data_raw 的 ETOPO/EarthEnv/WorldPop 栅格与 DataV、HydroSHEDS 矢量，依赖 p1.climate 的 WorldClim 种子
+[OUTPUT]: 对外提供 sample_etopo、sample_landcover、sample_worldpop、window_means、sample_worldclim、build_vector_art_layers
+[POS]: 格网的栅格采样与美术矢量层。window_means 是格心 ±12.5 km 窗口均值的唯一实现，WorldClim 与 PM2.5 共用
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+"""
 from __future__ import annotations
 
 import json
@@ -10,6 +17,7 @@ import numpy as np
 import polars as pl
 import pyproj
 import rasterio
+from rasterio.transform import rowcol
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, MultiLineString, MultiPolygon, Polygon, box as shapely_box, shape
 from shapely.ops import unary_union
@@ -361,6 +369,47 @@ def sample_worldpop(hex_df: pl.DataFrame, raw_dir: Path) -> pl.DataFrame:
     return hex_df.with_columns([
         pl.Series("pop", np.round(cal_pop, 1)),
         pl.Series("pop_density", np.round(pop_density, 2)),
+    ])
+
+
+# ----------------------------------------------------------------------------
+# 栅格窗口均值：与 ETOPO 同一 ±12.5 km 格心窗口，取有效像元均值
+# 窗口内全是缺测像元的格（远海小岛）保持 NaN，前端渲染为「无观测」，不做外推
+# ----------------------------------------------------------------------------
+def window_means(stack: np.ndarray, transform, lon_arr: np.ndarray, lat_arr: np.ndarray) -> np.ndarray:
+    """(B, H, W) 经纬度栅格 → (B, n) 格心窗口均值；以第 0 波段是否有限判定像元有效。"""
+    bands, h_img, w_img = stack.shape
+    px_deg_x, px_deg_y = abs(transform.a), abs(transform.e)
+    hw_y = max(1, int(round((12.5 / 111.0) / px_deg_y)))
+    out = np.full((bands, len(lon_arr)), np.nan, dtype=np.float64)
+    for i, (lon, lat) in enumerate(zip(lon_arr, lat_arr)):
+        row_c, col_c = rowcol(transform, float(lon), float(lat))
+        hw_x = max(1, int(round((12.5 / (111.0 * max(0.35, math.cos(math.radians(lat))))) / px_deg_x)))
+        r0, r1 = max(0, row_c - hw_y), min(h_img, row_c + hw_y + 1)
+        c0, c1 = max(0, col_c - hw_x), min(w_img, col_c + hw_x + 1)
+        if r0 >= r1 or c0 >= c1:
+            continue
+        patch = stack[:, r0:r1, c0:c1]
+        valid = np.isfinite(patch[0])
+        if valid.any():
+            out[:, i] = patch[:, valid].mean(axis=1)
+    return out
+
+
+def sample_worldclim(hex_df: pl.DataFrame) -> pl.DataFrame:
+    """Attach temp_c (bio1, °C) and precip_mm (bio12, mm/yr) from the archived WorldClim China seed."""
+    from ..p1.climate import read_seed  # 种子由 seed_p1 从原 zip 重建
+
+    stack, transform = read_seed()
+    temp_c, precip_mm = window_means(stack, transform, hex_df["lon"].to_numpy(), hex_df["lat"].to_numpy())
+    ok = np.isfinite(temp_c)
+    print(
+        f"[worldclim] {ok.sum():,}/{len(hex_df):,} hexes, "
+        f"temp {np.nanmin(temp_c):.1f}..{np.nanmax(temp_c):.1f} °C, precip {np.nanmin(precip_mm):.0f}..{np.nanmax(precip_mm):.0f} mm"
+    )
+    return hex_df.with_columns([
+        pl.Series("temp_c", np.round(temp_c, 2)),
+        pl.Series("precip_mm", np.round(precip_mm, 1)),
     ])
 
 

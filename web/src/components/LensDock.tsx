@@ -1,14 +1,21 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   Building2,
+  CloudRain,
   Layers,
   Map as MapIcon,
   Mountain,
+  Thermometer,
+  Tornado,
+  TrainFront,
   Trees,
   TrendingUp,
   Users,
   Wheat,
+  Wind,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import {
@@ -19,11 +26,12 @@ import {
   sampleRamp,
 } from '../features/lenses/lensConfig';
 import { useL } from '../i18n';
-import type { LayerToggles, LensMeta, WorldHexData } from '../types/world';
+import type { LayerToggles, LensMeta, PowerPlantLayer, WorldHexData } from '../types/world';
 
 interface LensDockProps {
   lenses: LensMeta[];
   world: WorldHexData;
+  powerPlants: PowerPlantLayer | null;
 }
 
 const LAYER_ITEMS: { key: keyof LayerToggles; label: string; labelEn: string; desc: string; descEn: string }[] = [
@@ -32,10 +40,30 @@ const LAYER_ITEMS: { key: keyof LayerToggles; label: string; labelEn: string; de
   { key: 'rivers', label: '江河湖泊与大运河', labelEn: 'Rivers, Lakes & Grand Canal', desc: '长江、黄河、珠江、黑龙江、雅鲁藏布江及京杭大运河', descEn: 'Major China rivers, lakes & Grand Canal' },
   { key: 'scsInset', label: '南海插图框与地名', labelEn: 'South China Sea Inset', desc: '右下角标准南海诸岛插图、九段线与三沙市', descEn: 'Bottom-right brass inset with Nine-Dash Line' },
   { key: 'huLine', label: '胡焕庸线（黑河—腾冲）', labelEn: 'Hu Huanyong Line', desc: '经典中国人口地理分界参考线', descEn: 'Heihe–Tengchong demographic divide' },
+  { key: 'powerPlants', label: '电厂点位（WRI 2021）', labelEn: 'Power Plants (WRI 2021)', desc: 'WRI v1.3.0 登记电厂，圆面积 ∝ 装机；风电、光伏大量漏登', descEn: 'WRI v1.3.0 plants, area ∝ capacity; wind & solar under-recorded' },
   { key: 'terrainArt', label: '手绘山河地貌与 3D 城阙', labelEn: 'Painterly Landforms & 3D Cities', desc: '雪峰、喀斯特峰林、黄土台塬、稻田与天安门/天坛', descEn: 'Snow peaks, karst, loess mesas, paddies & 3D skylines' },
 ];
 
-export const LensDock: React.FC<LensDockProps> = ({ lenses, world }) => {
+// ----------------------------------------------------------------------------
+// 坞站按钮由 meta.lenses 驱动：管线新增视角即自动出现，这里只登记图标与短名
+// 未登记的视角回落到通用图标与完整名称，不会被静默隐藏
+// ----------------------------------------------------------------------------
+const DOCK_CHIPS: Record<string, { icon: LucideIcon; label: string; labelEn: string }> = {
+  density: { icon: Users, label: '人口密度', labelEn: 'Density' },
+  pop_growth: { icon: TrendingUp, label: '十年人口增速', labelEn: '10-Year Growth' },
+  elevation: { icon: Layers, label: '三级海拔', labelEn: 'Elevation' },
+  forest: { icon: Trees, label: '森林', labelEn: 'Forest' },
+  cropland: { icon: Wheat, label: '耕地', labelEn: 'Cropland' },
+  builtup: { icon: Building2, label: '城镇', labelEn: 'Built-Up' },
+  precip: { icon: CloudRain, label: '降水', labelEn: 'Rainfall' },
+  temp_mean: { icon: Thermometer, label: '气温', labelEn: 'Temp.' },
+  pm25: { icon: Wind, label: 'PM2.5', labelEn: 'PM2.5' },
+  seismic_risk: { icon: Activity, label: '地震', labelEn: 'Quakes' },
+  typhoon_freq: { icon: Tornado, label: '台风', labelEn: 'Typhoons' },
+  hsr_access: { icon: TrainFront, label: '高铁站距离', labelEn: 'HSR Dist.' },
+};
+
+export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }) => {
   const { locale, isEn, L } = useL();
   const { activeLensId, setLens, bandSlice, setBandSlice, layers, toggleLayer, setAlmanacOpen, mode } = useAppStore();
   const [mapMenuOpen, setMapMenuOpen] = useState(false);
@@ -112,7 +140,7 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world }) => {
             </button>
           </div>
           <div className="space-y-1">
-            {LAYER_ITEMS.map((it) => (
+            {LAYER_ITEMS.filter((it) => it.key !== 'powerPlants' || powerPlants).map((it) => (
               <label key={it.key} className="flex items-start gap-2.5 p-1.5 rounded-lg hover:bg-[var(--surface-paper-hover)] cursor-pointer">
                 <input
                   type="checkbox"
@@ -127,6 +155,24 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world }) => {
               </label>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* 电厂点位图例：燃料色与来源口径（WRI v1.3.0 截至 2021，风光漏登） */}
+      {layers.powerPlants && powerPlants && (
+        <div className="atlas-panel-brass pointer-events-auto rounded-xl p-2.5 w-[min(336px,calc(100vw-24px))]">
+          <div className="font-display text-xs font-bold mb-1" style={{ color: 'var(--brass-bright)' }}>
+            {L('电厂点位（圆面积 ∝ 装机）', 'Power Plants (area ∝ capacity)')}
+          </div>
+          <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[10.5px]">
+            {powerPlants.fuels.map((f) => (
+              <span key={f.code} className="inline-flex items-center gap-1">
+                <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: f.color }} />
+                {isEn ? f.en : f.zh}
+              </span>
+            ))}
+          </div>
+          <p className="text-[10px] opacity-70 m-0 mt-1 leading-snug">{isEn ? powerPlants.note_en : powerPlants.note_zh}</p>
         </div>
       )}
 
@@ -253,37 +299,21 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world }) => {
           <span>{L('山河地形', 'Terrain')}</span>
         </button>
 
-        <button onClick={() => setLens('density')} className={`dock-btn ${activeLensId === 'density' ? 'active' : ''}`}>
-          <Users className="w-3.5 h-3.5" />
-          <span>{L('人口密度', 'Density')}</span>
-        </button>
-
-        {lensById.has('pop_growth') && (
-          <button onClick={() => setLens('pop_growth')} className={`dock-btn ${activeLensId === 'pop_growth' ? 'active' : ''}`}>
-            <TrendingUp className="w-3.5 h-3.5" />
-            <span>{L('十年人口增速', '10-Year Growth')}</span>
-          </button>
-        )}
-
-        <button onClick={() => setLens('elevation')} className={`dock-btn ${activeLensId === 'elevation' ? 'active' : ''}`}>
-          <Layers className="w-3.5 h-3.5" />
-          <span>{L('三级海拔', 'Elevation')}</span>
-        </button>
-
-        <button onClick={() => setLens('forest')} className={`dock-btn ${activeLensId === 'forest' ? 'active' : ''}`}>
-          <Trees className="w-3.5 h-3.5" />
-          <span>{L('森林', 'Forest')}</span>
-        </button>
-
-        <button onClick={() => setLens('cropland')} className={`dock-btn ${activeLensId === 'cropland' ? 'active' : ''}`}>
-          <Wheat className="w-3.5 h-3.5" />
-          <span>{L('耕地', 'Cropland')}</span>
-        </button>
-
-        <button onClick={() => setLens('builtup')} className={`dock-btn ${activeLensId === 'builtup' ? 'active' : ''}`}>
-          <Building2 className="w-3.5 h-3.5" />
-          <span>{L('城镇', 'Built-Up')}</span>
-        </button>
+        {lenses.map((lens) => {
+          const chip = DOCK_CHIPS[lens.id];
+          const Icon = chip?.icon ?? Layers;
+          return (
+            <button
+              key={lens.id}
+              onClick={() => setLens(lens.id)}
+              className={`dock-btn ${activeLensId === lens.id ? 'active' : ''}`}
+              title={isEn ? lens.name_en : lens.name}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{chip ? L(chip.label, chip.labelEn) : isEn ? lens.name_en : lens.name}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

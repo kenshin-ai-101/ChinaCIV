@@ -104,6 +104,7 @@ export const useAppStore = create<AppState>((set) => ({
     huLine: false,
     scsInset: true,
     terrainArt: true,
+    powerPlants: false,
   },
 
   setTheme: (theme) => {

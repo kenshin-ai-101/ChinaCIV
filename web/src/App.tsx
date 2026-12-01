@@ -566,7 +566,7 @@ export default function App() {
         }}
       />
 
-      <LensDock lenses={meta.lenses} world={world} />
+      <LensDock lenses={meta.lenses} world={world} powerPlants={layersData?.power_plants ?? null} />
 
       <DetailDrawer
         selectedCity={selectedCity}
