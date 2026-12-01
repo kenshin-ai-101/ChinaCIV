@@ -20,10 +20,18 @@
       "originals/yearbook2021_C06-18.xls": "f2e2f00085169e5761e1294eec4188620ab06a0e16ce871d96cb3b7d4a0928b0",
       "originals/yearbook2021_C07-05.xls": "0189f02b609c2aadb0a5df26ea3a31a1324188f96e99f57514344122124000c2",
       "province_economy_2020.csv": "0ed3571965780a6abc1f1a9c67018b4a8a389168756b92cd923a3504e4dc2722"
+    },
+    "wiki_prefecture_gdp": {
+      "originals/enwiki_prefecture_gdp_rev1370039454.wiki": "170efde22da4909d4afca804394121ced33d967778c1779f69c30ae91fb865c6",
+      "originals/yearbook2022_C03-09.jpg": "ba2553bcf46ba5d12ce42da224d0756b5629cd3a104d122054ae7bd6c59d1236",
+      "originals/yearbook2023_C03-09.jpg": "ea730270172974fbb66b92a977810d74662951ced2cc69e3f8bd798b89a13139",
+      "originals/yearbook2024_C03-09.jpg": "05bf391de9d2d9e2e54627960c387824a7b2247c3af536db2ffe59943f91666b",
+      "prefecture_gdp.csv": "658ff3a55aebdd4b5f551c7ff01bb9ba6fb0df26a0927a97c4f704de265e6343",
+      "yearbook_gdp_transcribed.csv": "da6d548f1baabd0509c7292407d0a9037d42598e50625a6c0de7489e57380ce6"
     }
   },
   "parquet_sha256": {
-    "hex_lenses": "9cd02ee548b81028942760683484dc1294a08ebf2420df0810803f3b5a6f0024"
+    "hex_lenses": "6c62172edd97c559bea763d742cbfa9db7763be039ac7480daef3ef16a5c907f"
   },
   "lenses": {
     "aging_65": {
@@ -109,6 +117,18 @@
       "p98": 0.031,
       "min": 0.002,
       "max": 0.064
+    },
+    "gdp_per_cap": {
+      "hexes": 17755,
+      "no_data": 606,
+      "zero": 0,
+      "p02": 16997.0,
+      "p05": 23548.0,
+      "p50": 61876.0,
+      "p95": 179907.0,
+      "p98": 179949.0,
+      "min": 16997.0,
+      "max": 256908.0
     }
   },
   "sources": {
@@ -506,6 +526,363 @@
           "income": 23845.0,
           "fiscal_per_cap": 5714.065784,
           "rd_intensity": 0.0045
+        }
+      }
+    },
+    "wiki_prefecture_gdp": {
+      "rows": 336,
+      "wiki_revision": 1370039454,
+      "years": {
+        "2019": 1,
+        "2021": 35,
+        "2022": 276,
+        "2023": 24
+      },
+      "excluded": {
+        "阿克苏地区": "GDP 136.9 十亿元、人均 28,714 元与喀什地区完全相同，且复用喀什的引用，属抄录错误；留空"
+      },
+      "prefectures_without_value": [
+        "三沙市",
+        "阿克苏地区"
+      ],
+      "province_checks": {
+        "130000": {
+          "province": "河北",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 11,
+          "excluded": [],
+          "sum_gdp_yi": 42722.0,
+          "official_gdp_yi": 42370.4,
+          "gap_yi": 351.6,
+          "gap_pct": 0.83
+        },
+        "140000": {
+          "province": "山西",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 11,
+          "excluded": [],
+          "sum_gdp_yi": 25634.0,
+          "official_gdp_yi": 25642.6,
+          "gap_yi": -8.6,
+          "gap_pct": -0.03
+        },
+        "150000": {
+          "province": "内蒙古",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 12,
+          "excluded": [],
+          "sum_gdp_yi": 23082.0,
+          "official_gdp_yi": 23158.6,
+          "gap_yi": -76.6,
+          "gap_pct": -0.33
+        },
+        "210000": {
+          "province": "辽宁",
+          "years": [
+            "2023"
+          ],
+          "prefectures": 14,
+          "excluded": [],
+          "sum_gdp_yi": 30066.0,
+          "official_gdp_yi": 30209.4,
+          "gap_yi": -143.4,
+          "gap_pct": -0.47
+        },
+        "220000": {
+          "province": "吉林",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 9,
+          "excluded": [],
+          "sum_gdp_yi": 12766.0,
+          "official_gdp_yi": 13070.2,
+          "gap_yi": -304.2,
+          "gap_pct": -2.33
+        },
+        "230000": {
+          "province": "黑龙江",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 13,
+          "excluded": [],
+          "sum_gdp_yi": 15901.0,
+          "official_gdp_yi": 15901.0,
+          "gap_yi": 0.0,
+          "gap_pct": 0.0
+        },
+        "320000": {
+          "province": "江苏",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 13,
+          "excluded": [],
+          "sum_gdp_yi": 123568.0,
+          "official_gdp_yi": 122875.6,
+          "gap_yi": 692.4,
+          "gap_pct": 0.56
+        },
+        "330000": {
+          "province": "浙江",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 11,
+          "excluded": [],
+          "sum_gdp_yi": 77815.0,
+          "official_gdp_yi": 77715.4,
+          "gap_yi": 99.6,
+          "gap_pct": 0.13
+        },
+        "340000": {
+          "province": "安徽",
+          "years": [
+            "2021"
+          ],
+          "prefectures": 16,
+          "excluded": [],
+          "sum_gdp_yi": 42939.0,
+          "official_gdp_yi": 42959.2,
+          "gap_yi": -20.2,
+          "gap_pct": -0.05
+        },
+        "350000": {
+          "province": "福建",
+          "years": [
+            "2022",
+            "2023"
+          ],
+          "prefectures": 9,
+          "excluded": [],
+          "subtotals_by_year": {
+            "2022": 16241.0,
+            "2023": 37953.0
+          },
+          "not_comparable": "省内年份不一"
+        },
+        "360000": {
+          "province": "江西",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 11,
+          "excluded": [],
+          "sum_gdp_yi": 32076.0,
+          "official_gdp_yi": 32074.7,
+          "gap_yi": 1.3,
+          "gap_pct": 0.0
+        },
+        "370000": {
+          "province": "山东",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 16,
+          "excluded": [],
+          "sum_gdp_yi": 87435.0,
+          "official_gdp_yi": 87435.1,
+          "gap_yi": -0.1,
+          "gap_pct": -0.0
+        },
+        "410000": {
+          "province": "河南",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 17,
+          "excluded": [],
+          "sum_gdp_yi": 59409.0,
+          "official_gdp_yi": 61345.1,
+          "gap_yi": -1936.1,
+          "gap_pct": -3.16
+        },
+        "420000": {
+          "province": "湖北",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 13,
+          "excluded": [],
+          "sum_gdp_yi": 51151.0,
+          "official_gdp_yi": 53734.9,
+          "gap_yi": -2583.9,
+          "gap_pct": -4.81
+        },
+        "430000": {
+          "province": "湖南",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 14,
+          "excluded": [],
+          "sum_gdp_yi": 48673.0,
+          "official_gdp_yi": 48670.4,
+          "gap_yi": 2.6,
+          "gap_pct": 0.01
+        },
+        "440000": {
+          "province": "广东",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 21,
+          "excluded": [],
+          "sum_gdp_yi": 129117.0,
+          "official_gdp_yi": 129118.6,
+          "gap_yi": -1.6,
+          "gap_pct": -0.0
+        },
+        "450000": {
+          "province": "广西",
+          "years": [
+            "2021"
+          ],
+          "prefectures": 14,
+          "excluded": [],
+          "sum_gdp_yi": 24741.0,
+          "official_gdp_yi": 24740.9,
+          "gap_yi": 0.1,
+          "gap_pct": 0.0
+        },
+        "460000": {
+          "province": "海南",
+          "years": [
+            "2021"
+          ],
+          "prefectures": 3,
+          "excluded": [],
+          "sum_gdp_yi": 3724.0,
+          "official_gdp_yi": 6475.2,
+          "gap_yi": -2751.2,
+          "gap_pct": -42.49
+        },
+        "510000": {
+          "province": "四川",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 21,
+          "excluded": [],
+          "sum_gdp_yi": 56752.0,
+          "official_gdp_yi": 56749.8,
+          "gap_yi": 2.2,
+          "gap_pct": 0.0
+        },
+        "520000": {
+          "province": "贵州",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 9,
+          "excluded": [],
+          "sum_gdp_yi": 20165.0,
+          "official_gdp_yi": 20164.6,
+          "gap_yi": 0.4,
+          "gap_pct": 0.0
+        },
+        "530000": {
+          "province": "云南",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 16,
+          "excluded": [],
+          "sum_gdp_yi": 28950.0,
+          "official_gdp_yi": 28954.2,
+          "gap_yi": -4.2,
+          "gap_pct": -0.01
+        },
+        "540000": {
+          "province": "西藏",
+          "years": [
+            "2021",
+            "2022",
+            "2023"
+          ],
+          "prefectures": 7,
+          "excluded": [],
+          "subtotals_by_year": {
+            "2021": 81.0,
+            "2022": 1759.0,
+            "2023": 334.0
+          },
+          "not_comparable": "省内年份不一"
+        },
+        "610000": {
+          "province": "陕西",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 10,
+          "excluded": [],
+          "sum_gdp_yi": 32608.0,
+          "official_gdp_yi": 32772.7,
+          "gap_yi": -164.7,
+          "gap_pct": -0.5
+        },
+        "620000": {
+          "province": "甘肃",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 14,
+          "excluded": [],
+          "sum_gdp_yi": 11203.0,
+          "official_gdp_yi": 11201.6,
+          "gap_yi": 1.4,
+          "gap_pct": 0.01
+        },
+        "630000": {
+          "province": "青海",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 8,
+          "excluded": [],
+          "sum_gdp_yi": 3588.0,
+          "official_gdp_yi": 3610.1,
+          "gap_yi": -22.1,
+          "gap_pct": -0.61
+        },
+        "640000": {
+          "province": "宁夏",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 5,
+          "excluded": [],
+          "sum_gdp_yi": 5070.0,
+          "official_gdp_yi": 5069.6,
+          "gap_yi": 0.4,
+          "gap_pct": 0.01
+        },
+        "650000": {
+          "province": "新疆",
+          "years": [
+            "2019",
+            "2021",
+            "2022",
+            "2023"
+          ],
+          "prefectures": 14,
+          "excluded": [
+            "Aksu Prefecture"
+          ],
+          "subtotals_by_year": {
+            "2019": 1191.0,
+            "2021": 448.0,
+            "2022": 6430.0,
+            "2023": 8626.0
+          },
+          "not_comparable": "省内年份不一"
         }
       }
     }

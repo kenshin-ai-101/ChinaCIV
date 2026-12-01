@@ -66,8 +66,10 @@ def published(products: Path, grid_digest: str, hex_df: pl.DataFrame, insets: di
                 continue  # 产物早于来源登记，等 build 重跑
             arrays[lid] = [None if v is None else round(float(v), digits) for v in lenses[col].to_list()]
             specs.append((lid, zh, en, grp, unit, fmt, ramp, higher, name, desc, scale, domain, grains.get(lid, "hex")))
-            if lid in getattr(module, "LENS_EXTRA", {}):
-                extras[lid] = module.LENS_EXTRA[lid]
+            extra = getattr(module, "LENS_EXTRA", {})
+            extra = extra() if callable(extra) else extra  # 地市 GDP 的逐省年份须读种子，模块可给函数
+            if lid in extra:
+                extras[lid] = extra[lid]
             shown = True
         if hasattr(module, "frontend_layer"):
             layers[module.LAYER_KEY] = module.frontend_layer(products, hex_df, insets)

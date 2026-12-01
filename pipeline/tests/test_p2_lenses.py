@@ -87,6 +87,26 @@ class P2LensTest(unittest.TestCase):
         self.assertAlmostEqual(value("rd_intensity", BEIJING), 0.0644)
         self.assertAlmostEqual(value("rd_intensity", LHASA), 0.0023)
 
+    # ------------------------------------------------------------------ 地市人均 GDP（维基，官方核对）
+    @requires("wiki_prefecture_gdp")
+    def test_prefecture_gdp_against_official(self):
+        from chinaciv_etl.p2 import prefecture_gdp as pg
+        self.assertEqual(len(pg.yearbook()), 93)  # 转录表逐行通过 一+二+三产 = GDP
+        checks = pg.checks()
+        # 单一年份且无省直辖县级单位的省，地市合计与年鉴省 GDP 相差在 ±2.5% 内
+        for prov in ("370000", "440000", "510000", "320000", "330000", "340000", "450000"):
+            self.assertLess(abs(checks[prov]["gap_pct"]), 2.5, prov)
+        self.assertEqual(checks["650000"]["not_comparable"], "省内年份不一")
+        df = pg.load()
+        aksu = df.filter(pl.col("name_zh") == "阿克苏地区").row(0, named=True)
+        self.assertTrue(aksu["excluded"])
+        self.assertEqual(df.filter(pl.col("pref_adcode") == "110000")["gdp_per_cap"].item(), 190313)
+        self.assertAlmostEqual(value("gdp_per_cap", BEIJING), 190313)
+        self.assertAlmostEqual(value("gdp_per_cap", GUANGZHOU),
+                               float(df.filter(pl.col("name_zh") == "广州市")["gdp_per_cap"].item()))
+        self.assertIsNone(value("gdp_per_cap", (80.26, 41.17)))  # 阿克苏市：剔除行留空
+        self.assertIsNone(value("gdp_per_cap", HONG_KONG))
+
     # ------------------------------------------------------------------ 前端
     def test_frontend_arrays_and_metadata(self):
         world = json.loads((WEB_DATA_DIR / "world_hex.json").read_bytes())
@@ -100,9 +120,11 @@ class P2LensTest(unittest.TestCase):
                 self.assertEqual((meta[lid]["scale"], meta[lid]["domain"]), (scale, list(domain)))
                 self.assertEqual(meta[lid]["granularity"], module.LENS_GRANULARITY.get(lid, "hex"))
                 self.assertTrue(meta[lid].get("note_zh"), lid)
+                if lid == "gdp_per_cap":
+                    self.assertEqual(meta[lid]["vintage_by_prov"]["340000"], "2021")
                 lo, hi = domain
                 vals = [v for v in LENSES[col].to_list() if v is not None]
-                if module.LENS_GRANULARITY.get(lid) == "state":  # 省级色带外扩取整，不截任何省
+                if module.LENS_GRANULARITY.get(lid) in ("state", "city"):  # 省级、地市级色带外扩取整，不截任何单元
                     self.assertLessEqual(lo, min(vals), lid)
                     self.assertGreaterEqual(hi, max(vals), lid)
                 published += 1
