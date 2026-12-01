@@ -125,7 +125,7 @@ class P1LensTest(unittest.TestCase):
         provs = pl.read_parquet(OUTPUT / "power_provinces.parquet")
         self.assertEqual(provs.height, 31)
         mainland = plants.filter(power.is_mainland())
-        self.assertAlmostEqual(provs["total_mw"].sum(), mainland["capacity_mw"].sum(), places=3)
+        self.assertAlmostEqual(provs["total_mw"].sum(), mainland["capacity_mw"].sum(), delta=0.05)  # 逐省取 0.001 MW
         for r in provs.iter_rows(named=True):
             self.assertAlmostEqual(r["wri_clean_share"], r["clean_mw"] / r["total_mw"])
         check = REPORT["sources"]["wri_power"]["national_check_vs_nea_2019"]

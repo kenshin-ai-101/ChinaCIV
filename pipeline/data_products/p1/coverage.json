@@ -34,7 +34,7 @@
   "parquet_sha256": {
     "hex_lenses": "7c864d43afcc5a330051f93384964afad2358031a11c9d745afa560ccee84fa7",
     "power_plants": "323f92d5779e525bb54c5442f86be785abffbc8a596b082b2dbdeb6e0065e6e3",
-    "power_provinces": "38988126445dbaf9093a5a0d2daa21aac72aee756f564937bb4e8707bbaedf0d",
+    "power_provinces": "55003123226cecb59ad0b6a42d2d396518d6a0149e64d25b34c47d08257dc898",
     "mines": "908b46bcc972d3b00670d58ee149317d3c3f4ccf62317168d717a6f70bdc6567",
     "mine_provinces": "539723ab494e58ed6833302d95d0711468f6d1378714d5510c6c8c9f65c6194e"
   },

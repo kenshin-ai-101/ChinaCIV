@@ -68,15 +68,17 @@ def plants_table(boundary) -> pl.DataFrame:
 
 
 def province_table(plants: pl.DataFrame) -> pl.DataFrame:
-    """逐省 WRI 登记装机（MW）与清洁能源占比：P2 对照基线，不作视角发布。"""
-    wide = (plants.filter(pl.col("prov_adcode").is_not_null())
-            .group_by("prov_adcode", "primary_fuel").agg(pl.col("capacity_mw").sum())
+    """逐省 WRI 登记装机（MW）与清洁能源占比：P2 对照基线，不作视角发布。
+    浮点求和顺序会改变末位：先按电厂编号排序、按序分组，再取 0.001 MW，保证两次构建字节一致。"""
+    wide = (plants.filter(pl.col("prov_adcode").is_not_null()).sort("gppd_idnr")
+            .group_by("prov_adcode", "primary_fuel", maintain_order=True).agg(pl.col("capacity_mw").sum().round(3))
             .pivot(on="primary_fuel", index="prov_adcode", values="capacity_mw", sort_columns=True)
             .fill_null(0.0))
     fuels = [c for c in wide.columns if c != "prov_adcode"]
     clean = [c for c in fuels if c in CLEAN_FUELS]
     counts = plants.filter(pl.col("prov_adcode").is_not_null()).group_by("prov_adcode").agg(pl.len().alias("plants"))
-    return (wide.with_columns(pl.sum_horizontal(fuels).alias("total_mw"), pl.sum_horizontal(clean).alias("clean_mw"))
+    return (wide.with_columns(pl.sum_horizontal(fuels).round(3).alias("total_mw"),
+                              pl.sum_horizontal(clean).round(3).alias("clean_mw"))
             .with_columns((pl.col("clean_mw") / pl.col("total_mw")).alias("wri_clean_share"))
             .join(counts, on="prov_adcode").sort("prov_adcode"))
 
@@ -97,7 +99,8 @@ def nea_2019(manifest: dict) -> dict[str, float]:
 def national_check(plants: pl.DataFrame, manifest: dict) -> dict:
     """大陆 WRI 登记装机对国家能源局 2019 年全口径的分类型覆盖率。WRI 的 CHN 含港澳电厂，按归省结果剔除。"""
     mainland = plants.filter(is_mainland())
-    by_fuel = dict(mainland.group_by("primary_fuel").agg(pl.col("capacity_mw").sum()).iter_rows())
+    by_fuel = dict(mainland.sort("gppd_idnr").group_by("primary_fuel", maintain_order=True)
+                   .agg(pl.col("capacity_mw").sum().round(3)).iter_rows())
     nea = nea_2019(manifest)
     rows = {label: {"wri_mw": round(sum(by_fuel.get(f, 0.0) for f in fuels), 1), "nea_2019_mw": nea[label]}
             for label, fuels in NEA_GROUPS.items()}
