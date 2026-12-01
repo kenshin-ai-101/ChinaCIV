@@ -18,6 +18,8 @@ src/chinaciv_etl/p1/climate.py: WorldClim 2.1 BIO1/BIO12 中国窗口 int16 种�
 src/chinaciv_etl/p1/pm25.py: ACAG V6.GL.02.04 2023 年 PM2.5，原件即种子，格心窗口均值
 src/chinaciv_etl/p1/seismic.py: USGS 目录五段原始响应 gzip 入库 → events 种子；格心 50 km 内 M≥4.5 次数
 src/chinaciv_etl/p1/typhoon.py: IBTrACS 西北太平洋 CMA 分量种子；热带风暴及以上路径加密后，格心 200 km 内不同台风数
+src/chinaciv_etl/p1/power.py: WRI 电厂中国与台湾记录种子、归省、逐省登记装机与清洁占比（P2 基线，不发布）、对国家能源局 2019 分类型核对
+src/chinaciv_etl/p1/mines.py: MRDS 中国与台湾记录种子、归省、12 个资源组与逐省计数（P4 省资源徽章底座）
 src/chinaciv_etl/p1/publish.py: P1 产物到前端的唯一出口，只遍历 seed_p1.SEEDERS：各来源自带 LENS_SPECS（口径与色带域）、CATEGORY/USED_FOR、可选 frontend_layer；格网摘要或产物哈希不符即不发布
 src/chinaciv_etl/grid/hex_grid.py: China Albers 25 km 六边形格网；其源码参与 grid_input_digest，改动会使全部格网缓存与 M2 产物失效
 src/chinaciv_etl/spatial/geo_layers.py: 高程、覆被、WorldPop、WorldClim 采样（window_means 为格心窗口均值唯一实现）与矢量美术层

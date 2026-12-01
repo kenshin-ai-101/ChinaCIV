@@ -1,0 +1,29 @@
+{
+  "title": "WRI 全球电厂数据库 v1.3.0（中国与台湾记录）",
+  "publisher": "World Resources Institute（Byers et al., 2021）",
+  "homepage": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+  "license": "CC BY 4.0",
+  "retrieved_utc": "2026-12-01T01:02:16Z",
+  "vintage": "v1.3.0（2021 年最后更新，此后不再维护）；固定在 GitHub 提交 7a91cfb",
+  "notes": "原件 12 MB 不入库；种子 plants.csv 只留 country 为 CHN、TWN 的行。全国核对用国家能源局 2019 年全国电力工业统计数据（原网页入库）。",
+  "originals": {
+    "gppd_csv": {
+      "url": "https://raw.githubusercontent.com/wri/global-power-plant-database/7a91cfbb2a4e272597acbc00506d61fc1ec73b3d/output_database/global_power_plant_database.csv",
+      "rel_path": "wri/global_power_plant_database.csv",
+      "sha256": "4b1f93e0fd93664f18684d9b05d0a52ed9658c6a8cf0d21ff2520791379ba7fc",
+      "bytes": 11973385
+    }
+  },
+  "national_control": {
+    "url": "http://www.nea.gov.cn/2020-01/20/c_138720881.htm",
+    "rel_path": "nea/nea_2019_power_statistics.htm",
+    "sha256": "128176b2b65bc3a2741f6fbea490d9f0a76ba8a63753a91e7bdeadfad24ba606",
+    "publisher": "国家能源局",
+    "title": "国家能源局发布2019年全国电力工业统计数据（2020-01-20）",
+    "file": "nea_2019_power_statistics.htm"
+  },
+  "seed_files": {
+    "nea_2019_power_statistics.htm": "128176b2b65bc3a2741f6fbea490d9f0a76ba8a63753a91e7bdeadfad24ba606",
+    "plants.csv": "0d35ee117bb378a388614c4542f34b716f7da8417b5e69a26b273b318d0db06b"
+  }
+}
