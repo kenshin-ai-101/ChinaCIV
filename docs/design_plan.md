@@ -148,20 +148,20 @@
 | | `home_price` | 住宅均价 | Median Home Price | `log [¥4K, ¥55K]` /m² | 市 | `city_housing`（市级） |
 | | `affordability` | 房价收入比 | Price-to-Income Ratio | `linear [4×, 22×]` | 市 | `city_housing`（市级） |
 | **科教与基建** | `college_pct` | 大专及以上学历 | College+ Share | `linear [6%, 35%]` | 县 | `census7_county` |
-| | `hsr_access` | 高铁通达时效 | HSR Station Access | `linear [10, 180]` 分钟（越低越优） | 格 | `osm_hsr` |
+| | `hsr_access` | 最近高铁站距离（P1 改口径：直线距离，非通行时间） | Distance to HSR Station | `log [5, 1000]` km（越低越优） | 格 | `osm_rail` |
 | | `rd_intensity` | R&D 研发投入强度 | R&D % of GDP | `linear [0.6%, 5.5%]` | 省/市 | `most_rd`（**省级/市级**） |
 | **文化与方言** | `dialect` | **汉语方言与民族语系** | **Chinese Dialects & Languages** | 分类着色（12 大方言/语系） | 县 | `china_dialects` |
 | | `heritage_density` | 文脉密度（国保与遗产） | Heritage Density | `log [0.5, 25]` 处/万km² | 县/市 | `ncha_heritage` |
 | | `urbanization` | 常住人口城镇化率 | Urbanization Rate | `linear [30%, 95%]` | 县 | `census7_county` |
-| **气候与环境** | `precip` | 年均降水量（秦岭淮河线） | Annual Precipitation | `linear [100, 1900]` mm | 格 | `worldclim_era5` |
-| | `temp_mean` | 年均气温 | Mean Temperature | `linear [-2°C, +24°C]` | 格 | `worldclim_era5` |
-| | `pm25` | 年均 PM2.5 空气质量 | Annual PM2.5 | `linear [10, 55]` µg/m³（越低越优） | 格 | `acag_pm25` |
+| **气候与环境** | `precip` | 年均降水量（秦岭淮河线） | Annual Precipitation | `linear [100, 1900]` mm | 格 | `worldclim`（1970—2000 常年值） |
+| | `temp_mean` | 年均气温 | Mean Temperature | `linear [-8°C, +26°C]` | 格 | `worldclim`（1970—2000 常年值） |
+| | `pm25` | 年均 PM2.5 空气质量 | Annual PM2.5 | `linear [10, 60]` µg/m³（越低越优，2023） | 格 | `acag_pm25` |
 | **地表覆被** | `forest` | 森林覆盖率 | Forest Cover | `linear [0%, 85%]` | 格 | `whu_clcd` |
 | | `cropland` | 耕地覆盖率 | Cropland Share | `linear [0%, 85%]` | 格 | `whu_clcd` |
 | | `builtup` | 城镇建设用地 | Built-Up Intensity | `linear [0%, 30%]` | 格 | `whu_clcd` |
-| **灾害与重器** | `seismic_risk` | 百年地震频次与烈度 | Seismic Activity (1920+) | `log [1, 40]` 次（M≥4.5 邻域） | 格 | `usgs_eq` |
-| | `typhoon_freq` | 百年台风影响频次 | Typhoon Exposure (1950+) | `linear [0, 45]` 次 | 格 | `ibtracs_typhoon` |
-| | `clean_energy_share` | 省域清洁能源装机占比 | Clean Power Share | `linear [15%, 95%]` | 省 | `wri_gem_power`（**省级**） |
+| **灾害与重器** | `seismic_risk` | 地震频次（P1：仅频次，不含烈度） | Earthquakes M4.5+ (1920–2025) | `log [1, 50]` 次（M≥4.5，格心 50 km 内） | 格 | `usgs_eq` |
+| | `typhoon_freq` | 台风影响频次 | Typhoon Exposure (1950–2025) | `linear [0, 2]` 个/年（CMA 热带风暴及以上，格心 200 km 内） | 格 | `ibtracs` |
+| | `clean_energy_share` | 省域清洁能源装机占比（P1 未发布：WRI 风光漏登，P2 改用官方分省装机） | Clean Power Share | `linear [15%, 95%]` | 省 | 国家能源局/各省统计（**省级**，P2） |
 
 ---
 
