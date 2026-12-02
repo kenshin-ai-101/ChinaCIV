@@ -56,6 +56,7 @@ interface LensDockProps {
 const LAYER_ITEMS: { key: keyof LayerToggles; label: string; labelEn: string; desc: string; descEn: string }[] = [
   { key: 'borders', label: '34 省传统色省界与省名', labelEn: '34 Province Borders & Labels', desc: '12 色中国传统矿物色省界内带与宋体省名', descEn: '12 mineral-color province ribbons & serif labels' },
   { key: 'banners', label: '城市横幅', labelEn: 'City Banners', desc: '北京帝都金框、直辖市与地级市人口横幅', descEn: 'Beijing capital & prefecture city banners' },
+  { key: 'wonders', label: '60 座中华奇观图章', labelEn: '60 Chinese Wonders', desc: '20 自然 · 15 人文 · 15 顶尖高校 · 10 超级工程定制纹样', descEn: '20 Natural · 15 Cultural · 15 Universities · 10 Mega-Projects' },
   { key: 'rivers', label: '江河湖泊与大运河', labelEn: 'Rivers, Lakes & Grand Canal', desc: '长江、黄河、珠江、黑龙江、雅鲁藏布江及京杭大运河', descEn: 'Major China rivers, lakes & Grand Canal' },
   { key: 'scsInset', label: '南海插图框与地名', labelEn: 'South China Sea Inset', desc: '右下角标准南海诸岛插图、九段线与三沙市', descEn: 'Bottom-right brass inset with Nine-Dash Line' },
   { key: 'huLine', label: '胡焕庸线（黑河—腾冲）', labelEn: 'Hu Huanyong Line', desc: '经典中国人口地理分界参考线', descEn: 'Heihe–Tengchong demographic divide' },
@@ -182,7 +183,7 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, layersData })
       : mode === 'state'
         ? 'right-[454px] max-w-[calc(100vw-702px)]'
         : mode === 'city'
-          ? 'right-[414px] max-w-[calc(100vw-662px)]'
+          ? 'right-[434px] max-w-[calc(100vw-682px)]'
           : mode === 'advisor' || mode === 'explorer'
             ? 'right-3 max-w-[calc(100vw-500px)]'
             : 'right-3 max-w-[calc(100vw-256px)]';
@@ -194,7 +195,7 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, layersData })
         <div className="atlas-panel-brass pointer-events-auto self-start w-[min(460px,calc(100vw-24px))] rounded-xl p-3">
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-hairline)]">
             <span className="font-display text-xs font-bold" style={{ color: 'var(--brass-bright)' }}>
-              {L('舆图图层开关（13 项）', 'Map Layers (13)')}
+              {L('舆图图层开关（14 项）', 'Map Layers (14)')}
             </span>
             <button onClick={() => setMapMenuOpen(false)} className="opacity-65 hover:opacity-100 cursor-pointer">
               <X className="w-3.5 h-3.5" />
@@ -209,6 +210,7 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, layersData })
               if (it.key === 'ports') return Boolean(layersData?.ports);
               if (it.key === 'hsrLines') return Boolean(layersData?.hsr_lines?.length);
               if (it.key === 'resourceBadges') return Boolean(layersData?.prov_resources?.length);
+              if (it.key === 'wonders') return Boolean(layersData?.wonders?.items?.length);
               return true;
             }).map((it) => (
               <label key={it.key} className="flex items-start gap-2 p-1.5 rounded-lg hover:bg-[var(--surface-paper-hover)] cursor-pointer">

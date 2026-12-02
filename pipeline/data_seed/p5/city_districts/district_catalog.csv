@@ -1,0 +1,11 @@
+id,name_zh,name_en,color,rule_zh,rule_en
+capital,古都政务,Capital & Civic,#D9A441,首都、省会/直辖市/特区或中国历史古都,"National/provincial capital, SAR or historical capital"
+tech,科创硅谷,Science & Tech,#4E89D8,综合性国家科学中心、驻地顶尖高校奇观或国家高新科创重镇,"National science center, Top-15 university or tech hub"
+mfg,精密智造,Advanced Mfg,#D17B47,工信部国家级先进制造业集群核心承载城市,MIIT National Advanced Manufacturing Cluster core city
+finance,金融中心,Financial Hub,#C9A84C,证券/期货交易所所在地或区域性国际金融中心,Stock/futures exchange or regional financial center
+aviation,航空枢纽,Aviation Hub,#58B4E8,"CAAC 2025 机场年旅客吞吐量 ≥ 1,000 万人次或港澳台国际门户",CAAC 2025 airport pax ≥ 10M or HK/MO/TW gateway
+seaport,深水海港,Deep Seaport,#3A7FD5,交通运输部 2025 沿海主要港口或香港/高雄国际深水港,MOT 2025 principal coastal port or HK/Kaohsiung port
+logistics,商贸物流,Rail & River Hub,#2BB8A0,MOT 2025 亿吨级内河港、OSM ≥ 12 座高铁站或国家陆港枢纽,"MOT 2025 major inland port, ≥12 HSR stations or national logistics hub"
+energy,能源矿都,Energy & Minerals,#E07A5F,WRI 入图装机 ≥ 6 GW 或国家大型煤炭/油气/水电/稀土基地,WRI mapped power ≥ 6 GW or major national energy/mineral base
+tourism,文旅名城,Culture & Tourism,#4EA874,境内存有自然/人文中华奇观或国家历史文化/世界遗产旅游名城,Hosts a Natural/Cultural Wonder or premier heritage tourism city
+aerospace,航天重器,Aerospace & Science,#9B7CE2,当代超级工程奇观、公开民用航天发射/制造基地或大科学装置重镇,"Mega-Project Wonder, public civil aerospace or big-science hub"

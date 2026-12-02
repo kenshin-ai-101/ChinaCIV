@@ -332,13 +332,14 @@ sources:
     category: economy
     fetch_mode: seed_verified
     granularity: city
-    title: "工信部国家级先进制造业集群 + A 股上市公司总部分布 + 专精特新小巨人地市汇总"
-    title_en: "MIIT Advanced Manufacturing Clusters & A-Share Listed HQ Distribution"
-    publisher: "工业和信息化部 / 沪深北证券交易所公开名录"
+    title: "工信部国家级先进制造业集群与 10 类城市特色城区公开认定底座"
+    title_en: "MIIT Advanced Manufacturing Clusters & 10-Class City District Designations"
+    publisher: "工业和信息化部 / 交易所公开名录 / CAAC 2025 / 交通运输部 2025 / WRI / OSM"
     homepage: "https://www.miit.gov.cn/"
-    vintage: "2024"
+    vintage: "2024—2025"
     license: "公开名录统计"
-    used_for: "驱动 337 城特色城区（Districts）自动落格与城市产业画像"
+    seed: "data_seed/p5/city_districts/"
+    used_for: "驱动 345 城 10 类特色城区（Districts）透明落格与《城市指挥视图》产业画像（P5）"
 
   - id: most_rd
     category: knowledge
@@ -358,49 +359,53 @@ sources:
     category: wonders
     fetch_mode: seed_verified
     granularity: point
-    title: "教育部 147 所「双一流」高校名录、坐标与年度经费决算汇总"
-    title_en: "MOE Double First-Class Universities & Annual Research Budgets"
+    title: "教育部「双一流」高校与香港大学 15 座顶尖学术奇观名录"
+    title_en: "MOE Double First-Class Universities & HKU Top-15 Academic Wonders"
     publisher: "中华人民共和国教育部 / 各高校信息公开网"
     homepage: "http://www.moe.gov.cn/"
-    vintage: "2024–2025"
+    vintage: "2024—2025"
     license: "政府与高校公开信息"
-    used_for: "15 座顶尖学术奇观评选规则与底座、科教顾问与城市学院城区"
+    seed: "data_seed/p5/china_wonders/"
+    used_for: "15 座顶尖学术奇观（每城≤2 座）、科教顾问与城市科创城区（P5）"
 
   - id: ncha_heritage
     category: wonders
     fetch_mode: seed_verified
-    granularity: county
-    title: "UNESCO 中国世界遗产（59 处）+ 全国重点文物保护单位 + 国家历史文化名城 + 5A 景区名录"
-    title_en: "UNESCO China World Heritage, National Key Heritage Sites & 5A Scenic Spots"
-    publisher: "国家文物局 / 文化和旅游部 / UNESCO"
+    granularity: point
+    title: "UNESCO 中国世界遗产 + 首批国家公园 + 历史古都关隘 35 座自然与人文奇观"
+    title_en: "UNESCO China World Heritage, National Parks & Historic Passes (35 Wonders)"
+    publisher: "国家文物局 / 国家林草局 / UNESCO"
     homepage: "http://www.ncha.gov.cn/"
-    vintage: "2024"
+    vintage: "2025"
     license: "政府公开名录 / UNESCO Open Data"
-    used_for: "第六产出「文脉」、文脉密度视角、20 自然与 15 人文中华奇观、文化顾问"
+    seed: "data_seed/p5/china_wonders/"
+    used_for: "20 自然奇观与 15 人文遗产/关隘奇观、文化顾问与地图定制纹样图章（P5）"
 
   - id: national_parks_china
     category: wonders
     fetch_mode: seed_verified
-    granularity: hex
-    title: "中国首批国家公园保护边界（三江源、大熊猫、东北虎豹、海南热带雨林、武夷山）"
-    title_en: "China National Parks Protected Footprints"
+    granularity: point
+    title: "中国首批国家公园重点地标（三江源、武夷山、海南热带雨林等）"
+    title_en: "China First-Batch National Parks Landmarks"
     publisher: "国家林业和草原局（国家公园管理局）"
     homepage: "http://www.forestry.gov.cn/"
-    vintage: "2024"
-    license: "政府公开生态保护区范围"
-    used_for: "绿色虚点国家公园外轮廓图层（与自然奇观联动，视角模式自动隐藏）"
+    vintage: "2025"
+    license: "政府公开生态保护区名录"
+    seed: "data_seed/p5/china_wonders/"
+    used_for: "纳入 20 座自然奇观名录并在地图与文化顾问呈现（P5）"
 
   - id: mega_projects_heritage_frontiers
     category: mega_projects
     fetch_mode: seed_verified
     granularity: point
-    title: "中国公开航天发射中心、国家大科学装置、超级工程与历代古都/长城九边历史关隘"
-    title_en: "Public Space Launch Centers, Big Science Facilities, Mega-Projects & Historical Capitals/Great Wall Passes"
+    title: "中国公开民用航天发射中心、国家大科学装置、超级工程与历代古都/长城关隘"
+    title_en: "Public Space Launch Centers, Big Science Facilities, Mega-Projects & Historic Capitals"
     publisher: "中国国家航天局（CNSA）/ 中国科学院 / 国家文物局公开资料"
     homepage: "https://www.cnsa.gov.cn/"
-    vintage: "2024"
+    vintage: "2025"
     license: "公开科普与文保资料"
-    used_for: "10 座当代超级工程/航天奇观、「重器与边关」第 9 位顾问（100% 合规替代美国军事图层）"
+    seed: "data_seed/p5/china_wonders/"
+    used_for: "10 座当代超级工程/民用航天奇观与「重器与边关」第 9 位顾问（100% 合规替代军事图层，P5）"
     compliance_note: "仅收录公开航天发射中心、民用科学装置、民用超级工程与古代文保关隘遗址"
 
   # ==================== 6. 方言、气候、空气质量与自然灾害 (4 项) ====================

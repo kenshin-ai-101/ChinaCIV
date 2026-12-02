@@ -1,0 +1,46 @@
+{
+  "grid_input_digest": "fbeb51b4f765468b5216165f7db8e9663638e9215c9e1a7650963661ab5b7e09",
+  "seed_files": {
+    "china_wonders": {
+      "wonders_60.csv": "f48c5252d55999601ccd492658e74bb69c788a8e489c88a083b5aab6ac76c2e5"
+    },
+    "city_districts": {
+      "city_public_designations.csv": "52b74cdc27b34e8ed0b5601d4272bd0a8fb74d8dfa369a1b559f2aa4289a5c95",
+      "district_catalog.csv": "fb37a3c36d87d165d52696dbf2968ef285d653e06a5153e7f736912cee873f6f"
+    }
+  },
+  "parquet_sha256": {
+    "wonders": "d1976a109eaa892089d11674176f2c6d7b74cec9c98dc83fa3453179376f10c7",
+    "district_catalog": "ee7a20f06edeb3344d773509d0489d25cab756d7672ad2435d165ba9c2cbe2c3",
+    "city_designations": "48c9ade396a181e0799d981daabf39e74180970a52127f81263df9f137ddb4e4"
+  },
+  "sources": {
+    "china_wonders": {
+      "wonders": 60,
+      "by_category": {
+        "cultural": 15,
+        "megaproject": 10,
+        "natural": 20,
+        "university": 15
+      },
+      "unassigned_province": 0,
+      "provinces_covered": 28
+    },
+    "city_districts": {
+      "district_types": 10,
+      "public_designations": 124,
+      "designated_cities": 72,
+      "by_district": {
+        "aerospace": 14,
+        "aviation": 3,
+        "energy": 13,
+        "finance": 16,
+        "logistics": 6,
+        "mfg": 39,
+        "seaport": 2,
+        "tech": 21,
+        "tourism": 10
+      }
+    }
+  }
+}

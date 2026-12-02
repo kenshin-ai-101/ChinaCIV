@@ -4,9 +4,9 @@ End-to-end Milestone 1 ETL builder for Terra Sinica (坤舆九州志) -> compact
 [INPUT]: 依赖 data_raw 的 M1 原件（DataV 边界、ETOPO、EarthEnv、WorldPop、HydroSHEDS），依赖 grid/hex_grid 的格网缓存，
          依赖 pop_growth.published_hex_rates 的 M2 增速、p1.publish.published_p1 的 P1 视角与电厂图层、
          p1.publish.published + seed_p2.SEEDERS 的 P2 省级与地市级视角（含 LENS_EXTRA 口径注记）、
-         p3_export 的省/市/县汇总与六大产出导出
+         p3_export 的省/市/县汇总、build_p4.published_p4 的 P4 交通点位与大动脉、build_p5.published_p5 的 P5 60 座奇观与 10 类城区
 [OUTPUT]: web/public/data 下 meta、world_hex、states、cities、layers、counties 六份 JSON；对外提供 PIPELINE_ROOT/RAW_DIR/WORK_DIR/WEB_DATA_DIR
-[POS]: 全部前端产物的唯一发布入口。M2、P1、P2 产物须先由 build_census7、build_p1、build_p2 生成，且格网摘要一致才会追加
+[POS]: 全部前端产物的唯一发布入口。M2、P1、P2、P4、P5 产物须先由各自 build_* 生成，且格网摘要一致才会追加
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 """
 from __future__ import annotations
@@ -459,6 +459,20 @@ def run_build():
         art_layers.update(p4_layers)
         phase_sources.extend(p4_sources)
 
+    from .build_p5 import published_p5
+    p5_pub = published_p5(
+        PIPELINE_ROOT / "data_products/p5",
+        PIPELINE_ROOT / "data_products/p4",
+        grid_meta["input_digest"],
+        grid_meta["insets"],
+        cities,
+    )
+    p5_nation = None
+    if p5_pub is not None:
+        p5_layers, p5_sources, p5_nation = p5_pub
+        art_layers.update(p5_layers)
+        phase_sources.extend(p5_sources)
+
     # 5. Compute national summaries for BOTH statistical scopes (Mainland 31 vs All 34 incl. HK/MO/TW)
     def agg_scope(items: list[dict]) -> dict:
         pop_s = sum(s["pop"] for s in items)
@@ -487,6 +501,8 @@ def run_build():
     enrich_nation_summary(nation_summary, states_out, counties_payload, p3_shared)
     if p4_nation is not None:
         nation_summary["p4"] = p4_nation
+    if p5_nation is not None:
+        nation_summary["p5"] = p5_nation
 
     # 6. Export compact frontend JSON bundles
     # world_hex.json (compact columnar arrays matching HexRenderer & hexTopology!)
@@ -526,7 +542,7 @@ def run_build():
     }
 
     meta_json = {
-        "milestone": "M1",
+        "milestone": "P5",
         "bounds_km": grid_meta["bounds_km"],
         "insets": grid_meta["insets"],
         "island_anchors": grid_meta["island_anchors"],

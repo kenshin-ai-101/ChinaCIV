@@ -7,6 +7,8 @@
 import React, { useMemo, useState } from 'react';
 import { useAppStore } from '../../../store/useAppStore';
 import { useL } from '../../../i18n';
+import { WONDER_CATEGORY_COLORS } from '../../../engine/overlay/p5Wonders';
+import type { WonderCategory } from '../../../types/world';
 import {
   BrushScatter,
   CalloutNote,
@@ -254,12 +256,16 @@ export const PeopleView: React.FC<AdvisorViewProps> = ({ meta, states, counties,
 };
 
 /** 6. 科教与创新顾问 (Knowledge & Science) */
-export const KnowledgeView: React.FC<AdvisorViewProps> = ({ meta, states, stateHexMap, statScope }) => {
+export const KnowledgeView: React.FC<AdvisorViewProps> = ({ meta, states, layers, stateHexMap, statScope, onFlyTo }) => {
   const { locale, isEn, L } = useL();
-  const { setBrushed, openState, setLens, activeLensId } = useAppStore();
+  const { setBrushed, openState, openCity, setLens, activeLensId, setLayer, setHoveredWonder } = useAppStore();
 
   const agg = statScope === 'mainland_31' ? meta.nation.mainland_31 : meta.nation.all_34;
   const valid = useMemo(() => states.filter((s) => s.rd_intensity != null && s.college_pct != null), [states]);
+  const uniWonders = useMemo(
+    () => (layers?.wonders?.items ?? []).filter((w) => w.category === 'university'),
+    [layers],
+  );
 
   const eduTotals = useMemo(() => {
     let college = 0, bachelor = 0, master = 0, doctor = 0;
@@ -356,11 +362,49 @@ export const KnowledgeView: React.FC<AdvisorViewProps> = ({ meta, states, stateH
         onClick={(r) => openState(r.id)}
       />
 
+      {uniWonders.length > 0 && (
+        <>
+          <SectionTitle
+            title={L(`Top ${uniWonders.length} 顶尖研究型高校奇观（每城 ≤ 2 座）`, `Top ${uniWonders.length} Research University Wonders`)}
+            right={
+              <button
+                type="button"
+                onClick={() => setLayer('wonders', true)}
+                className="text-[10px] px-2 py-0.5 rounded border border-[var(--brass)]/60 bg-[var(--brass-soft)] cursor-pointer"
+              >
+                {L('点亮奇观', 'Show Wonders')}
+              </button>
+            }
+          />
+          <div className="grid grid-cols-2 gap-1.5">
+            {uniWonders.map((u) => (
+              <button
+                key={u.id}
+                type="button"
+                onMouseEnter={() => setHoveredWonder(u.id)}
+                onMouseLeave={() => setHoveredWonder(null)}
+                onClick={() => {
+                  setLayer('wonders', true);
+                  onFlyTo(u.x, u.y, 1.5);
+                  if (u.city_id) openCity(u.city_id);
+                }}
+                className="text-left p-2 rounded-lg border border-[var(--border-hairline)] hover:border-[var(--brass)] bg-[var(--surface-paper-subtle)]/65 transition cursor-pointer"
+              >
+                <div className="text-[11px] font-bold truncate" style={{ color: '#6AA3EF' }}>
+                  {isEn ? u.name_en : u.name_zh}
+                </div>
+                <div className="text-[9.5px] opacity-70 truncate mt-0.5">{isEn ? u.place_en : u.place_zh}</div>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
       <SourcesFooter
         sources={meta.sources}
-        sourceIds={['nbs_provincial_2025', 'nbs_census7_structure']}
+        sourceIds={['nbs_provincial_2025', 'nbs_census7_structure', 'china_wonders']}
         notes={[
-          L('R&D 经费与强度取国家统计局《2025 年全国科技经费投入统计公报》附表 2；全国大学及以上人口基准取 2025 年 1% 抽样公报，高等教育 4 级分层取七普年鉴表 1-6。147 所双一流高校点位将于 P5 接入。', 'R&D from 2025 NBS Communique; national college+ benchmark from 2025 1% Sample Survey, 4-tier degrees from 2020 Census Table 1-6. 147 Double First-Class university points arrive in P5.'),
+          L('R&D 经费与强度取国家统计局《2025 年全国科技经费投入统计公报》附表 2；全国大学及以上人口基准取 2025 年 1% 抽样公报，高等教育 4 级分层取七普年鉴表 1-6；15 座顶尖高校奇观按教育部双一流名录与全口径 34 省（含香港大学）公开收录。', 'R&D from 2025 NBS Communique; national college+ benchmark from 2025 1% Sample Survey, 4-tier degrees from 2020 Census Table 1-6; 15 University Wonders from MOE Double First-Class + HKU.'),
         ]}
       />
     </div>
@@ -478,9 +522,9 @@ export const LandView: React.FC<AdvisorViewProps> = ({ meta, world, states, stat
 };
 
 /** 8. 重器与古都顾问 (Mega-Projects & Historical Capitals — 100% 合规替代军事顾问) */
-export const MegaView: React.FC<AdvisorViewProps> = ({ meta, cities, onFlyTo }) => {
+export const MegaView: React.FC<AdvisorViewProps> = ({ meta, cities, layers, onFlyTo }) => {
   const { locale, isEn, L } = useL();
-  const { setBrushed, openCity, setLayer } = useAppStore();
+  const { setBrushed, openCity, setLayer, setHoveredWonder } = useAppStore();
 
   const topPlants = meta.nation.top_power_plants ?? [];
   const capitals = useMemo(() => cities.filter((c) => c.is_historical_capital || c.is_capital), [cities]);
@@ -488,23 +532,65 @@ export const MegaView: React.FC<AdvisorViewProps> = ({ meta, cities, onFlyTo }) 
     () => topPlants.filter((p) => p.fuel === 'Hydro' || p.fuel === 'Nuclear'),
     [topPlants],
   );
+  const megaWonders = useMemo(
+    () => (layers?.wonders?.items ?? []).filter((w) => w.category === 'megaproject'),
+    [layers],
+  );
 
   return (
     <div className="space-y-4">
       <CalloutNote>
         {L(
-          '合规声明：本顾问以公开民用大国重器、超级水电/核电工程与八大历代古都轴线替代军事板块，100% 公开合规，严禁采集任何涉密军事信息。',
-          'Compliance Note: Replaces military views with 100% public civil mega-projects (hydro/nuclear stations) and China’s 8 historical capitals.',
+          '合规声明：本顾问以 10 座当代民用超级工程与公开航天发射场、30 座超级电站及八大历代古都轴线替代军事板块，100% 公开合规，严禁采集任何涉密军事信息。',
+          'Compliance Note: Replaces military views with 100% public civil mega-projects, open spaceports, top hydro/nuclear stations & China’s 8 historical capitals.',
         )}
       </CalloutNote>
 
       <KpiTiles
         items={[
-          { label: L('历代古都锚点', 'Historical Capitals'), value: `${capitals.length} ${L('城', 'cities')}`, sub: L('京/安/宁/洛/杭/汴/邺/郑', 'Beijing, Xi’an, Nanjing...'), color: '#D9A73E' },
+          { label: L('当代超级工程', 'Civil Mega-Projects'), value: `${megaWonders.length} ${L('座', 'sites')}`, sub: L('航天/大科学/跨海/水电', 'Space/FAST/Bridges/Dams'), color: '#DFA83C' },
+          { label: L('历代古都锚点', 'Historical Capitals'), value: `${capitals.length} ${L('城', 'cities')}`, sub: L('京/安/宁/洛/杭/汴/邺/郑', 'Beijing, Xi’an, Nanjing...'), color: '#C96144' },
           { label: L('Top 30 巨型电站', 'Top 30 Mega-Plants'), value: fmtMw(topPlants.reduce((a, b) => a + b.mw, 0)), sub: `${L('含水电/核电', 'Hydro/Nuc')} ${hydroNuclear.length}${L('座', '')}`, color: '#2F7896' },
-          { label: L('头号超级电站', 'Largest Station'), value: topPlants[0] ? fmtMw(topPlants[0].mw) : '–', sub: topPlants[0]?.name ?? '' },
         ]}
       />
+
+      {megaWonders.length > 0 && (
+        <>
+          <SectionTitle
+            title={L('10 座当代大国重器与民用航天（悬停点亮图章）', '10 Contemporary Civil Mega-Projects & Spaceports')}
+            right={
+              <button
+                type="button"
+                onClick={() => setLayer('wonders', true)}
+                className="text-[10px] px-2 py-0.5 rounded border border-[var(--brass)]/60 bg-[var(--brass-soft)] cursor-pointer"
+              >
+                {L('点亮图章', 'Show Layer')}
+              </button>
+            }
+          />
+          <div className="space-y-1.5">
+            {megaWonders.map((w) => (
+              <button
+                key={w.id}
+                type="button"
+                onMouseEnter={() => setHoveredWonder(w.id)}
+                onMouseLeave={() => setHoveredWonder(null)}
+                onClick={() => {
+                  setLayer('wonders', true);
+                  onFlyTo(w.x, w.y, 1.5);
+                }}
+                className="w-full text-left p-2 rounded-lg border border-[var(--border-hairline)] hover:border-[var(--brass)] bg-[var(--surface-paper-subtle)]/70 transition cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2 text-[11.5px] font-bold">
+                  <span style={{ color: 'var(--brass-bright)' }}>✦ {isEn ? w.name_en : w.name_zh}</span>
+                  <span className="text-[10px] opacity-65 font-normal shrink-0">{isEn ? w.place_en : w.place_zh}</span>
+                </div>
+                <div className="text-[10px] font-mono-num opacity-85 mt-0.5">{isEn ? w.spec_en : w.spec_zh}</div>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
 
       <SectionTitle title={L('历代古都轴线（点击飞镜俯瞰城郭）', 'Historical Capitals Axis (Click to Fly)')} />
       <div className="grid grid-cols-2 gap-1.5">
@@ -563,20 +649,27 @@ export const MegaView: React.FC<AdvisorViewProps> = ({ meta, cities, onFlyTo }) 
 
       <SourcesFooter
         sources={meta.sources}
-        sourceIds={['wri_power']}
+        sourceIds={['china_wonders', 'wri_power']}
         notes={[
-          L('四大公开航天发射中心（酒泉/太原/西昌/文昌）、大科学装置（FAST/LHAASO）与长城九边关隘遗址将于 P5 奇观与重器批次统一入库。', 'Space launch centers (Jiuquan/Taiyuan/Xichang/Wenchang), big science facilities (FAST/LHAASO) & Great Wall passes arrive in P5.'),
+          L('10 座当代超级工程含公开民用载人航天发射场（酒泉/文昌）、世界最大射电望远镜 FAST、三峡/白鹤滩水电站、港珠澳大桥、深中通道、大兴机场、青藏铁路唐古拉山口与南水北调丹江口枢纽。', '10 civil mega-projects cover open spaceports (Jiuquan/Wenchang), FAST telescope, Three Gorges/Baihetan dams, HZMB, Shenzhong Link, Daxing Airport, Qinghai–Tibet Railway & Danjiangkou.'),
         ]}
       />
     </div>
   );
 };
 
-/** 9. 气候与防灾顾问 (Climate & Hazards) */
-export const CultureView: React.FC<AdvisorViewProps> = ({ meta, world, states, stateHexMap }) => {
+/** 9. 奇观、文化与防灾顾问 (Wonders, Culture & Hazards) */
+export const CultureView: React.FC<AdvisorViewProps> = ({ meta, world, states, layers, stateHexMap, onFlyTo }) => {
   const { isEn, L } = useL();
-  const { setBrushed, openState, setLens, activeLensId } = useAppStore();
-  const [tab, setTab] = useState<'pm25' | 'seismic' | 'typhoon'>('pm25');
+  const { setBrushed, openState, openCity, setLens, activeLensId, setLayer, setHoveredWonder } = useAppStore();
+  const [tab, setTab] = useState<'wonders' | 'pm25' | 'seismic' | 'typhoon'>('wonders');
+  const [wonderFilter, setWonderFilter] = useState<'all' | WonderCategory>('all');
+
+  const allWonders = useMemo(() => layers?.wonders?.items ?? [], [layers]);
+  const filteredWonders = useMemo(
+    () => (wonderFilter === 'all' ? allWonders : allWonders.filter((w) => w.category === wonderFilter)),
+    [allWonders, wonderFilter],
+  );
 
   const pm25Hist = useMemo(() => {
     const arr = world.lenses.pm25;
@@ -656,9 +749,9 @@ export const CultureView: React.FC<AdvisorViewProps> = ({ meta, world, states, s
     <div className="space-y-4">
       <KpiTiles
         items={[
+          { label: L('中华奇观总数', 'Chinese Wonders'), value: `${allWonders.length} ${L('座', '')}`, sub: L('20自 · 15文 · 15校 · 10重', '20 Nat·15 Cul·15 Uni·10 Mega'), color: '#DFA83C' },
           { label: L('超国标二级人口', 'Pop > 35 µg/m³'), value: `${(overGbPop * 100).toFixed(1)}%`, sub: L('ACAG 2023 PM2.5', 'ACAG 2023 PM2.5'), color: '#C2593A' },
-          { label: L('地震带最活跃省', 'Peak Seismicity'), value: seismicProv[0] ? (isEn ? seismicProv[0].label : seismicProv[0].label) : '–', sub: seismicProv[0]?.valueText, color: '#DB6D3A' },
-          { label: L('台风最频沿海省', 'Peak Typhoon'), value: typhoonProv[0]?.label ?? '–', sub: typhoonProv[0]?.valueText, color: '#45A2B8' },
+          { label: L('地震 / 台风极值', 'Seismic / Typhoon'), value: `${seismicProv[0]?.label ?? '–'} · ${typhoonProv[0]?.label ?? '–'}`, sub: L('USGS / CMA 实测', 'USGS / CMA'), color: '#45A2B8' },
         ]}
       />
 
@@ -675,13 +768,78 @@ export const CultureView: React.FC<AdvisorViewProps> = ({ meta, world, states, s
 
       <Segmented
         value={tab}
-        onChange={(v) => setTab(v as 'pm25' | 'seismic' | 'typhoon')}
+        onChange={(v) => setTab(v as 'wonders' | 'pm25' | 'seismic' | 'typhoon')}
         options={[
-          { value: 'pm25', label: L('PM2.5 空气质量', 'PM2.5 Air') },
-          { value: 'seismic', label: L('百年地震带', 'Seismicity') },
-          { value: 'typhoon', label: L('台风影响频次', 'Typhoons') },
+          { value: 'wonders', label: L(`60 座奇观`, '60 Wonders') },
+          { value: 'pm25', label: L('PM2.5', 'PM2.5') },
+          { value: 'seismic', label: L('地震带', 'Seismic') },
+          { value: 'typhoon', label: L('台风', 'Typhoons') },
         ]}
       />
+
+      {tab === 'wonders' && (
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between gap-1.5 flex-wrap">
+            <div className="flex flex-wrap gap-1">
+              {([
+                ['all', `全部 ${allWonders.length}`, `All ${allWonders.length}`, '#D9A73E'],
+                ['natural', '自然 20', 'Natural 20', WONDER_CATEGORY_COLORS.natural],
+                ['cultural', '人文 15', 'Cultural 15', WONDER_CATEGORY_COLORS.cultural],
+                ['university', '高校 15', 'Univ. 15', WONDER_CATEGORY_COLORS.university],
+                ['megaproject', '重器 10', 'Mega 10', WONDER_CATEGORY_COLORS.megaproject],
+              ] as const).map(([cat, zh, en, col]) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setWonderFilter(cat)}
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border transition cursor-pointer ${
+                    wonderFilter === cat ? 'text-white' : 'border-[var(--border-hairline)] opacity-75 hover:opacity-100'
+                  }`}
+                  style={wonderFilter === cat ? { background: col, borderColor: col } : undefined}
+                >
+                  {L(zh, en)}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setLayer('wonders', true)}
+              className="text-[10px] px-2 py-0.5 rounded border border-[var(--brass)]/60 bg-[var(--brass-soft)] cursor-pointer"
+            >
+              {L('地图显隐', 'Show')}
+            </button>
+          </div>
+
+          <div className="space-y-1.5 max-h-[420px] overflow-y-auto pr-0.5">
+            {filteredWonders.map((w) => (
+              <button
+                key={w.id}
+                type="button"
+                onMouseEnter={() => setHoveredWonder(w.id)}
+                onMouseLeave={() => setHoveredWonder(null)}
+                onClick={() => {
+                  setLayer('wonders', true);
+                  onFlyTo(w.x, w.y, 1.45);
+                  if (w.city_id) openCity(w.city_id);
+                }}
+                className="w-full text-left p-2.5 rounded-xl border border-[var(--border-hairline)] hover:border-[var(--brass)] bg-[var(--surface-paper-subtle)]/70 transition cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-[12px] font-bold flex items-center gap-1.5 truncate">
+                    <span className="inline-block w-2 h-2 rounded-full shrink-0" style={{ background: WONDER_CATEGORY_COLORS[w.category] }} />
+                    {isEn ? w.name_en : w.name_zh}
+                  </span>
+                  <span className="text-[10px] opacity-65 shrink-0">{isEn ? w.place_en : w.place_zh}</span>
+                </div>
+                <div className="text-[10px] font-semibold mt-0.5" style={{ color: 'var(--y-gold)' }}>
+                  {isEn ? w.designation_en : w.designation_zh}
+                </div>
+                <div className="text-[10px] opacity-80 mt-0.5 line-clamp-1">{isEn ? w.spec_en : w.spec_zh}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {tab === 'pm25' && (
         <>
@@ -735,9 +893,9 @@ export const CultureView: React.FC<AdvisorViewProps> = ({ meta, world, states, s
 
       <SourcesFooter
         sources={meta.sources}
-        sourceIds={['acag_pm25', 'usgs_eq', 'ibtracs']}
+        sourceIds={['china_wonders', 'acag_pm25', 'usgs_eq', 'ibtracs']}
         notes={[
-          L('PM2.5 含沙尘等自然源（塔里木盆地为全国最高）；地震仅计频次不含烈度；台风取 CMA 最佳路径 76 年季。60 座中华奇观与国保文脉将于 P5 接入。', 'PM2.5 includes natural dust; seismic shows M4.5+ counts; typhoons use CMA 1950–2025 tracks. 60 Wonders & heritage sites arrive in P5.'),
+          L('60 座中华奇观涵盖 20 自然遗产/国家公园、15 人文遗产/关隘、15 顶尖双一流高校（含香港大学）与 10 当代民用超级工程；PM2.5 含自然沙尘；地震计 USGS 百年 M≥4.5 频次；台风取 CMA 76 年季最佳路径。', '60 Chinese Wonders (20 Natural, 15 Cultural, 15 Top Universities incl. HKU, 10 Civil Mega-Projects); PM2.5 includes natural dust; USGS M4.5+ seismic counts; CMA 1950–2025 typhoon tracks.'),
         ]}
       />
     </div>

@@ -21,8 +21,8 @@ import { TopBar } from './components/TopBar';
 import { LensDock } from './components/LensDock';
 import { MapTooltip } from './components/MapTooltip';
 import { Minimap } from './components/Minimap';
-import { DetailDrawer } from './components/DetailDrawer';
 import { AlmanacModal, HelpModal } from './components/AlmanacModal';
+import { CityCommandPanel } from './features/city/CityCommandPanel';
 import { StatePanel } from './features/city/StatePanel';
 import { AdvisorsPanel } from './features/advisors/AdvisorsPanel';
 import { CountyExplorerPanel } from './features/explorer/CountyExplorerPanel';
@@ -44,6 +44,7 @@ export default function App() {
     showdownB,
     hoveredHexId,
     hoveredCorridorId,
+    hoveredWonderId,
     brushedHexIds,
     advisorDimTerrain,
     almanacOpen,
@@ -60,6 +61,7 @@ export default function App() {
     closeSidePanel,
     setHoveredHex,
     setHoveredCorridor,
+    setHoveredWonder,
     setAlmanacOpen,
     setHelpOpen,
     setActiveTopMetric,
@@ -86,7 +88,7 @@ export default function App() {
   const cameraRef = useRef(new MapCamera());
   const rendererRef = useRef<HexRenderer | null>(null);
   const hexIndexRef = useRef<HexSpatialIndex | null>(null);
-  const hitStateRef = useRef<OverlayHits>({ banners: [], airports: [], ports: [], corridors: [], mines: [] });
+  const hitStateRef = useRef<OverlayHits>({ banners: [], wonders: [], airports: [], ports: [], corridors: [], mines: [] });
 
   const dragRef = useRef<{ active: boolean; sx: number; sy: number; moved: boolean }>({
     active: false,
@@ -283,7 +285,7 @@ export default function App() {
 
   useEffect(() => {
     requestDraw();
-  }, [layersData, toggles, theme, locale, activeLens, advisorDimTerrain, hoveredCorridorId, requestDraw]);
+  }, [layersData, toggles, theme, locale, activeLens, advisorDimTerrain, hoveredCorridorId, hoveredWonderId, requestDraw]);
 
   // Triple-canvas RAF loop
   useEffect(() => {
@@ -337,6 +339,7 @@ export default function App() {
             selectedState,
             hoveredHexId,
             hoveredCorridorId,
+            hoveredWonderId,
           });
         }
       }
@@ -347,7 +350,7 @@ export default function App() {
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [meta, world, cities, states, layersData, toggles, theme, locale, activeLens, selectedCity, selectedState, hoveredHexId, hoveredCorridorId, advisorDimTerrain]);
+  }, [meta, world, cities, states, layersData, toggles, theme, locale, activeLens, selectedCity, selectedState, hoveredHexId, hoveredCorridorId, hoveredWonderId, advisorDimTerrain]);
 
   // Keyboard pan, zoom, theme (T), lens cycle (L), Advisors (A), Explorer (E), Showdown (V), help (?), Esc
   useEffect(() => {
@@ -505,6 +508,8 @@ export default function App() {
     if (nextHex !== useAppStore.getState().hoveredHexId) setHoveredHex(nextHex);
     const nextCorr = picked?.kind === 'corridor' ? picked.corridor.id : null;
     if (nextCorr !== useAppStore.getState().hoveredCorridorId) setHoveredCorridor(nextCorr);
+    const nextWonder = picked?.kind === 'wonder' ? picked.wonder.id : null;
+    if (nextWonder !== useAppStore.getState().hoveredWonderId) setHoveredWonder(nextWonder);
   };
 
   const onPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -545,6 +550,10 @@ export default function App() {
       pendingTapRef.current = null;
       if (picked.kind === 'city') {
         openCity(picked.city.id);
+      } else if (picked.kind === 'wonder') {
+        flyTo(picked.wonder.x, picked.wonder.y, 1.35);
+        if (picked.wonder.city_id) openCity(picked.wonder.city_id);
+        else if (picked.wonder.prov_adcode) openState(picked.wonder.prov_adcode);
       } else if (picked.kind === 'airport' && picked.pt[8]) {
         openState(picked.pt[8]);
       } else if (picked.kind === 'port' && picked.pt[8]) {
@@ -611,6 +620,7 @@ export default function App() {
           setHoverInfo((h) => (h.picked ? { ...h, picked: null } : h));
           setHoveredHex(-1);
           setHoveredCorridor(null);
+          setHoveredWonder(null);
         }}
         onWheel={onWheel}
         className="fixed inset-0 w-full h-full touch-none cursor-grab active:cursor-grabbing"
@@ -663,12 +673,16 @@ export default function App() {
         <StatePanel state={selectedState} cities={cities} />
       )}
       {mode === 'city' && selectedCity && (
-        <DetailDrawer
+        <CityCommandPanel
           selectedCity={selectedCity}
+          cities={cities}
           world={world}
+          meta={meta}
+          layersData={layersData}
           stateByFips={stateByFips}
+          onSelectCity={openCity}
           onSelectState={openState}
-          onFlyClose={(x, y) => flyTo(x, y, 2.2)}
+          onFlyClose={(x, y, s) => flyTo(x, y, s ?? 2.2)}
           onClose={closeSidePanel}
         />
       )}

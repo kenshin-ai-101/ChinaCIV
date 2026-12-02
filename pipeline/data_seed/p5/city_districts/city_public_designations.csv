@@ -1,0 +1,125 @@
+city_id,district_id,basis_zh,basis_en
+110000,aerospace,中国航天科技研发核心 · 怀柔综合极端条件等大科学装置,Civil Aerospace R&D & Huairou Big-Science
+110000,finance,国家金融管理中心 · 央行/北交所与大型金融机构总部,National Financial Mgmt Center · BSE
+110000,tech,怀柔综合性国家科学中心 · 中关村国际科创中心,Beijing Int'l Sci-Tech Center & Zhongguancun
+120000,aerospace,空客 A320 亚洲总装线与长征新一代运载火箭总装基地,Airbus A320 Final Assembly & Civil Rockets
+120000,finance,北方国际航运融资租赁与金融创新运营示范区,Northern Aviation/Shipping Leasing Hub
+120000,mfg,工信部先进制造业集群：京津冀集成电路/生命健康/空客总装,MIIT Clusters: Aerospace & Biotech
+120000,tech,天开高教科创园 · 信创与超算中心,Tianjin Supercomputing & IT Innovation Hub
+130200,mfg,国家精品钢铁与轨道交通装备重工业基地,National Steel & Heavy Equipment Base
+140200,energy,晋北大型煤炭与风光火储外送基地,Northern Shanxi Coal & Clean-Power Base
+150200,energy,白云鄂博世界级稀土与绿色钢铁冶炼基地,Bayan Obo Rare-Earth & Green-Steel Base
+150600,energy,国家现代能源经济示范区 · 煤炭天然气与风光大基地,"National Coal, Gas & Wind-Solar Base"
+210100,aerospace,民用航空发动机研发与材料科学重镇,Civil Aero-Engine & Materials R&D
+210100,mfg,工信部先进制造业集群：沈阳机器人与智能制造/航空装备,MIIT Clusters: Robotics & Heavy Equipment
+210200,finance,大连商品交易所（DCE）· 东北亚大宗商品定价中心,Dalian Commodity Exchange (DCE)
+210200,mfg,高端船舶海工、轴承与精密数控机床制造中心,Shipbuilding & Precision Machine Tools
+220100,mfg,工信部先进制造业集群：长春汽车集群（一汽总部）,MIIT Cluster: Changchun Automotive
+230100,aerospace,哈工大空间环境地面模拟大科学装置与民用直升机基地,Space-Env Big-Science & Civil Rotorcraft
+230100,tourism,中国冰雪文旅之都 · 中央大街历史文化名城,China's Ice-and-Snow Cultural Capital
+230600,energy,松辽盆地大庆油田 · 中国陆上原油与页岩油核心基地,Daqing Oilfield National Energy Base
+310000,aerospace,国产大飞机 C919 总装与上海光源（SSRF）大科学装置,C919 Commercial Airliner & Shanghai Synchrotron
+310000,finance,国际金融中心 · 上交所/上期所/中国外汇交易中心,Int'l Financial Center · SSE & SHFE
+310000,mfg,工信部先进制造业集群：集成电路/大飞机/生物医药,"MIIT Clusters: IC, C919 Aviation & Pharma"
+310000,tech,张江综合性国家科学中心 · 集成电路与AI高地,Zhangjiang National Science Center & IC Hub
+320100,finance,泛长三角区域金融中心 · 省级金融机构总部集聚,Regional Financial Center (Jiangsu)
+320100,mfg,工信部先进制造业集群：智能电网/软件和信息服务,MIIT Clusters: Smart Grid & Software
+320100,tech,紫金山实验室 · 南京软件与基础科研重镇,Purple Mountain Labs & Software Hub
+320100,tourism,UNESCO 明孝陵 · 六朝十朝古都文旅名城,UNESCO Ming Xiaoling & Six-Dynasties Heritage
+320200,mfg,工信部先进制造业集群：物联网/高端纺织/集成电路,MIIT Clusters: IoT & Semiconductors
+320200,tech,国家传感网创新示范区 · 集成电路封测高地,Wuxi IoT & IC Packaging Hub
+320300,mfg,工信部先进制造业集群：徐州工程机械制造基地,MIIT Cluster: Xuzhou Engineering Machinery
+320400,mfg,工信部先进制造业集群：新能源动力电池与高端装备,MIIT Clusters: EV Batteries & Equipment
+320500,mfg,工信部先进制造业集群：纳米新材料/高端纺织/生物医药,MIIT Clusters: Nanomaterials & Biotech
+320500,tech,苏州工业园区 · 纳米技术与生物医药科创高地,Suzhou Industrial Park · Biotech & Nanotech
+320600,mfg,工信部先进制造业集群：通泰扬高技术船舶与海工装备,MIIT Cluster: High-Tech Shipbuilding
+330100,finance,钱塘江金融港湾 · 金融科技与民营资本重镇,Fintech & Private Capital Hub
+330100,mfg,工信部先进制造业集群：数字安防/环杭州湾现代纺织,MIIT Clusters: Digital Security & Smart Mfg
+330100,tech,城西科创大走廊 · 数字经济与人工智能重镇,Hangzhou Digital Economy & AI Corridor
+330200,mfg,工信部先进制造业集群：磁性材料/绿色石化/汽车部件,MIIT Clusters: Magnetic Materials & Auto Parts
+330300,mfg,工信部先进制造业集群：温州乐清电气集群,MIIT Cluster: Wenzhou Electrical Equipment
+330700,logistics,义乌全球小商品贸易与「义新欧」中欧班列枢纽,Yiwu Global Trade & China–Europe Rail Hub
+340100,aerospace,全超导托卡马克（EAST）与同步辐射国家大科学装置群,EAST Fusion Reactor & Synchrotron Cluster
+340100,mfg,工信部先进制造业集群：新型显示/新能源汽车/智能语音,MIIT Clusters: Displays & NEVs
+340100,tech,合肥综合性国家科学中心（量子信息/聚变能源）,Hefei National Science Center (Quantum & Fusion)
+340200,mfg,长三角新能源汽车与机器人智造重镇（奇瑞总部）,Yangtze Delta NEV & Robotics Base
+350200,finance,两岸区域性金融服务中心 · 金砖创新基地,Cross-Strait Regional Financial Center
+350200,tech,厦门科学城 · 第三代半导体与海洋创新,Xiamen Science City & Marine R&D
+350200,tourism,UNESCO 世界文化遗产鼓浪屿 · 海上花园城市,UNESCO Kulangsu & Coastal Garden City
+350500,mfg,工信部先进制造业集群：晋江现代体育用品/鞋服智造,MIIT Cluster: Modern Textiles & Consumer Goods
+350900,mfg,工信部先进制造业集群：宁德动力电池全球制造中心,MIIT Cluster: Ningde EV Battery Hub
+360700,energy,中国离子型中重稀土与钨矿资源核心基地,Southern China Heavy Rare-Earth & Tungsten Hub
+370100,mfg,工信部先进制造业集群：高端软件与重型装备制造,MIIT Clusters: Heavy Machinery & Software
+370200,mfg,工信部先进制造业集群：智能家电/轨道交通装备,MIIT Clusters: Smart Appliances & Rail Transit
+370200,tech,崂山国家实验室 · 海洋科技与高端研发高地,Laoshan Marine Science Lab
+370200,tourism,海滨历史文化名城 · 崂山风景区,Coastal Heritage City & Mount Laoshan
+370500,energy,胜利油田与黄河口海上风电能源基地,Shengli Oilfield & Offshore Wind Base
+370600,mfg,工信部先进制造业集群：海工装备/绿色石化与汽车,MIIT Clusters: Offshore Eng & Chemicals
+370700,mfg,工信部先进制造业集群：潍坊动力装备（潍柴总部）,MIIT Cluster: Weifang Power Equipment
+371300,logistics,中国物流之都 · 华东商贸批发与公路快运核心枢纽,Linyi National Wholesale & Road Logistics Capital
+410100,finance,郑州商品交易所（ZCE）· 农产品与能源期货定价中心,Zhengzhou Commodity Exchange (ZCE)
+410100,logistics,米字形高铁与中欧班列陆港 · 国际航空货运枢纽,"China's Central Rail, Air-Cargo & Land-Port Hub"
+410100,mfg,工信部先进制造业集群：郑南商许超硬材料/智能终端与新能源车,MIIT Clusters: Superhard Materials & EVs
+410300,mfg,工信部先进制造业集群：洛阳现代农机装备与轴承基地,MIIT Cluster: Modern Agri-Machinery
+420100,finance,中部区域金融中心 · 全国碳排放权注册登记结算中心,Central China Finance & National Carbon Registry
+420100,mfg,工信部先进制造业集群：光电子信息/汽车智造,MIIT Clusters: Optoelectronics & Auto
+420100,tech,东湖科学城「中国光谷」· 光电子信息高地,Wuhan Optics Valley Photonics Hub
+430100,mfg,工信部先进制造业集群：工程机械/新一代自主安全计算,MIIT Clusters: Construction Machinery
+430100,tech,岳麓山大学科技城 · 先进计算与湘江科学城,Changsha Advanced Computing Hub
+430200,mfg,工信部先进制造业集群：株洲轨道交通装备（世界级）,MIIT Cluster: Zhuzhou Rail Transit
+440100,finance,广州期货交易所 · 粤港澳绿色金融与商贸结算枢纽,Guangzhou Futures Exchange & GBA Finance
+440100,mfg,工信部先进制造业集群：智能网联汽车/超高清视频,MIIT Clusters: Connected EVs & Ultra-HD
+440100,tech,广州科学城 · 人工智能与生物医药创新高地,Guangzhou Science City & Biotech Hub
+440300,finance,深圳证券交易所 · 创投与跨境金融核心枢纽,Shenzhen Stock Exchange & VC Hub
+440300,mfg,工信部先进制造业集群：新一代信息通信/高端医疗器械,MIIT Clusters: Next-Gen ICT & Medical Devices
+440300,tech,粤港澳大湾区综合性国家科学中心 · 硬件与AI重镇,Shenzhen National Science Center & Hardware Hub
+440400,aerospace,中国航展举办地与 AG600 大型水陆两栖民机基地,Airshow China & AG600 Amphibious Aircraft
+440400,mfg,大湾区精密制造、航空会展与集成电路设计基地,GBA Precision Mfg & IC Design
+440600,mfg,工信部先进制造业集群：广佛惠智能家电/泛家居智造,MIIT Clusters: Smart Appliances & Robotics
+441300,mfg,工信部先进制造业集群：超高清视频/石化新能源,MIIT Clusters: Electronics & Petrochemicals
+441900,aerospace,中国散裂中子源（CSNS）国家重大科技基础设施,China Spallation Neutron Source (CSNS)
+441900,mfg,工信部先进制造业集群：广深佛莞智能装备/智能终端,MIIT Clusters: Smart Equipment & Terminals
+441900,tech,松山湖科学城 · 散裂中子源与终端研发重镇,Songshan Lake Science City
+450100,logistics,西部陆海新通道与面向东盟国际商贸物流门户,ASEAN & Western Land-Sea Corridor Gateway
+450200,mfg,西南重要新能源汽车与工程机械制造基地,Southwest NEV & Machinery Base
+460100,aerospace,海南文昌低纬度滨海商业航天发射港门户,Gateway to Wenchang Coastal Spaceport
+460200,tourism,热带滨海国际旅游消费中心 · 亚龙湾/蜈支洲,Tropical Coastal Tourism Destination
+500000,finance,西部陆海新通道跨境金融与结算中心,Western Corridor Cross-Border Finance Hub
+500000,mfg,工信部先进制造业集群：成渝电子信息/智能网联新能源车,MIIT Clusters: Electronics & NEVs
+500000,tech,西部（重庆）科学城 · 智能网联与软件重镇,Western Science City (Chongqing)
+510100,aerospace,高海拔宇宙线观测站（LHAASO）科研与航空制造重镇,Big-Science R&D & Civil Aviation Hub
+510100,finance,西部金融中心 · 成渝地区金融机构集聚核心,Western China Financial Center
+510100,mfg,工信部先进制造业集群：成渝电子信息/航空装备,MIIT Clusters: Electronics & Aviation
+510100,tech,西部（成都）科学城 · 电子信息与软件重镇,Western Science City (Chengdu)
+510400,energy,攀西国家级钒钛磁铁矿综合开发战略基地,Panzhihua Vanadium–Titanium Strategic Base
+510700,tech,中国（绵阳）科技城 · 核技术与电子材料,Mianyang National Science & Tech City
+511500,mfg,全球动力电池与光伏新能源制造重镇,EV Battery & Solar Manufacturing Hub
+513400,aerospace,西昌卫星发射中心（公开北斗/探月民用发射场）,Xichang Civil Satellite Launch Center
+513400,energy,金沙江/雅砻江国家水风光一体化清洁能源基地,Jinsha & Yalong River Clean-Energy Base
+522700,aerospace,500 米口径球面射电望远镜「中国天眼」FAST 所在地,Home of FAST 500m Radio Telescope
+530700,tourism,UNESCO 世界文化遗产丽江古城 · 玉龙雪山,UNESCO Old Town of Lijiang & Jade Dragon
+532900,tourism,苍山洱海国家级自然保护区与历史文化名城,Cangshan–Erhai Scenic & Heritage City
+533400,tourism,三江并流世界自然遗产 · 香格里拉雪域文旅名城,UNESCO Three Parallel Rivers · Shangri-La
+610100,aerospace,中国民用大飞机研发制造与航天液体动力科研中心,Civil Aviation & Space Propulsion R&D
+610100,logistics,西安国际港务区 · 中欧班列（长安号）核心集结中心,Xi'an Int'l Trade & China–Europe Rail Hub
+610100,tech,西安综合性科学中心 · 硬科技与半导体基地,Xi'an Hard-Tech & Semiconductor Center
+610800,energy,陕北国家高端能源化工基地 · 煤炭与特高压外送源头,Northern Shaanxi Energy & UHVDC Origin
+620900,aerospace,酒泉卫星发射中心（公开民用载人航天发源地）,Jiuquan Crewed Spaceport (Public Civil)
+620900,energy,河西走廊千万千瓦级风电光伏新能源基地,Hexi Corridor Multi-GW Wind & Solar Base
+650100,logistics,丝绸之路经济带核心区 · 亚欧陆港国际物流枢纽,Urumqi Eurasian Land-Port Hub
+650200,energy,新疆准噶尔油气与炼化重镇（新中国首个大油田）,Junggar Basin Oil & Petrochemical Base
+650500,energy,哈密国家千万千瓦级风光基地与疆电外送门户,Hami Multi-GW Wind/Solar & Power Export Hub
+652100,tourism,UNESCO 交河/高昌故城 · 丝路坎儿井文化名城,UNESCO Jiaohe Ruins & Silk Road Oasis
+652300,energy,准东大型煤炭基地 · ±1100kV 准东—皖南特高压起点,Zhundong Coal & ±1100kV UHVDC Origin
+710100,aviation,台北桃园/松山国际航空枢纽（TPE/TSA）,Taipei Taoyuan / Songshan Int'l Aviation Hub
+710100,finance,台湾证券交易所 · 区域资本与科技投融资中心,Taiwan Stock Exchange & Capital Hub
+710100,tech,台北—竹科半导体与 ICT 全球研发走廊,Taipei–Hsinchu Semiconductor & ICT Corridor
+710300,mfg,台湾精密机械、工具机与光学制造中枢,Precision Machinery & Optics Hub
+710400,seaport,高雄港 · 台湾最大深水集装箱与远洋航运枢纽,Port of Kaohsiung · Taiwan's Largest Seaport
+810000,aviation,香港国际机场（HKG）· 全球领先国际航空客货运门户,Hong Kong Int'l Airport · Global Cargo & Pax Hub
+810000,finance,国际金融与离岸人民币中心 · 香港交易所（HKEX）,Global Financial & Offshore RMB Hub · HKEX
+810000,seaport,香港维多利亚/葵青深水集装箱自由港,Hong Kong Deepwater Container Free Port
+810000,tech,香港科学园与河套深港科创合作区,Hong Kong Science Park & Innovation Hub
+820000,aviation,澳门国际机场（MFM）· 粤港澳大湾区航空门户,Macao Int'l Airport · GBA Gateway
+820000,finance,中葡商贸金融服务平台 · 特色现代金融中心,China–Lusophone Financial Platform
+820000,tourism,UNESCO 澳门历史城区 · 世界旅游休闲中心,UNESCO Historic Centre of Macao

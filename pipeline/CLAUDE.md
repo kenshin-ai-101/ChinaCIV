@@ -4,7 +4,7 @@
 成员清单
 src/chinaciv_etl/fetch_all.py: M1 原始数据下载与 SHA-256 清单（data_raw/ 不入库），提供 sha256_file
 src/chinaciv_etl/fetch_counties.py: DataV areas_v3 县级子边界抓取
-src/chinaciv_etl/build_all.py: 全部前端 JSON 的唯一发布入口，生成格网、视角数组与六份前端 JSON（含 counties.json）；M2、P1、P2 产物与当前格网摘要匹配时，追加 pop_growth、P1 六个视角及电厂图层、P2 八个省级/地市级视角（含 LENS_EXTRA 口径注记）与 P3 省/市/县汇总
+src/chinaciv_etl/build_all.py: 全部前端 JSON 的唯一发布入口，生成格网、视角数组与六份前端 JSON（含 counties.json）；M2、P1、P2、P4、P5 产物与当前格网摘要匹配时，追加 pop_growth、P1/P2 视角、P3 省/市/县汇总、P4 交通大动脉与 P5 60 座奇观及 10 类特色城区
 src/chinaciv_etl/p3_export.py: P3 前端骨架数据汇总层，将已核对的 M2/P1/P2 真实指标汇总至 states.json、cities.json、meta.json 与 counties.json（2,847 县），缺测留空、确定性排序
 src/chinaciv_etl/build_census7.py: M2 构建入口，2,848 个县级单元（含不设县的 4 个地级市）的县格交叉表、七普人口按 WorldPop 分配、调用 pop_growth 写增速，原子替换 data_products/m2；`--comparability retrocast|strict`
 src/chinaciv_etl/pop_growth.py: 六普—七普增速唯一口径源：逐省官方控制、乡镇核平/县公报可比判定、retrocast/strict 口径开关、逐省汇总、交片人数加权格网增速
@@ -49,7 +49,12 @@ src/chinaciv_etl/build_p4.py: P4 构建与发布入口（build() 生成 data_pro
 src/chinaciv_etl/p4/: P4 交通与基建来源包（caac_airports 2025 268 机场、mot_ports 2025 64 港口几何列解析、national_corridors 48 条多模国家大动脉、infra_layers 简化 OSM 高铁网/MRDS 矿产点位/32 省资源徽章）
 data_seed/p4/: P4 三个来源目录（caac_airports、mot_ports、national_corridors），归档 CAAC 2025 Excel、MOT 2025 PDF、OurAirports 中国子集与 manifest.json
 data_products/p4/: airports/ports/corridors.parquet、hsr_lines.json 与 coverage.json
-tests/: test_m1_bundle（格网与前端包）、test_m2_counties（人口分配守恒、七普种子重建、逐省官方控制）、test_m2_growth（增速回算、六普种子重建、口径开关）、test_p1_lenses（P1 种子重建、逐视角回算与暴力核对、地理常识、归省、前端数组）、test_p2_lenses（P2 原件与种子重建、对官方合计核对、省值铺格、前端数组与口径元数据）、test_p3_exports（P3 省市县与全国汇总）、test_p4_infrastructure（P4 机场/港口/大动脉/高铁网/矿产与资源徽章）
+src/chinaciv_etl/seed_p5.py: P5 来源登记表 SEEDERS（china_wonders、city_districts）与种子生成器入口，复用 seed_p1.cli
+src/chinaciv_etl/build_p5.py: P5 构建与发布入口（build() 生成 data_products/p5/{wonders,district_catalog,city_designations}.parquet 与 coverage.json；published_p5() 供 build_all 写入 layers.json、cities.json 与 meta.json）
+src/chinaciv_etl/p5/: P5 中华奇观与特色城区包（wonders 60 座定制纹样奇观 20+15+15+10、districts 10 类城市特色城区公开认定与 2025 机场/港口/电厂/高铁/奇观确定性触发引擎）
+data_seed/p5/: P5 两个来源目录（china_wonders、city_districts），归档 manifest.json 与逐字节可重建种子 CSV
+data_products/p5/: wonders/district_catalog/city_designations.parquet 与 coverage.json
+tests/: test_m1_bundle（格网与前端包）、test_m2_counties（人口分配守恒、七普种子重建、逐省官方控制）、test_m2_growth（增速回算、六普种子重建、口径开关）、test_p1_lenses（P1 种子重建、逐视角回算与暴力核对、地理常识、归省、前端数组）、test_p2_lenses（P2 原件与种子重建、对官方合计核对、省值铺格、前端数组与口径元数据）、test_p3_exports（P3 省市县与全国汇总）、test_p4_infrastructure（P4 机场/港口/大动脉/高铁网/矿产与资源徽章）、test_p5_wonders_districts（P5 60 奇观、10 类特色城区与双枢纽精准归市）
 
 法则: 成员完整·一行一文件·父级链接·技术词前置
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

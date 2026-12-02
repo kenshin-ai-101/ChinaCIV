@@ -31,6 +31,7 @@ import type { BannerHitBox, OverlayHits } from '../picking';
 import { HEX_DRAW_SCALE } from '../webgl/HexRenderer';
 import { drawCityTilesOverlay, drawPainterlyTerrain } from '../sprites/terrainArt';
 import { drawP4BaseLines, drawP4PointsAndCorridors } from './p4Layers';
+import { drawP5Wonders } from './p5Wonders';
 
 export interface OverlayRenderContext {
   camera: MapCamera;
@@ -47,6 +48,7 @@ export interface OverlayRenderContext {
   selectedState: StateRecord | null;
   hoveredHexId: number;
   hoveredCorridorId: string | null;
+  hoveredWonderId: string | null;
 }
 
 export type OverlayHitResult = OverlayHits;
@@ -444,13 +446,15 @@ function drawIslandLabels(ctx: CanvasRenderingContext2D, rc: OverlayRenderContex
       if (bw >= 108 || isCity || a.id === 'nansha' || a.id === 'xisha') {
         const txt = locale === 'en' ? a.name_en : a.name_zh;
         ctx.font = `${isCity ? '700' : '600'} ${fs.toFixed(1)}px ${SERIF_FONT}`;
-        ctx.textAlign = a.id === 'huangyan' || a.id === 'dongsha' ? 'right' : 'left';
-        const dx = a.id === 'huangyan' || a.id === 'dongsha' ? -5 : 5;
+        const alignRight = a.id === 'huangyan' || a.id === 'dongsha' || a.id === 'xisha';
+        ctx.textAlign = alignRight ? 'right' : 'left';
+        const dx = alignRight ? -5 : 5;
+        const dy = a.id === 'zhongsha' ? 9 : a.id === 'huangyan' ? -7 : a.id === 'xisha' ? -5 : 0;
         ctx.strokeStyle = isInkGold ? 'rgba(8,18,30,0.85)' : 'rgba(248,244,234,0.88)';
         ctx.lineWidth = 2.4;
-        ctx.strokeText(txt, ax + dx, ay);
+        ctx.strokeText(txt, ax + dx, ay + dy);
         ctx.fillStyle = isCity ? (isInkGold ? '#fce390' : '#8a3222') : isInkGold ? '#e6dcc4' : '#2e3a38';
-        ctx.fillText(txt, ax + dx, ay);
+        ctx.fillText(txt, ax + dx, ay + dy);
       }
     }
   }
@@ -475,6 +479,7 @@ export function renderMapOverlay(ctx: CanvasRenderingContext2D, rc: OverlayRende
     selectedState,
     hoveredHexId,
     hoveredCorridorId,
+    hoveredWonderId,
   } = rc;
   const { width: w, height: h, scale } = camera;
   const isInkGold = theme === 'ink_gold';
@@ -484,7 +489,7 @@ export function renderMapOverlay(ctx: CanvasRenderingContext2D, rc: OverlayRende
 
   ctx.clearRect(0, 0, w, h);
   const banners: BannerHitBox[] = [];
-  const hits: OverlayHits = { banners, airports: [], ports: [], corridors: [], mines: [] };
+  const hits: OverlayHits = { banners, wonders: [], airports: [], ports: [], corridors: [], mines: [] };
 
   const drawPolylineList = (lines: [number, number][][], stroke: string, lw: number, dash?: number[]) => {
     ctx.save();
@@ -789,6 +794,11 @@ export function renderMapOverlay(ctx: CanvasRenderingContext2D, rc: OverlayRende
   // Z-96: South China Sea Brass Cartographic Inset Box (rendered above base ocean/hexes cleanly in bottom-right!)
   if (toggles.scsInset) {
     drawIslandLabels(ctx, rc);
+  }
+
+  // Z-98: 60 Custom-Motif Chinese Wonders Medallions (P5)
+  if (toggles.wonders && layers?.wonders) {
+    drawP5Wonders(ctx, camera, layers.wonders, theme, locale, hasLens, hoveredWonderId, hits);
   }
 
   // Z-100: Bevelled Bronze/Gold Chinese City Banners (Beijing with ★ & Imperial Gold Frame!)

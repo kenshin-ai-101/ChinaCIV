@@ -96,6 +96,7 @@ export interface AppState {
   advisorDimTerrain: boolean;
   hoveredBubbleId: string | null;
   hoveredCorridorId: string | null;
+  hoveredWonderId: string | null;
 
   // Modals & Popovers
   almanacOpen: boolean;
@@ -123,6 +124,7 @@ export interface AppState {
   setAdvisorVisuals: (bubbles: MapBubbleSpec[] | null, dimTerrain?: boolean) => void;
   setHoveredBubbleId: (id: string | null) => void;
   setHoveredCorridor: (id: string | null) => void;
+  setHoveredWonder: (id: string | null) => void;
   toggleLayer: (key: keyof LayerToggles) => void;
   setLayer: (key: keyof LayerToggles, val: boolean) => void;
   setAlmanacOpen: (open: boolean) => void;
@@ -152,6 +154,7 @@ export const useAppStore = create<AppState>((set) => ({
   advisorDimTerrain: false,
   hoveredBubbleId: null,
   hoveredCorridorId: null,
+  hoveredWonderId: null,
 
   almanacOpen: false,
   helpOpen: false,
@@ -172,6 +175,7 @@ export const useAppStore = create<AppState>((set) => ({
     mines: false,
     corridors: false,
     resourceBadges: false,
+    wonders: true,
   },
 
   setTheme: (theme) => {
@@ -290,6 +294,7 @@ export const useAppStore = create<AppState>((set) => ({
   setAdvisorVisuals: (advisorBubbles, advisorDimTerrain = false) => set({ advisorBubbles, advisorDimTerrain }),
   setHoveredBubbleId: (hoveredBubbleId) => set({ hoveredBubbleId }),
   setHoveredCorridor: (hoveredCorridorId) => set({ hoveredCorridorId }),
+  setHoveredWonder: (hoveredWonderId) => set({ hoveredWonderId }),
   toggleLayer: (key) => set((s) => ({ layers: { ...s.layers, [key]: !s.layers[key] } })),
   setLayer: (key, val) => set((s) => ({ layers: { ...s.layers, [key]: val } })),
   setAlmanacOpen: (almanacOpen) => set((s) => ({ almanacOpen, activeTopMetric: almanacOpen ? null : s.activeTopMetric })),

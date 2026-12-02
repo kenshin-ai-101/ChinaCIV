@@ -1,0 +1,14 @@
+{
+  "title": "中国 345 城 10 类特色城区（Districts）公开认定规则与产业集群底座",
+  "publisher": "工业和信息化部（国家级先进制造业集群）/ 国家科技部 / 交易所公开名录 / CAAC 2025 / 交通运输部 2025 / WRI / OSM",
+  "homepage": "https://www.miit.gov.cn/",
+  "license": "政府公开名录与确定性规则汇总",
+  "vintage": "2024—2025 年",
+  "authority": "公开名录 + 实测基建阈值（零黑箱打分，每个点亮城区附带可审计理由）",
+  "notes": "定义 10 类城市特色城区（古都政务/科创硅谷/精密智造/金融中心/航空枢纽/深水海港/商贸物流/能源矿都/文旅名城/航天重器），航空/海港/物流/能源/文旅/古都优先由实测 2025 机场港口、高铁、电厂与奇观直接触发，科创/智造/金融/民用航天由归档公开名录驱动。",
+  "originals": {},
+  "seed_files": {
+    "city_public_designations.csv": "52b74cdc27b34e8ed0b5601d4272bd0a8fb74d8dfa369a1b559f2aa4289a5c95",
+    "district_catalog.csv": "fb37a3c36d87d165d52696dbf2968ef285d653e06a5153e7f736912cee873f6f"
+  }
+}

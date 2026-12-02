@@ -76,6 +76,42 @@ export const MapTooltip: React.FC<MapTooltipProps> = ({ x, y, picked, world, act
         );
       })()}
 
+      {picked.kind === 'wonder' && (() => {
+        const w = picked.wonder;
+        const st = stateByFips.get(w.prov_adcode);
+        const catMeta: Record<string, [string, string, string]> = {
+          natural: ['自然奇观', 'Natural Wonder', '#3E9E6B'],
+          cultural: ['人文遗产', 'Cultural Heritage', '#C96144'],
+          university: ['顶尖高校', 'Top University', '#4E89D8'],
+          megaproject: ['超级工程', 'Mega-Project', '#DFA83C'],
+        };
+        const [czh, cen, ccol] = catMeta[w.category] ?? ['中华奇观', 'Wonder', '#DFA83C'];
+        return (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-display text-sm font-bold" style={{ color: 'var(--brass-bright)' }}>
+                ✦ {isEn ? w.name_en : w.name_zh}
+              </span>
+              <span className="text-[9.5px] font-semibold px-1.5 py-0.5 rounded shrink-0 text-white" style={{ background: ccol }}>
+                {L(czh, cen)}
+              </span>
+            </div>
+            <div className="text-[10.5px] opacity-80 flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-hairline)]">
+              <span className="truncate">{isEn ? w.place_en : w.place_zh}</span>
+              {st && <span className="shrink-0 opacity-75">{isEn ? st.name_en : st.abbr}</span>}
+            </div>
+            <div className="text-[10.5px] font-semibold" style={{ color: 'var(--y-gold)' }}>
+              {isEn ? w.designation_en : w.designation_zh}
+            </div>
+            <div className="text-[10.5px] font-mono-num opacity-90">{isEn ? w.spec_en : w.spec_zh}</div>
+            <div className="text-[10.5px] opacity-80 leading-snug">{isEn ? w.summary_en : w.summary_zh}</div>
+            <div className="text-[10px] pt-0.5 opacity-75" style={{ color: 'var(--brass-bright)' }}>
+              {L('点击聚焦并打开所在城市指挥视图 →', 'Click to fly & inspect city →')}
+            </div>
+          </div>
+        );
+      })()}
+
       {picked.kind === 'airport' && (() => {
         const [, , pax, cargoT, mov, rank, nameZh, iata, pad, intlPax, paxYoy] = picked.pt;
         const st = stateByFips.get(pad);

@@ -10,11 +10,13 @@ import type {
   CorridorItem,
   MinePointTuple,
   PortPointTuple,
+  WonderItem,
   WorldHexData,
 } from '../types/world';
 
 export type PickedItem =
   | { kind: 'city'; city: CityRecord }
+  | { kind: 'wonder'; wonder: WonderItem }
   | { kind: 'airport'; pt: AirportPointTuple }
   | { kind: 'port'; pt: PortPointTuple }
   | { kind: 'corridor'; corridor: CorridorItem }
@@ -53,6 +55,7 @@ export interface MineHitCircle {
 
 export interface OverlayHits {
   banners: BannerHitBox[];
+  wonders: PointHitCircle<WonderItem>[];
   airports: PointHitCircle<AirportPointTuple>[];
   ports: PointHitCircle<PortPointTuple>[];
   corridors: CorridorHitCurve[];
@@ -137,6 +140,14 @@ export function hitTestScreen(
     const b = hits.banners[i];
     if (sx >= b.x0 && sx <= b.x1 && sy >= b.y0 && sy <= b.y1) {
       return { kind: 'city', city: b.city };
+    }
+  }
+  // 1.5 Chinese Wonders medallions
+  for (let i = hits.wonders.length - 1; i >= 0; i--) {
+    const wn = hits.wonders[i];
+    const rad = Math.max(9, wn.r + 2);
+    if ((sx - wn.sx) ** 2 + (sy - wn.sy) ** 2 <= rad * rad) {
+      return { kind: 'wonder', wonder: wn.item };
     }
   }
   // 2. Airports (largest hubs drawn last -> hit first)

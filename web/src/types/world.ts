@@ -155,6 +155,24 @@ export interface NationP4Summary {
   hsr_polylines: number;
 }
 
+export interface DistrictCatalogItem {
+  id: string;
+  zh: string;
+  en: string;
+  color: string;
+  rule_zh: string;
+  rule_en: string;
+  cities_count: number;
+}
+
+export interface NationP5Summary {
+  wonders_count: number;
+  wonders_by_category: Record<string, number>;
+  district_catalog: DistrictCatalogItem[];
+  cities_with_districts: number;
+  total_district_tags: number;
+}
+
 export interface NationSummary {
   mainland_31: ScopeAggregate;
   all_34: ScopeAggregate;
@@ -169,6 +187,7 @@ export interface NationSummary {
   mines_total?: number;
   census_2025_sample?: Census2025Sample;
   p4?: NationP4Summary;
+  p5?: NationP5Summary;
 }
 
 export interface WorldMeta {
@@ -231,6 +250,12 @@ export interface OfficialPower2022 {
   basis: string;
 }
 
+export interface CityDistrict {
+  id: string;
+  reason_zh: string;
+  reason_en: string;
+}
+
 export interface CityRecord {
   id: string;
   name: string;
@@ -265,6 +290,14 @@ export interface CityRecord {
   hsr_stations?: number | null;
   power_mw?: number;
   power_plants?: number;
+  airports_count?: number | null;
+  airports_pax_2025?: number | null;
+  airports_cargo_2025_t?: number | null;
+  ports_count?: number | null;
+  ports_cargo_2025_wt?: number | null;
+  ports_teu_2025_w?: number | null;
+  wonders?: string[];
+  districts?: CityDistrict[];
   hex_ids: number[];
 }
 
@@ -390,6 +423,7 @@ export interface MapLayersData {
   mines?: MinesLayer;
   corridors?: CorridorsLayer;
   prov_resources?: ProvResourceBadge[];
+  wonders?: WondersLayer;
 }
 
 // WRI 电厂点位：pts 每项为 [地图 x km, 地图 y km, 装机 MW, fuels 下标]
@@ -470,6 +504,36 @@ export interface ProvResourceBadge {
   items: { code: string; zh: string; en: string; sym: string; color: string; count: number }[];
 }
 
+export type WonderCategory = 'natural' | 'cultural' | 'university' | 'megaproject';
+
+export interface WonderItem {
+  id: string;
+  category: WonderCategory;
+  motif: string;
+  name_zh: string;
+  name_en: string;
+  prov_adcode: string;
+  city_id: string | null;
+  place_zh: string;
+  place_en: string;
+  x: number;
+  y: number;
+  designation_zh: string;
+  designation_en: string;
+  spec_zh: string;
+  spec_en: string;
+  summary_zh: string;
+  summary_en: string;
+}
+
+export interface WondersLayer {
+  count: number;
+  categories: { id: WonderCategory; zh: string; en: string; color: string }[];
+  note_zh: string;
+  note_en: string;
+  items: WonderItem[];
+}
+
 export interface LayerToggles {
   borders: boolean;
   banners: boolean;
@@ -484,4 +548,5 @@ export interface LayerToggles {
   mines: boolean;
   corridors: boolean;
   resourceBadges: boolean;
+  wonders: boolean;
 }
