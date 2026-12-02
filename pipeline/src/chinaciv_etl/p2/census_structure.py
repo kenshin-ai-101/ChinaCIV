@@ -130,7 +130,7 @@ def _domain(col: str, step: float) -> tuple[float, float]:
 
 CATEGORY = "people"
 USED_FOR = "省级老龄化率、城镇化率、性别比、大专及以上学历占比"
-LENS_DIGITS = 4
+LENS_DIGITS = {"aging_65": 4, "urbanization": 3, "sex_ratio": 2, "college_pct": 3}
 _PROV = "省级口径：格值为所在省的七普值，跨省界格取主导省；县级待定。"
 
 

@@ -19,7 +19,7 @@ from ..fetch_all import sha256_file
 from .archive import load_manifest
 
 # LENS_SPECS 元组：(视角 id, 产物列, 中文名, 英文名, 分组, 单位, 格式, 色带, 优劣, 说明, 色阶, 色带域)
-# 可选 LENS_DIGITS（发布小数位，缺省 3）、LENS_GRANULARITY {视角: 'state'|'city'|'county'}（缺省 'hex'）与 LENS_EXTRA {视角: meta 附加字段}，
+# 可选 LENS_DIGITS（发布小数位，缺省 3；可为 {视角: 位数}，0 位发布为整数）、LENS_GRANULARITY {视角: 'state'|'city'|'county'}（缺省 'hex'）与 LENS_EXTRA {视角: meta 附加字段}，
 # 用于省级、地市级口径的徽章、年份与图例注记
 
 
@@ -60,11 +60,13 @@ def published(products: Path, grid_digest: str, hex_df: pl.DataFrame, insets: di
     for name, module in registry.items():
         shown = False
         grains = getattr(module, "LENS_GRANULARITY", {})
-        digits = getattr(module, "LENS_DIGITS", 3)
+        digits = getattr(module, "LENS_DIGITS", 3)  # 整数或 {视角: 位数}；0 位发布为整数，省 world_hex 体积
         for lid, col, zh, en, grp, unit, fmt, ramp, higher, desc, scale, domain in module.LENS_SPECS:
             if col not in lenses.columns:
                 continue  # 产物早于来源登记，等 build 重跑
-            arrays[lid] = [None if v is None else round(float(v), digits) for v in lenses[col].to_list()]
+            nd = digits.get(lid, 3) if isinstance(digits, dict) else digits
+            arrays[lid] = [None if v is None else (int(round(float(v))) if nd == 0 else round(float(v), nd))
+                           for v in lenses[col].to_list()]
             specs.append((lid, zh, en, grp, unit, fmt, ramp, higher, name, desc, scale, domain, grains.get(lid, "hex")))
             extra = getattr(module, "LENS_EXTRA", {})
             extra = extra() if callable(extra) else extra  # 地市 GDP 的逐省年份须读种子，模块可给函数

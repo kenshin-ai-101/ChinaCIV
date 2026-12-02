@@ -4,7 +4,7 @@
 成员清单
 src/chinaciv_etl/fetch_all.py: M1 原始数据下载与 SHA-256 清单（data_raw/ 不入库），提供 sha256_file
 src/chinaciv_etl/fetch_counties.py: DataV areas_v3 县级子边界抓取
-src/chinaciv_etl/build_all.py: 全部前端 JSON 的唯一发布入口，生成格网、视角数组与五份前端 JSON；M2、P1 产物与当前格网摘要匹配时，追加 pop_growth 与 P1 六个视角及电厂图层
+src/chinaciv_etl/build_all.py: 全部前端 JSON 的唯一发布入口，生成格网、视角数组与五份前端 JSON；M2、P1、P2 产物与当前格网摘要匹配时，追加 pop_growth、P1 六个视角及电厂图层、P2 八个省级/地市级视角（含 LENS_EXTRA 口径注记）
 src/chinaciv_etl/build_census7.py: M2 构建入口，2,848 个县级单元（含不设县的 4 个地级市）的县格交叉表、七普人口按 WorldPop 分配、调用 pop_growth 写增速，原子替换 data_products/m2；`--comparability retrocast|strict`
 src/chinaciv_etl/pop_growth.py: 六普—七普增速唯一口径源：逐省官方控制、乡镇核平/县公报可比判定、retrocast/strict 口径开关、逐省汇总、交片人数加权格网增速
 src/chinaciv_etl/citypopulation.py: City Population 表格唯一解析器，判定 C2010/C2020 列，读 .html 与 gzip 归档件
@@ -37,7 +37,7 @@ src/chinaciv_etl/manifest.py、provinces_seed.py: M1 来源清单与省市种子
 data_seed/census7_county/: 七普分县种子、来源清单（县界对齐单元、地市核平、未普查县）与 sources/ 原件（京津公报 PDF、国家统计局分省表、郑州公报、28 省 City Population 分县表）
 data_seed/census6_county/: 六普基期种子、来源清单、sources/ 原件（北京 XZQH 表、天津六普公报、河北分县与乡镇表、townships_cn/ 各省乡镇表 gzip 归档、17 份县级七普公报、国家统计局六普分省表）
 data_seed/p1/: 七个来源各一目录（worldclim、acag_pm25、usgs_eq、ibtracs、osm_rail、wri_power、usgs_mrds），manifest.json 登记原件 URL/日期/许可/哈希与种子哈希
-data_seed/p2/: P2 各来源一目录（nbs_census7_structure、nbs_provincial_2020 …），originals/ 原样入库官方原件，manifest.json 登记 URL/UTC/哈希、权威性（官方/第三方）与种子哈希
+data_seed/p2/: P2 四个来源各一目录（nbs_census7_structure、nbs_provincial_2020、wiki_prefecture_gdp（含年鉴 2021—2023 省 GDP 人工转录表）、official_power_capacity_2022），originals/ 原样入库官方原件，manifest.json 登记 URL/UTC/哈希、权威性（官方/第三方）与种子哈希
 data_products/p2/: hex_lenses（省级、地市级视角铺格）与 coverage.json（格网摘要、种子哈希、对官方合计的核对结果、逐省值）
 data_products/p1/: hex_lenses（六个格网视角）、power_plants、power_provinces、mines、mine_provinces 与 coverage.json（格网摘要、分布、覆盖率核对）
 data_products/m2/: 交叉表、全国格网人口与增速（hex_population）、县级增速表（county_growth）、coverage.json（逐省汇总与全部缺失县原因）

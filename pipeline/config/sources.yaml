@@ -1,4 +1,4 @@
-# 《坤舆九州志 · TERRA SINICA》全量 31 项公开数据源清单（P1 起地震与台风分列）
+# 《坤舆九州志 · TERRA SINICA》全量 34 项公开数据源清单（P1 起地震与台风分列，P2 新增三项省级/地市级来源）
 # 采集纪律：
 #   - fetch_mode: auto_direct    -> A 类：由 pipeline/fetch_all.py 从公开直链/API 全自动下载
 #   - fetch_mode: seed_verified  -> B 类：源自官方统计公报/年鉴或开源学术仓，固化至 pipeline/data_seed/ 并附出处、年份与 SHA-256 校验和
@@ -109,7 +109,22 @@ sources:
     homepage: "https://www.stats.gov.cn/sj/pcsj/rkpc/d7c/"
     vintage: "2020 (对比 2010)"
     license: "京津公报与国家统计局分省表为政府公开统计出版物，City Population 分县与乡镇表见种子来源清单"
-    used_for: "2,848 县级单元人口、十年增速、65+ 老龄化率、大专及以上学历、城镇化率、人均住房与流动人口"
+    used_for: "2,848 县级单元人口、十年增速；P2 的老龄化率、城镇化率、性别比、大专及以上学历暂为省级（见 nbs_census7_structure）"
+    p2_note: "City Population 县详情页 robots.txt 禁止 Claude-User，P2 未抓取（2026-11-30 协调者确认），县级结构待主人决定是否改走地市七普公报"
+
+  - id: nbs_census7_structure
+    category: people
+    fetch_mode: seed_verified
+    granularity: state
+    title: "第七次全国人口普查分省人口结构（年龄、城乡、性别、受教育程度）"
+    title_en: "2020 Census Provincial Population Structure"
+    publisher: "国家统计局《中国人口普查年鉴—2020》表 1-1、1-1a/b/c、1-5、3-2、1-6；七普公报第四至六号"
+    homepage: "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/indexch.htm"
+    vintage: "2020-11-01"
+    license: "政府公开统计资料"
+    authority: "官方"
+    seed: "data_seed/p2/nbs_census7_structure/"
+    used_for: "aging_65、urbanization、sex_ratio、college_pct 四个省级视角（P2）"
 
   - id: stats_gdp
     category: economy
@@ -122,6 +137,21 @@ sources:
     vintage: "2024"
     license: "政府公开统计公报"
     used_for: "金币产出（GDP）、人均真实 GDP 视角、经济顾问与 337 城榜单"
+    p2_status: "P2 地市人均 GDP 用英文维基汇编（wiki_prefecture_gdp，第三方，各省 2021—2023 年份不一）；省级 2020 GDP 取《中国统计年鉴—2021》表 3-9（nbs_provincial_2020）"
+
+  - id: wiki_prefecture_gdp
+    category: economy
+    fetch_mode: seed_verified
+    granularity: city
+    title: "地级单元 GDP 与人均 GDP（英文维基 List of prefecture-level divisions of China by GDP，修订 1370039454）"
+    title_en: "Prefecture-level GDP per capita (Wikipedia compilation)"
+    publisher: "Wikipedia（第三方，据各省统计年鉴与中经数据）；核对用《中国统计年鉴》2022—2024 表 3-9（图片，人工转录）"
+    homepage: "https://en.wikipedia.org/wiki/List_of_prefecture-level_divisions_of_China_by_GDP"
+    vintage: "各省 2021—2023 不一；直辖市 2022"
+    license: "CC BY-SA 4.0；政府公开统计资料"
+    authority: "第三方（逐省对官方省 GDP 核对）"
+    seed: "data_seed/p2/wiki_prefecture_gdp/"
+    used_for: "gdp_per_cap 地市视角（P2）"
 
   - id: stats_income
     category: economy
@@ -134,6 +164,7 @@ sources:
     vintage: "2024"
     license: "政府公开统计年鉴"
     used_for: "人均可支配收入视角、民生与住房顾问"
+    p2_status: "P2 先做省级 2020：《中国统计年鉴—2021》表 6-18，种子 data_seed/p2/nbs_provincial_2020/"
 
   - id: stats_fiscal
     category: economy
@@ -146,6 +177,7 @@ sources:
     vintage: "2024"
     license: "政府公开财政信息"
     used_for: "人均财力视角、经济与财政顾问、双城 PK 指标"
+    p2_status: "P2 先做省级 2020：《中国统计年鉴—2021》表 7-5 地方一般公共预算收入 ÷ 七普常住人口，种子 data_seed/p2/nbs_provincial_2020/"
 
   - id: city_housing
     category: economy
@@ -249,6 +281,21 @@ sources:
     seed: "data_seed/p1/wri_power/"
     compliance_note: "风电、光伏登记装机仅覆盖官方约 24%、27%，省级清洁能源占比不作视角发布（2026-11-30 主人拍板）"
 
+  - id: official_power_capacity_2022
+    category: energy
+    fetch_mode: seed_verified
+    granularity: state
+    title: "2022 年分省发电装机容量（各省统计公报）"
+    title_en: "2022 Provincial Installed Capacity (provincial statistical communiques)"
+    publisher: "各省统计局与国家统计局调查总队年度统计公报（装机数多来自省电力公司）"
+    homepage: "https://www.stats.gov.cn/"
+    vintage: "2022 年末"
+    license: "政府公开统计资料"
+    authority: "官方"
+    seed: "data_seed/p2/official_power_capacity_2022/"
+    used_for: "clean_energy_share（P2 只入库未发布：完整口径 6 省、部分 2 省，低于 20 省门槛）"
+    compliance_note: "中电联 cec.org.cn robots.txt 全站禁止，未用；WAF、JS 校验、404 的省级站点不绕过"
+
 
   - id: usgs_mrds
     category: energy
@@ -287,6 +334,7 @@ sources:
     vintage: "2024"
     license: "政府公开统计公报"
     used_for: "R&D 研发投入强度视角（省级/重点城市口径）、科教创新顾问"
+    p2_status: "P2 省级 2020：《2020 年全国科技经费投入统计公报》附表 2，种子 data_seed/p2/nbs_provincial_2020/"
 
   # ==================== 5. 科研高校、中华奇观、文脉与重器 (4 项) ====================
   - id: moe_double_first_class

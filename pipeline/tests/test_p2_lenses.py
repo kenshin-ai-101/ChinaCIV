@@ -131,7 +131,9 @@ class P2LensTest(unittest.TestCase):
         for module in SEEDERS.values():
             digits = getattr(module, "LENS_DIGITS", 3)
             for lid, col, *_, scale, domain in module.LENS_SPECS:
-                expect = [None if v is None else round(float(v), digits) for v in LENSES[col].to_list()]
+                nd = digits.get(lid, 3) if isinstance(digits, dict) else digits
+                expect = [None if v is None else (int(round(v)) if nd == 0 else round(float(v), nd))
+                          for v in LENSES[col].to_list()]
                 self.assertEqual(world["lenses"][lid], expect, lid)
                 self.assertEqual((meta[lid]["scale"], meta[lid]["domain"]), (scale, list(domain)))
                 self.assertEqual(meta[lid]["granularity"], module.LENS_GRANULARITY.get(lid, "hex"))

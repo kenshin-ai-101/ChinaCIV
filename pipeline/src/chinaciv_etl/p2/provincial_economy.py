@@ -84,7 +84,7 @@ def report() -> dict:
 
 CATEGORY = "economy"
 USED_FOR = "省级人均可支配收入、人均一般公共预算收入、R&D 经费投入强度（2020）"
-LENS_DIGITS = 4
+LENS_DIGITS = {"income": 0, "fiscal_per_cap": 0, "rd_intensity": 4}
 _PROV = "省级口径（2020 年，国家统计局），格值为所在省的值，跨省界格取主导省。"
 
 

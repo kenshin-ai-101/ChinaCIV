@@ -238,6 +238,7 @@ def vintages() -> dict[str, str]:
 CATEGORY = "economy"
 USED_FOR = "地市人均 GDP（维基汇编，各省 2021–2023 不同年份）"
 LENS_GRANULARITY = {"gdp_per_cap": "city"}
+LENS_DIGITS = 0
 
 
 def LENS_EXTRA() -> dict:
