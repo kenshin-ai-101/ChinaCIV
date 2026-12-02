@@ -64,7 +64,8 @@ export const MapTooltip: React.FC<MapTooltipProps> = ({ x, y, picked, world, act
               </div>
               {c.gdp_yi_cny != null && (
                 <div className="col-span-2">
-                  2024 GDP <b className="font-mono-num" style={{ color: 'var(--y-gold)' }}>{formatGdpCny(c.gdp_yi_cny, locale)}</b>
+                  {c.gdp_year ? `${c.gdp_year} GDP ` : 'GDP '}
+                  <b className="font-mono-num" style={{ color: 'var(--y-gold)' }}>{formatGdpCny(c.gdp_yi_cny, locale)}</b>
                 </div>
               )}
             </div>

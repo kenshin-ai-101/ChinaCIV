@@ -21,10 +21,11 @@ class P3ExportTest(unittest.TestCase):
         self.assertEqual(len(self.states), 34)
         by_fips = {s["fips"]: s for s in self.states}
 
-        # Mainland 31 must have full official P2 census7, 2020 economy & 2023 3-sector GDP
+        # Mainland 31 must have full official P2 census7, 2024–2025 economy/R&D & 2024 3-sector GDP
         mainland = [s for s in self.states if s["is_mainland"]]
         self.assertEqual(len(mainland), 31)
         for s in mainland:
+            self.assertIsNotNone(s["pop_2024"], s["name"])
             self.assertIsNotNone(s["pop_2020"], s["name"])
             self.assertIsNotNone(s["pop_growth_pct"], s["name"])
             self.assertIsNotNone(s["aging_65"], s["name"])
@@ -33,6 +34,7 @@ class P3ExportTest(unittest.TestCase):
             self.assertIsNotNone(s["income_cny"], s["name"])
             self.assertIsNotNone(s["fiscal_yi"], s["name"])
             self.assertIsNotNone(s["rd_yi"], s["name"])
+            self.assertIsNotNone(s["gdp_2024_yi"], s["name"])
             self.assertIsNotNone(s["primary_yi"], s["name"])
             self.assertIsNotNone(s["secondary_yi"], s["name"])
             self.assertIsNotNone(s["tertiary_yi"], s["name"])
@@ -61,6 +63,9 @@ class P3ExportTest(unittest.TestCase):
         # Chengdu (510100) and Suzhou (320500) match verified P2 values
         self.assertEqual(by_id["510100"]["gdp_per_cap_cny"], 98149)
         self.assertEqual(by_id["320500"]["gdp_per_cap_cny"], 186024)
+        # Municipalities & SARs upgraded to 2025 official GDP
+        self.assertEqual(by_id["110000"]["gdp_year"], "2025")
+        self.assertEqual(by_id["310000"]["gdp_year"], "2025")
         # Taiwan cities keep hsr_stations as None
         self.assertIsNone(by_id["710100"]["hsr_stations"])
 
@@ -78,12 +83,17 @@ class P3ExportTest(unittest.TestCase):
 
     def test_nation_summary_aggregates(self) -> None:
         m31 = self.meta["nation"]["mainland_31"]
-        self.assertGreater(m31["primary_yi"], 80_000)
-        self.assertGreater(m31["secondary_yi"], 400_000)
-        self.assertGreater(m31["tertiary_yi"], 600_000)
-        self.assertAlmostEqual(m31["rd_yi"], 24_393.2, places=1)
+        self.assertGreater(m31["gdp_yi_cny"], 1_390_000)
+        self.assertGreater(m31["primary_yi"], 90_000)
+        self.assertGreater(m31["secondary_yi"], 480_000)
+        self.assertGreater(m31["tertiary_yi"], 750_000)
+        self.assertAlmostEqual(m31["fiscal_yi"], 119_272.25, places=2)
+        self.assertAlmostEqual(m31["rd_yi"], 39_287.7, places=1)
         self.assertGreater(m31["power_wri_mw"], 1_300_000)
         self.assertEqual(len(self.meta["nation"]["top_power_plants"]), 30)
+        sample = self.meta["nation"]["census_2025_sample"]
+        self.assertEqual(sample["vintage"], "2025-11-01")
+        self.assertEqual(sample["pop_wan"], 140545.0)
 
 
 if __name__ == "__main__":

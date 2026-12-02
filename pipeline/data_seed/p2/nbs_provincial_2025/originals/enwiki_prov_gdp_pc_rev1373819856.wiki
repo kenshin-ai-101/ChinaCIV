@@ -1,0 +1,630 @@
+{{short description|None}}
+
+{{China divisions by}}
+
+The article is about [[China]]'s [[Province-level divisions of China|first-level]] [[Administrative divisions of China|administrative divisions]] by their [[gross domestic product]] per capita for selected years. All figures are given in the national currency, [[renminbi]] (CNY) and in [[United States dollar|USD]], at nominal values. [[Purchasing power parity]] (PPP) indicators, which are measured in [[international dollar]]s and fluctuate frequently, and PPP data is not included in the main table, only included at the end of the entry. Purchasing power parity reference comes from the [[World Economic Outlook]] published by the [[International Monetary Fund]] (IMF). The [[list of renminbi exchange rates|average CNY exchange rate]] used here is from [[National Bureau of Statistics of China|China NBS]], and [[List of renminbi exchange rates#List of purchasing power parity exchange rates|CNY PPP exchange rates]] are estimated according to the IMF.
+
+Unless otherwise specified, GDP per capita is based on the annual average population. The annual average population, also referred to as the mid-year population, is calculated as the average of the resident populations at the end of two consecutive years.
+
+Since the implementation of reform and opening-up in mainland China in 1978, its economy has developed rapidly. In 1995, the GDP per capita of Beijing, Tianjin, and Shanghai exceeded US$1,000; by 2000, 10 provinces had GDP per capita above US$1,000, of which Beijing, Tianjin, and Shanghai exceeded US$2,000. Per capita GDP surpassed US$10,000 for the first time in Beijing (US$10,402) and Shanghai (US$10,593) in 2009. Mainland China's per capita GDP (US$10,083) exceeded US$10,000 for the first time in 2018, and 11 provinces—including Beijing, Shanghai, Jiangsu, Tianjin, Fujian, Zhejiang, Guangdong, Hubei, Chongqing,  Shandong and Inner Mongolia—had per capita GDP above US$10,000, with Beijing and Shanghai exceeding US$20,000 per capita in the same year. As of 2025, 22 provincial-level divisions in mainland China have a nominal GDP per capita above US$10,000, while 9 — including Yunnan, Qinghai, and Gansu — remain below this threshold. Beijing and Shanghai exceed US$30,000, and Jiangsu and Fujian have surpassed US$20,000.
+
+Apart from the national capital, Beijing, and the financial capital, Shanghai, coastal provinces lead China's per capita GDP rankings, as they are most heavily exposed to [[export-oriented industrialization]]. The [[Port|seaports]] in these provinces provide greater exposure to [[international trade]] and allow both local and foreign companies, which receive [[Foreign direct investment in China|foreign direct investment]] (FDI) in China, to [[export|export goods]] and access [[global market|global markets]] more efficiently.<ref>{{Cite journal |last1=Felice |first1=Emanuele |last2=Odoardi |first2=Iacopo |last3=D’Ingiullo |first3=Dario |date=2021-09-18 |title=The Chinese Inland-Coastal Inequality: The Role of Human Capital and the 2007–2008 Crisis Watershed |journal=Italian Economic Journal |volume=9 |issue=2 |pages=761–788 |language=en |doi=10.1007/s40797-021-00169-w |s2cid=240506688 |issn=2199-3238|doi-access=free }}</ref>
+
+For comparison purposes, this article also presents the GDP of the [[Hong Kong]] and [[Macau]] [[Special administrative regions of China|Special Administrative Regions]] (SARs), which maintain [[Customs territory|separate economic systems]] and currencies. Likewise, GDP indicators for the two SARs are presented in local currency, U.S. dollars, and at [[purchasing power parity]], with PPP data sourced from the IMF.{{ref|A}}
+
+==2025 map==
+
+{| class="wikitable"
+|''Map of Chinese provinces and SARs by GDP per capita in [[United States dollar|US$]]:''
+|-
+
+| <small>{{Color box|#66ccff|border=darkgray}} ＜$10,000 {{Color box|#007cc3|border=darkgray}} $10,000 - $15,000 {{Color box|#eea800|border=darkgray}} $15,000 - $20,000 {{Color box|#f57e00|border=darkgray}} $20,000 - $30,000 {{Color box|#c24119|border=darkgray}} $30,000 - $50,000 {{Color box|#e43114|border=darkgray}} ≧$50,000 </small> 
+|}
+
+{{Image label begin|image=China_edcp_location_map.svg|width=900}}
+
+{{Image label small|x=0.72|y=0.52|scale=900|text=[[Anhui|<span style="color:white;"><span style="background:#007cc3">12,156</span></span>]]}}
+{{Image label small|x=0.69|y=0.33|scale=900|text=[[Beijing|<span style="color:white;"><span style="background:#c24119">33,418</span></span>]]}}
+{{Image label small|x=0.54|y=0.56|scale=900|text=[[Chongqing|<span style="color:white;"><span style="background:#007cc3">14,821</span></span>]]}}
+{{Image label small|x=0.74|y=0.62|scale=900|text=[[Fujian|<span style="color:white;"><span style="background:#f57e00">20,107</span></span>]]}}
+{{Image label small|x=0.5|y=0.46|scale=900|text=[[Gansu|<span style="color:white;"><span style="background:#66ccff">7,825</span></span>]]}}
+{{Image label small|x=0.67|y=0.67|scale=900|text=[[Guangdong|<span style="color:white;"><span style="background:#eea800">15,928</span></span>]]}}
+{{Image label small|x=0.58|y=0.68|scale=900|text=[[Guangxi|<span style="color:white;"><span style="background:#66ccff">8,314</span></span>]]}}
+{{Image label small|x=0.54|y=0.62|scale=900|text=[[Guizhou|<span style="color:white;"><span style="background:#66ccff">8,549</span></span>]]}}
+{{Image label small|x=0.6|y=0.77|scale=900|text=[[Hainan|<span style="color:white;"><span style="background:#007cc3">10,796</span></span>]]}}
+{{Image label small|x=0.67|y=0.37|scale=900|text=[[Hebei|<span style="color:white;"><span style="background:#66ccff">9,371</span></span>]]}}
+{{Image label small|x=0.83|y=0.17|scale=900|text=[[Heilongjiang|<span style="color:white;"><span style="background:#66ccff">7,837</span></span>]]}}
+{{Image label small|x=0.64|y=0.47|scale=900|text=[[Henan|<span style="color:white;"><span style="background:#66ccff">9,548</span></span>]]}}
+{{Image label small|x=0.62|y=0.52|scale=900|text=[[Hubei|<span style="color:white;"><span style="background:#eea800">15,067</span></span>]]}}
+{{Image label small|x=0.62|y=0.6|scale=900|text=[[Hunan|<span style="color:white;"><span style="background:#007cc3">11,884</span></span>]]}}
+{{Image label small|x=0.65|y=0.27|scale=900|text=[[Inner Mongolia|<span style="color:white;"><span style="background:#eea800">15,705</span></span>]]}}
+{{Image label small|x=0.77|y=0.47|scale=900|text=[[Jiangsu|<span style="color:white;"><span style="background:#f57e00">23,385</span></span>]]}}
+{{Image label small|x=0.69|y=0.59|scale=900|text=[[Jiangxi|<span style="color:white;"><span style="background:#007cc3">11,236</span></span>]]}}
+{{Image label small|x=0.82|y=0.24|scale=900|text=[[Jilin|<span style="color:white;"><span style="background:#66ccff">9,087</span></span>]]}}
+{{Image label small|x=0.77|y=0.29|scale=900|text=[[Liaoning|<span style="color:white;"><span style="background:#007cc3">11,213</span></span>]]}}
+{{Image label small|x=0.52|y=0.42|scale=900|text=[[Ningxia|<span style="color:white;"><span style="background:#007cc3">10,917</span></span>]]}}
+{{Image label small|x=0.36|y=0.43|scale=900|text=[[Qinghai|<span style="color:white;"><span style="background:#66ccff">9,739</span></span>]]}}
+{{Image label small|x=0.56|y=0.47|scale=900|text=[[Shaanxi|<span style="color:white;"><span style="background:#007cc3">12,973</span></span>]]}}
+{{Image label small|x=0.71|y=0.41|scale=900|text=[[Shandong|<span style="color:white;"><span style="background:#007cc3">14,359</span></span>]]}}
+{{Image label small|x=0.816|y=0.504|scale=900|text=[[Shanghai|<span style="color:white;"><span style="background:#c24119">31,976</span></span>]]}}
+{{Image label small|x=0.615|y=0.4|scale=900|text=[[Shanxi|<span style="color:white;"><span style="background:#007cc3">10,391</span></span>]]}}
+{{Image label small|x=0.46|y=0.55|scale=900|text=[[Sichuan|<span style="color:white;"><span style="background:#007cc3">11,357</span></span>]]}}
+{{Image label small|x=0.73|y=0.36|scale=900|text=[[Tianjin|<span style="color:white;"><span style="background:#eea800">19,036</span></span>]]}}
+{{Image label small|x=0.20|y=0.50|scale=900|text=[[Tibet Autonomous Region|<span style="color:white;"><span style="background:#007cc3">11,410</span></span>]]}}
+{{Image label small|x=0.20|y=0.30|scale=900|text=[[Xinjiang|<span style="color:white;"><span style="background:#007cc3">11,421</span></span>]]}}
+{{Image label small|x=0.44|y=0.66|scale=900|text=[[Yunnan|<span style="color:white;"><span style="background:#66ccff">9,866</span></span>]]}}
+{{Image label small|x=0.77|y=0.55|scale=900|text=[[Zhejiang|<span style="color:white;"><span style="background:#eea800">19,798</span></span>]]}}
+{{Image label small|x=0.71|y=0.70|scale=900|text=[[Hong Kong|<span style="color:white;"><span style="background:#e43114">56,893</span></span>]]}}
+{{Image label small|x=0.69|y=0.72|scale=900|text=[[Macao|<span style="color:white;"><span style="background:#e43114">74,465</span></span>]]}}
+
+{{Image label end}}
+
+==2025 data==
+{{Static row numbers}}
+{| class="wikitable sortable static-row-numbers col2center" style="text-align:right;"
+|+ List of 31 provincial-level administrative divisions in mainland China by nominal GDP  per capita of 2025 {{normal|(current price, {{abbr|based on mid-yr pop.|based on mid-year population}}<ref name="population" />)}}
+
+|-
+! colspan="7" align="center" |preliminary budget data<br>{{normal|average exchange rate in 2025:{{abbr|CNY|Chinese yuan (renminbi)}} 7.1429 per [[United States dollar|U.S. dollar]], {{abbr|CNY|Chinese yuan (renminbi)}} 3.3992 per [[International dollar|intl.dollar]] }}<ref name="EXrate" /><ref name="IMFPPP" />
+
+|- align=center
+!style="text-align:center;" rowspan="2"| provinces
+!style="text-align:center;" colspan="3"| GDP per capita
+! colspan="3" style="text-align:center;" | reference index
+
+|- align=center 
+! {{normal|[[Renminbi|CNY]]}}
+! {{normal|[[United States dollar|USD]]}}
+! {{normal|[[International dollar|intl.$]]<br> {{small |([[Purchasing power parity|ppp]])}} }}
+! {{normal| {{small |share}}<br>(%)}}
+! {{normal| {{small |{{abbr|CNY mil. of <br>GDP|CNY millions of GDP }}}} }}
+! {{normal| thousands<br>{{small |of {{abbr|mid-yr pop.|mid-year population}}}} }}
+
+|- align=right
+! align=left| {{small |[[Mainland China|China (mainland)]]}} !! 99,665 || 13,953 || 29,322 || 100 || 140,187,920 || 1,406,585.0
+
+|- align=right class="static-row-numbers-norank" bgcolor="#FFFFCC"
+| align=left|[[Macau]]<ref name="HMT" /> || 531,553 || 74,465 || 134,485 || 541 || 371,623 || 688.6 
+
+|- align=right class="static-row-numbers-norank" bgcolor="#FFFFCC"
+| align=left|[[Hong Kong]]<ref name="HMT" /> ||  406,411 || 56,893|| 80,323 || 408 || 3,052,473 || 7,498.9 
+
+|- align=right
+|align=left|[[Beijing]]<ref name="beijing">{{cite press release | url=https://www.beijing.gov.cn/zhengce/zhengcefagui/202603/t20260325_4565678.html | title=Statistical communiqué of Beijing on the  2025 national economic and social development / zh: 北京市2025年国民经济和社会发展统计公报 | publisher=beijing.gov.cn |date=March 25, 2026 |access-date=April 18, 2026  }}</ref> || 238,705 || 33,418 || 70,224 || 240 || 5,207,340 || 21,815.0 
+
+|- align=right
+|align=left|[[Shanghai]]<ref name="shanghai">{{cite press release | url=https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html | title=Statistical communiqué of shanghai on the  2025 national economic and social development / zh: 上海市2025年国民经济和社会发展统计公报 | publisher=shanghai.gov.cn |date=March 30, 2026 |access-date=April 18, 2026}}</ref> || 228,403 || 31,976 || 67,193 || 229 || 5,670,871 || 24,828.4 
+
+|- align=right
+|align=left|[[Jiangsu]]<ref name="jiangsu">{{cite press release | url=https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html | title=Statistical communiqué of Jiangsu on the  2025 national economic and social development / zh: 江苏省2025年国民经济和社会发展统计公报 | publisher=jiangsu.gov.cn |date=March 16, 2026 |access-date=April 18, 2026}}</ref> || 167,040 || 23,385 || 49,141 || 168 || 14,235,150 || 85,220.0 
+
+|- align=right
+|align=left|[[Fujian]]<ref name="fujian">{{cite press release | url=https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html | title=Statistical communiqué of Fujian on the  2025 national economic and social development / zh: 福建省2025年国民经济和社会发展统计公报 | publisher=fujian.gov.cn |date=March 16, 2026 |access-date=April 18, 2026}}</ref> || 143,623 || 20,107 || 42,252 || 144 || 6,019,945 || 41,915.0 
+
+|- align=right
+|align=left|[[Zhejiang]]<ref name="zhejiang">{{cite press release | url=https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html | title=Statistical communiqué of Zhejiang on the  2025 national economic and social development / zh: 浙江省2025年国民经济和社会发展统计公报 | publisher=zhejiang.gov.cn |date=March 3, 2026 |access-date=April 18, 2026}}</ref> || 141,418 || 19,798 || 41,603 || 142 || 9,454,500 || 66,855.0 
+
+|- align=right
+|align=left|[[Tianjin]]<ref name="tianjin">{{cite press release | url=https://www.tj.gov.cn/sq/tjgb/202603/t20260327_7271193.html | title=Statistical communiqué of Tianjin on the  2025 national economic and social development / zh: 天津市2025年国民经济和社会发展统计公报 | publisher=tianjin.gov.cn |date=March 27, 2026 |access-date=April 18, 2026}}</ref> || 135,972 || 19,036 || 40,001 || 136 || 1,853,982 || 13,635.0 
+
+|- align=right
+|align=left|[[Guangdong]]<ref name="guangdong">{{cite press release | url=http://stats.gd.gov.cn/tjgb/content/post_4876564.html | title=Statistical communiqué of Guangdong on the  2025 national economic and social development / zh: 广东省2025年国民经济和社会发展统计公报 | publisher=guangdong.gov.cn |date=March 31, 2026 |access-date=April 18, 2026}}</ref> || 113,769 || 15,928 || 33,469 || 114 || 14,584,676 || 128,195.0 
+
+|- align=right
+|align=left| {{small |[[Inner Mongolia]]}}<ref name="nmg">{{cite press release | url=https://www.nmg.gov.cn/tjsj/tjsj/tjgb/202604/t20260409_2886936.html | title=Statistical communiqué of Inner Mongolia on the  2025 national economic and social development / zh: 内蒙古自治区2025年国民经济和社会发展统计公报 | publisher=Inner Mongolia.gov.cn |date=April 9, 2026 |access-date=April 18, 2026}}</ref> || 112,181 || 15,705 || 33,002 || 113 || 2,671,030 || 23,810.0 
+
+|- align=right
+|align=left|[[Hubei]]<ref name="hubei">{{cite press release | url=https://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202603/t20260318_5894639.shtml | title=Statistical communiqué of Hubei on the  2025 national economic and social development / zh: 湖北省2025年国民经济和社会发展统计公报 | publisher=hubei.gov.cn |date=March 18, 2026 |access-date=April 18, 2026}}</ref> || 107,619 || 15,067 || 31,660 || 108 || 6,266,090 || 58,225.0 
+
+|- align=right
+|align=left|[[Chongqing]]<ref name="chongqing">{{cite press release | url=http://www.cq.gov.cn/zwgk/zfxxgkml/sjfb_120853/tjgb/202603/t20260326_15568523.html | title=Statistical communiqué of Chongqing on the  2025 national economic and social development / zh: 重庆市2025年国民经济和社会发展统计公报 | publisher=chongqing.gov.cn |date=March 26, 2026 |access-date=April 18, 2026}}</ref> || 105,862 || 14,821 || 31,143 || 106 || 3,375,793 || 31,888.7 
+
+|- align=right
+|align=left|[[Shandong]]<ref name="shandong">{{cite press release | url=http://tjj.shandong.gov.cn/art/2026/3/3/art_6196_10322526.html | title=Statistical communiqué of Shandong on the  2025 national economic and social development / zh: 山东省2025年国民经济和社会发展统计公报 | publisher=shandong.gov.cn |date=March 3, 2026 |access-date=April 18, 2026}}</ref> || 102,566 || 14,359 || 30,174 || 103 || 10,319,750 || 100,615.9 
+
+|- align=right
+|align=left|[[Shaanxi]]<ref name="shaanxi">{{cite press release | url=https://www.shaanxi.gov.cn/xw/sxyw/202604/t20260415_3630026.html | title=Statistical communiqué of shaanxi on the  2025 national economic and social development / zh: 陕西省2025年国民经济和社会发展统计公报 | publisher=shaanxi.gov.cn |date=April 15, 2026 |access-date=April 18, 2026}}</ref> || 92,663 || 12,973 || 27,260 || 93 || 3,655,110 || 39,445.0 
+
+|- align=right
+|align=left|[[Anhui]]<ref name="anhui">{{cite press release | url=https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565504431.html | title=Statistical communiqué of Anhui on the  2025 national economic and social development / zh: 安徽省2025年国民经济和社会发展统计公报 | publisher=anhui.gov.cn |date=March 19, 2026 |access-date=April 18, 2026}}</ref> || 86,832 || 12,156 || 25,545 || 87 || 5,298,900 || 61,025.0 
+
+|- align=right
+|align=left|[[Hunan]]<ref name="hunan">{{cite press release | url=https://www.hunan.gov.cn/hnszf/zfsj/tjgb/202603/t20260325_33941663.html | title=Statistical communiqué of Hunan on the  2025 national economic and social development / zh: 湖南省2025年国民经济和社会发展统计公报 | publisher=hunan.gov.cn |date=March 25, 2026 |access-date=April 18, 2026}}</ref> || 84,888 || 11,884 || 24,973 || 85 || 5,530,870 || 65,155.0 
+
+|- align=right
+|align=left|[[Xinjiang]]<ref name="xinjiang">{{cite press release | url=https://www.btzx.com.cn/web/2026/3/20/ARTI1773975662734763.html | title=Statistical communiqué of Xinjiang on the  2025 national economic and social development / zh: 新疆维吾尔自治区2025年国民经济和社会发展统计公报 | publisher=xinjiang.gov.cn |date=March 20, 2026 |access-date=April 18, 2026}}</ref> || 81,577 || 11,421 || 23,999 || 82 || 2,146,214 || 26,309.0 
+
+|- align=right
+|align=left|[[Tibet Autonomous Region|Tibet]]<ref name="xz">{{cite press release | url=https://www.xizang.gov.cn/zwgk/zfsj/ndtjgb/202603/t20260331_532204.html | title=Statistical communiqué of Tibet on the  2025 national economic and social development / zh: 西藏自治区2025年国民经济和社会发展统计公报 | publisher=tibet.gov.cn |date=March 20, 2026 |access-date=April 18, 2026}}</ref> || 81,502 || 11,410 || 23,977 || 82 || 303,189 || 3,720.0 
+
+|- align=right
+|align=left|[[Sichuan]]<ref name="Sichuan">{{cite press release | url=https://tjj.sc.gov.cn/scstjj/c112117/2026/3/17/86108cdfd24d4938b7eadd70bdd1ffcf.shtml | title=Statistical communiqué of Sichuan on the  2025 national economic and social development / zh: 四川省2025年国民经济和社会发展统计公报 | publisher=Sichuan.gov.cn |date=March 17, 2026 |access-date=April 18, 2026}}</ref>  || 81,124 || 11,357 || 23,866 || 81 || 6,766,530 || 83,410.0 
+
+|- align=right
+|align=left|[[Jiangxi]]<ref name="jiangxi">{{cite press release | url=https://www.jiangxi.gov.cn/jxsrmzf/zxfb/pc/content/content_2037309510965067776.html | title=Statistical communiqué of Jiangxi on the  2025 national economic and social development / zh: 江西省2025年国民经济和社会发展统计公报 | publisher=jiangxi.gov.cn |date=March 27, 2026 |access-date=April 18, 2026}}</ref> || 80,258 || 11,236 || 23,611 || 81 || 3,602,000 || 44,880.0 
+
+|- align=right
+|align=left|[[Liaoning]]<ref name="liaoning">{{cite press release | url=https://tjj.ln.gov.cn/uiFramework/js/pdfjs/web/viewer.html?file=/tjj/articleFileDir/2026-03/31/7d0ebeac0ed3499da6e4aa0f94acf972/2026033115100327617.pdf&aisite-article-file=tjj,7d0ebeac0ed3499da6e4aa0f94acf972,2026-03-31%2015:10:25 | title=Statistical communiqué of Liaoning on the  2025 national economic and social development / zh: 辽宁省2025年国民经济和社会发展统计公报 | publisher=liaoning.gov.cn |date=March 31, 2026 |access-date=April 18, 2026}}</ref> || 80,094 || 11,213 || 23,563 || 80 || 3,318,290 || 41,430.0 
+
+|- align=right
+|align=left|[[Ningxia]]<ref name="Ningxia">{{cite press release | url=https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202604/t20260409_5213277.html | title=Statistical communiqué of Ningxia on the  2025 national economic and social development / zh: 宁夏回族自治区2025年国民经济和社会发展统计公报 | publisher=Ningxia.gov.cn |date=April 8, 2026 |access-date=April 18, 2026}}</ref> || 77,981 || 10,917 || 22,941 || 78 || 569,649 || 7,305.0 
+
+|- align=right
+|align=left|[[Hainan]]<ref name="hainan">{{cite press release | url=https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_88252/202602/t20260226_4032927.html | title=Statistical communiqué of Hainan on the  2025 national economic and social development / zh: 海南省2025年国民经济和社会发展统计公报 | publisher=hainan.gov.cn |date=February 26, 2026 |access-date=April 18, 2026}}</ref> || 77,117 || 10,796 || 22,687 || 77 || 810,885 || 10,515.0 
+
+|- align=right
+|align=left|[[Shanxi]]<ref name="shanxi">{{cite press release | url=https://www.shanxi.gov.cn/zjsx/zlssx/shjj/202203/t20220324_6045043.shtml | title=Statistical communiqué of Shanxi on the  2025 national economic and social development / zh: 山西省2025年国民经济和社会发展统计公报 | publisher=shanxi.gov.cn |date=March 25, 2026 |access-date=April 18, 2026}}</ref> || 74,224 || 10,391 || 21,836 || 74 || 2,549,568 || 34,349.9 
+
+|- align=right
+|align=left|[[Yunnan]]<ref name="yunnan">{{cite press release | url=https://www.yn.gov.cn/sjfb/tjgb/202603/t20260331_325497.html | title=Statistical communiqué of Yunnan on the  2025 national economic and social development / zh: 云南省2025年国民经济和社会发展统计公报 | publisher=Yunnan.gov.cn |date=March 31, 2026 |access-date=April 18, 2026}}</ref> || 70,472 || 9,866 || 20,732 || 71 || 3,276,578 || 46,495.0 
+
+|- align=right
+|align=left|[[Qinghai]]<ref name="qinghai">{{cite press release | url=http://tjj.qinghai.gov.cn/tjData/yearBulletin/ | title=Statistical communiqué of Qinghai on the  2025 national economic and social development / zh: 青海省2025年国民经济和社会发展统计公报 | publisher=qinghai.gov.cn |date=March 2, 2026 |access-date=April 18, 2026}}</ref> || 69,567 || 9,739 || 20,466 || 70 || 412,184 || 5,925.0 
+
+|- align=right
+|align=left|[[Henan]]<ref name="henan">{{cite press release | url=https://www.henan.gov.cn/2026/04-16/3343041.html | title=Statistical communiqué of Henan on the  2025 national economic and social development / zh: 河南省2025年国民经济和社会发展统计公报 | publisher=Henan.gov.cn |date=April 16, 2026 |access-date=April 18, 2026}}</ref> || 68,201 || 9,548 || 20,064 || 68 || 6,663,279 || 97,700.0 
+
+|- align=right
+|align=left|[[Hebei]]<ref name="hebei">{{cite press release | url=http://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101773197987906.html | title=Statistical communiqué of Hebei on the  2025 national economic and social development / zh: 河北省2025年国民经济和社会发展统计公报 | publisher=hebei.gov.cn |date=April 13, 2026 |access-date=April 18, 2026}}</ref> || 66,936 || 9,371 || 19,692 || 67 || 4,930,520 || 73,660.0 
+
+|- align=right
+|align=left|[[Jilin]]<ref name="jilin">{{cite press release | url=https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202604/t20260427_3627028.html | title=Statistical communiqué of Jilin on the  2025 national economic and social development / zh:吉林省2025年国民经济和社会发展统计公报 | publisher=jilin.gov.cn |date=April 27, 2026 |access-date=May 5, 2026}}</ref> || 64,906||9,087 || 19,094||65||1,497,388||23,070.0 
+
+|- align=right
+|align=left|[[Guizhou]]<ref name="guizhou">{{cite press release | url=http://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202604/t20260415_90011027.html | title=Statistical communiqué of guizhou on the  2025 national economic and social development / zh: 贵州省2025年国民经济和社会发展统计公报 | publisher=guizhou.gov.cn |date=April 15, 2026 |access-date=April 18, 2026}}</ref> || 61,066 || 8,549 || 17,965 || 61 || 2,356,217 || 38,585.0 
+
+|- align=right
+|align=left|[[Guangxi]]<ref name="guangxi">{{cite press release | url=http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t27449418.shtml | title=Statistical communiqué of Guangxi on the  2025 national economic and social development / zh: 广西壮族自治区2025年国民经济和社会发展统计公报 | publisher=guangxi.gov.cn |date=April 9, 2026 |access-date=April 18, 2026}}</ref> || 59,384 || 8,314 || 17,470 || 60 || 2,972,749 || 50,060.0 
+
+|- align=right
+|align=left|[[Heilongjiang]]<ref name="heilongjiang">{{cite press release | url=https://tjj.hlj.gov.cn/tjj/c106779/202603/c00_31925539.shtml | title=Statistical communiqué of Heilongjiang on the  2025 national economic and social development / zh: 黑龙江省2025年国民经济和社会发展统计公报 | publisher=Heilongjiang.gov.cn |date=March 31, 2026 |access-date=April 18, 2026}}</ref> || 55,980 || 7,837 || 16,469 || 56 || 1,687,800 || 30,150.0 
+
+|- align=right
+|align=left|[[Gansu]]<ref name="gansu">{{cite press release | url=https://tjj.gansu.gov.cn/tjj/c109457/202603/174305297.shtml | title=Statistical communiqué of Gansu on the  2025 national economic and social development / zh: 黑龙江省2025年国民经济和社会发展统计公报 | publisher=gansu.gov.cn |date=March 13, 2026 |access-date=April 18, 2026}}</ref> || 55,897 || 7,825 || 16,444 || 56 || 1,369,750 || 24,505.0 
+
+|}
+
+
+== Main Year (Nominal GDP per capita) ==
+
+=== GDPpc by national currency (renminbi)  in main years ===
+{{Static row numbers}}
+{| class="wikitable sortable static-row-numbers col2center" style="text-align:right;"
+|+ GDP per capita in Chinese provincial-level divisions by Chinese yuan (renminbi)<ref name="China NBS GDP data" /><br>{{normal|(revision based on the 5th econ-census)}}<ref name="5th-economic-census" />
+
+|- class="static-row-header" style="text-align:center;vertical-align:bottom;"
+! year !!2025{{small|(p)}} !! 2024{{small|(r)}} !! 2023 !! 2022 !! 2021 !! 2020 !! 2010 !! 2000
+
+|- class="static-row-header " style="font-weight:bold;" 
+!style=text-align:center|[[Mainland China|{{small|China (mainland)}}]] || 99,665||95,677||91,746||87,385||83,111||73,338||31,341||8,024 
+
+|- align=right class="static-row-numbers-norank" bgcolor="#FFFFCC"
+| align=left|[[Macau]]<ref name="HMT" /> || 531,553||511,555||469,267||260,611||289,158||255,142||346,177|| 
+
+|- || align=right || class="static-row-numbers-norank" || bgcolor="#FFFFCC"
+| align=left|[[Hongkong]]<ref name="HMT" /> ||  406,411||387,804||356,487||322,852||321,618||320,403||219,471||211,601 
+
+|- align=right
+|align=left|  [[Beijing]] || 238,705||228,167||216,722||206,826||202,607||175,856||80,692||25,405
+
+|- align=right
+|align=left|  [[Shanghai]] || 228,403||217,140||207,193||195,788||189,107||167,454||81,186||30,730
+
+|- align=right
+|align=left|  [[Jiangsu]] || 167,040||160,694||153,658||146,374||141,153||123,411||53,798||11,878
+
+|- align=right
+|align=left|  [[Fujian]] || 143,623||137,920||130,932||124,417||118,837||105,283||41,409||11,313
+
+|- align=right
+|align=left|  [[Zhejiang]] || 141,418||135,565||129,687||123,153||118,028||104,593||52,047||13,585
+
+|- align=right
+|align=left|  [[Tianjin]] || 135,972||132,143||126,232||121,261||116,618||102,675||55,335||16,412
+
+|- align=right
+|align=left|  [[Guangdong]] || 113,769||111,146||108,745||104,611||100,820||90,558||45,521||12,993
+
+|- align=right
+|align=left|  {{small|[[Inner Mongolia]]}} || 112,181||110,011||104,317||99,128||89,880||73,156||33,842||6,554
+
+|- align=right
+|align=left|  [[Hubei]] || 107,619||102,832||97,234||91,563||86,554||73,711||28,818||6,176
+
+|- align=right
+|align=left|  [[Chongqing]] || 105,862||100,903||95,610||89,562||87,502||78,656||28,505||6,451
+
+|- align=right
+|align=left|  [[Shandong]] || 102,566||97,575||92,878||88,053||83,440||73,362||36,148||9,338
+
+|- align=right
+|align=left|  [[Shaanxi]] || 92,663||89,915||85,929||83,529||77,068||66,583||26,730||5,022
+
+|- align=right
+|align=left|  [[Anhui]] || 86,832||82,694||78,752||74,387||70,556||63,341||22,294||5,284
+
+|- align=right
+|align=left|  [[Hunan]] || 84,888||81,225||76,932||72,521||68,971||62,768||24,376||5,485
+
+|- align=right
+|align=left|  [[Xinjiang]] || 81,577||78,660||75,616||71,679||64,845||55,398||25,001||7,429
+
+|- align=right
+|align=left|  [[Tibet Autonomous Region|Tibet]] || 81,502||75,237||69,489||61,244||58,609||53,825||17,497||4,607
+
+|- align=right
+|align=left|  [[Sichuan]] || 81,124||77,333||73,293||68,804||65,856||59,138||21,524||4,886
+
+|- align=right
+|align=left|  [[Jiangxi]] || 80,258||75,862||72,271||69,802||66,043||57,167||21,370||4,840
+
+|- align=right
+|align=left|  [[Liaoning]] || 80,094||78,236||74,925||70,590||67,117||60,570||32,368||11,259
+
+|- align=right
+|align=left|  [[Ningxia]] || 77,981||75,484||73,696||71,137||64,543||56,136||25,363||5,428
+
+|- align=right
+|align=left|  [[Hainan]] || 77,117||75,903||73,335||67,541||64,063||56,211||23,932||6,864
+
+|- align=right
+|align=left|  [[Shanxi]] || 74,224||73,769||74,999||73,705||66,249||52,105||25,722||5,772
+
+|- align=right
+|align=left|  [[Yunnan]] || 70,472||67,612||65,334||62,456||59,276||53,443||17,160||4,867
+
+|- align=right
+|align=left|  [[Qinghai]] || 69,567||66,568||64,747||61,857||58,067||52,081||20,728||5,191
+
+|- align=right
+|align=left|  [[Henan]] || 68,201||64,888||61,592||59,537||58,320||54,592||23,892||5,401
+
+|- align=right
+|align=left|  [[Hebei]] || 66,936||64,352||61,649||58,109||55,265||49,388||25,659||7,019
+
+|- align=right
+|align=left|  [[Jilin]] || 64,906||61,689||59,495||55,564||56,268||51,576||23,714||6,679
+
+|- align=right
+|align=left|  [[Guizhou]] || 61,066||58,685||55,728||53,398||51,677||47,517||13,066||2,787
+
+|- align=right
+|align=left|  [[Guangxi]] || 59,384||57,071||54,599||52,399||50,341||44,497||18,407||4,431
+
+|- align=right
+|align=left|  [[Heilongjiang]] || 55,980||54,102||53,468||52,568||48,579||43,573||22,026||7,585
+
+|- align=right
+|align=left|  [[Gansu]] || 55,897||52,825||49,811||46,381||42,508||37,218||15,592||4,197
+|}
+
+=== GDPpc by US dollar in main years ===
+{{Static row numbers}}
+{| class="wikitable sortable static-row-numbers col2center" style="text-align:right;"
+|+ GDP per capita in Chinese provincial-level divisions<ref name="China NBS GDP data" /> by US dollar<ref name="EXrate"/><br>{{normal|(revision based on the 5th econ-census)}}<ref name="5th-economic-census" />
+
+|- class="static-row-header" style="text-align:center;vertical-align:bottom;"
+! year !! 2025{{small|(p)}} !!2024{{small|(r)}} !!2023!!2022!!2021!!2020!!2010!!2000
+
+|- class="static-row-header" style="text-align:center;vertical-align:bottom;"
+!CN¥ per US dollar!!7.1429!!7.1217!!7.0467!!6.7261!!6.4515!!6.8976!!6.7695!!8.2784
+
+|- class="static-row-header " style="font-weight:bold;" 
+!style=text-align:center|[[Mainland China|China {{small|(mainland)}}]] ||13,953||13,435||13,020||12,992||12,882||10,632||4,630||969
+
+|- align=right class="static-row-numbers-norank" bgcolor="#FFFFCC"
+| align=left|[[Macau]]<ref name="HMT" /> || 74,465 || 71,869 || 66,735 || 37,053 || 44,839 || 37,008 || 51,139 ||
+
+|- || align=right || class="static-row-numbers-norank" || bgcolor="#FFFFCC"
+| align=left|[[Hongkong]]<ref name="HMT" /> || 56,893 || 54,445 || 50,580 || 47,998 || 49,849 || 46,446 || 32,421 || 25,574
+
+|- align=right
+|align=left|  [[Beijing]] || 33,418||32,038||30,755||30,750||31,405||25,495||11,920||3,069
+
+|- align=right
+|align=left|  [[Shanghai]] || 31,976||30,490||29,403||29,109||29,312||24,277||11,993||3,712
+
+|- align=right
+|align=left|  [[Jiangsu]] || 23,385||22,564||21,806||21,762||21,879||17,892||7,947||1,435
+
+|- align=right
+|align=left|  [[Fujian]] || 20,107||19,366||18,581||18,498||18,420||15,264||6,117||1,367
+
+|- align=right
+|align=left|  [[Zhejiang]] || 19,798||19,035||18,404||18,310||18,295||15,164||7,688||1,641
+
+|- align=right
+|align=left|  [[Tianjin]] || 19,036||18,555||17,914||18,028||18,076||14,886||8,174||1,983
+
+|- align=right
+|align=left|  [[Guangdong]] || 15,928||15,607||15,432||15,553||15,627||13,129||6,724||1,570
+
+|- align=right
+|align=left|  {{small|[[Inner Mongolia]]}} || 15,705||15,447||14,804||14,738||13,932||10,606||4,999||792
+
+|- align=right
+|align=left|  [[Hubei]] || 15,067||14,439||13,799||13,613||13,416||10,686||4,257||746
+
+|- align=right
+|align=left|  [[Chongqing]] || 14,821||14,168||13,568||13,316||13,563||11,403||4,211||779
+
+|- align=right
+|align=left|  [[Shandong]] || 14,359||13,701||13,180||13,091||12,933||10,636||5,340||1,128
+
+|- align=right
+|align=left|  [[Shaanxi]] || 12,973||12,625||12,194||12,419||11,946||9,653||3,949||607
+
+|- align=right
+|align=left|  [[Anhui]] || 12,156||11,612||11,176||11,059||10,936||9,183||3,293||638
+
+|- align=right
+|align=left|  [[Hunan]] || 11,884||11,405||10,917||10,782||10,691||9,100||3,601||663
+
+|- align=right
+|align=left|  [[Xinjiang]] || 11,421||11,045||10,731||10,657||10,051||8,031||3,693||897
+
+|- align=right
+|align=left|  [[Tibet Autonomous Region|Tibet]] || 11,410||10,564||9,861||9,105||9,085||7,803||2,585||557
+
+|- align=right
+|align=left|  [[Sichuan]] || 11,357||10,859||10,401||10,229||10,208||8,574||3,180||590
+
+|- align=right
+|align=left|  [[Jiangxi]] || 11,236||10,652||10,256||10,378||10,237||8,288||3,157||585
+
+|- align=right
+|align=left|  [[Liaoning]] || 11,213||10,986||10,633||10,495||10,403||8,781||4,781||1,360
+
+|- align=right
+|align=left|  [[Ningxia]] || 10,917||10,599||10,458||10,576||10,004||8,138||3,747||656
+
+|- align=right
+|align=left|  [[Hainan]] || 10,796||10,658||10,407||10,042||9,930||8,149||3,535||829
+
+|- align=right
+|align=left|  [[Shanxi]] || 10,391||10,358||10,643||10,958||10,269||7,554||3,800||697
+
+|- align=right
+|align=left|  [[Yunnan]] || 9,866||9,494||9,272||9,286||9,188||7,748||2,535||588
+
+|- align=right
+|align=left|  [[Qinghai]] || 9,739||9,347||9,188||9,197||9,001||7,551||3,062||627
+
+|- align=right
+|align=left|  [[Henan]] || 9,548||9,111||8,741||8,852||9,040||7,915||3,529||652
+
+|- align=right
+|align=left|  [[Hebei]] || 9,371||9,036||8,749||8,639||8,566||7,160||3,790||848
+
+|- align=right
+|align=left|  [[Jilin]] || 9,087||8,662||8,443||8,261||8,722||7,477||3,503||807
+
+|- align=right
+|align=left|  [[Guizhou]] || 8,549||8,240||7,908||7,939||8,010||6,889||1,930||337
+
+|- align=right
+|align=left|  [[Guangxi]] || 8,314||8,014||7,748||7,790||7,803||6,451||2,719||535
+
+|- align=right
+|align=left|  [[Heilongjiang]] || 7,837||7,597||7,588||7,816||7,530||6,317||3,254||916
+
+|- align=right
+|align=left|  [[Gansu]] || 7,826||7,417||7,069||6,896||6,589||5,396||2,303||507
+|}
+
+=== GDPpc by PPP [[International dollar|intl dollar]] in main years ===
+{{Static row numbers}}
+{| class="wikitable sortable static-row-numbers col2center" style="text-align:right;"
+|+ GDP per capita in Chinese provincial-level divisions<ref name="China NBS GDP data" /> {{small|by purchasing power parity ([[International dollar|intl dollar]])}}<br>{{normal|reference only here for the frequent changes in the ppp indicator}} <br>{{small|(based on the WEO published in April 2026 by IMF}}<ref name="IMFPPP" /> {{small|and revision based on the 5th econ-census)}}<ref name="5th-economic-census" />
+
+|- class="static-row-header" style="text-align:center;vertical-align:bottom;"
+! year !! 2025{{small|(p)}} !!2024{{small|(r)}} !!2023!!2022!!2021!!2020!!2010!!2000
+
+|- class="static-row-header" style="text-align:center;vertical-align:bottom;"
+!{{small|CN¥ per [[International dollar|intl dollar]]}} || 3.3992||3.5311||3.6451||3.7959||3.9874||4.0147||3.7026||3.0262
+
+|- class="static-row-header " style="font-weight:bold;" 
+!style=text-align:center|[[Mainland China|{{small|China (mainland)}}]] || 29,320||27,096||25,170||23,021||20,843||18,267||8,465||2,652
+
+|- align=right class="static-row-numbers-norank" bgcolor="#FFFFCC"
+| align=left|[[Macau]]<ref name="HMT" /> || 134,485 || 126,904 || 115,590 || 64,613 || 73,300 || 57,270 || 103,229 ||	
+
+|- || align=right || class="static-row-numbers-norank" || bgcolor="#FFFFCC"
+| align=left|[[Hongkong]]<ref name="HMT" /> ||  80,323 || 75,578 || 71,597 || 67,429 || 65,988 || 58,613 || 45,407 || 25,972
+
+|- align=right
+|align=left|  [[Beijing]]||70,224||64,616||59,456||54,487||50,812||43,803||21,793||8,395
+
+|- align=right
+|align=left|  [[Shanghai]]||67,193||61,494||56,842||51,579||47,426||41,710||21,927||10,155
+
+|- align=right
+|align=left|  [[Jiangsu]]||49,141||45,508||42,155||38,561||35,400||30,740||14,530||3,925
+
+|- align=right
+|align=left|  [[Fujian]]||42,252||39,059||35,920||32,777||29,803||26,224||11,184||3,738
+
+|- align=right
+|align=left|  [[Zhejiang]]||41,603||38,392||35,578||32,444||29,600||26,053||14,057||4,489
+
+|- align=right
+|align=left|  [[Tianjin]]||40,001||37,423||34,631||31,945||29,247||25,575||14,945||5,423
+
+|- align=right
+|align=left|  [[Guangdong]]||33,469||31,476||29,833||27,559||25,285||22,557||12,294||4,294
+
+|- align=right
+|align=left|  {{small|[[Inner Mongolia]]}} ||33,002||31,155||28,618||26,114||22,541||18,222||9,140||2,166
+
+|- align=right
+|align=left|  [[Hubei]]||31,660||29,122||26,675||24,122||21,707||18,360||7,783||2,041
+
+|- align=right
+|align=left|  [[Chongqing]]||31,143||28,576||26,230||23,594||21,945||19,592||7,699||2,132
+
+|- align=right
+|align=left|  [[Shandong]]||30,174||27,633||25,480||23,197||20,926||18,273||9,763||3,086
+
+|- align=right
+|align=left|  [[Shaanxi]]||27,260||25,464||23,574||22,005||19,328||16,585||7,219||1,660
+
+|- align=right
+|align=left|  [[Anhui]]||25,545||23,419||21,605||19,597||17,695||15,777||6,021||1,746
+
+|- align=right
+|align=left|  [[Hunan]]||24,973||23,003||21,106||19,105||17,297||15,635||6,583||1,813
+
+|- align=right
+|align=left|  [[Xinjiang]]||23,999||22,276||20,745||18,883||16,262||13,799||6,752||2,455
+
+|- align=right
+|align=left|  [[Tibet Autonomous Region|Tibet]] ||23,977||21,307||19,064||16,134||14,699||13,407||4,726||1,522
+
+|- align=right
+|align=left|  [[Sichuan]]||23,866||21,901||20,107||18,126||16,516||14,730||5,813||1,615
+
+|- align=right
+|align=left|  [[Jiangxi]]||23,611||21,484||19,827||18,389||16,563||14,239||5,772||1,599
+
+|- align=right
+|align=left|  [[Liaoning]]||23,563||22,156||20,555||18,596||16,832||15,087||8,742||3,721
+
+|- align=right
+|align=left|  [[Ningxia]]||22,941||21,377||20,218||18,740||16,187||13,983||6,850||1,794
+
+|- align=right
+|align=left|  [[Hainan]]||22,687||21,496||20,119||17,793||16,066||14,001||6,464||2,268
+
+|- align=right
+|align=left|  [[Shanxi]]||21,836||20,891||20,575||19,417||16,615||12,979||6,947||1,907
+
+|- align=right
+|align=left|  [[Yunnan]]||20,732||19,148||17,924||16,454||14,866||13,312||4,635||1,608
+
+|- align=right
+|align=left|  [[Qinghai]]||20,466||18,852||17,763||16,296||14,563||12,973||5,598||1,715
+
+|- align=right
+|align=left|  [[Henan]]||20,064||18,376||16,897||15,685||14,626||13,598||6,453||1,785
+
+|- align=right
+|align=left|  [[Hebei]]||19,692||18,224||16,913||15,308||13,860||12,302||6,930||2,319
+
+|- align=right
+|align=left|  [[Jilin]]||19,094||17,470||16,322||14,638||14,111||12,847||6,405||2,207
+
+|- align=right
+|align=left|  [[Guizhou]]||17,965||16,619||15,288||14,067||12,960||11,836||3,529||921
+
+|- align=right
+|align=left|  [[Guangxi]]||17,470||16,162||14,979||13,804||12,625||11,084||4,971||1,464
+
+|- align=right
+|align=left|  [[Heilongjiang]]||16,469||15,322||14,668||13,849||12,183||10,853||5,949||2,506
+
+|- align=right
+|align=left|  [[Gansu]]||16,444||14,960||13,665||12,219||10,661||9,270||4,211||1,387
+|}
+
+== See also ==
+{{div col|colwidth=35em}}
+* [[Economy of China]]
+* [[Historical GDP of China]]
+* [[List of Chinese provincial-level divisions by GDP]]
+* [[List of prefecture-level divisions of China by GDP]]
+* [[List of Chinese counties by GDP|List of top Chinese counties by GDP]]
+* [[List of top Chinese cities by GDP]]
+* [[List of top Chinese cities by GDP per capita]]
+* [[List of renminbi exchange rates]]
+* [[List of the largest administrative divisions by GRDP]]
+{{div col end}}
+
+==Sources==
+* GDP 2004-2010 figures: [https://web.archive.org/web/20130518150903/http://219.235.129.58/reportView.do?Url=%2FxmlFiles%2F2b4b1192413a4f0fa36b22b0be13bc90.xml&id=f4e9def81b194d6a8d0c9eb9ece96a0b&bgqDm=20100000 NBS GDP DATA – Revisions of China GDP 2004-2008 by province-level divisions]
+* GDP 1978-2003 figures: [https://web.archive.org/web/20130518153812/http://219.235.129.58/reportView.do?Url=%2FxmlFiles%2Fab0cdaa1e5574339981ea4b0cbf0aa1a.xml&id=b91e1633eb49458d8eaed0f45c020b3a&bgqDm=20000000 NBS GDP DATA – Revisions of China GDP 1978-2003 by province-level divisions]
+* GDP 1952-1977 figures: [https://web.archive.org/web/20130518150208/http://219.235.129.58/reportView.do?Url=%2FxmlFiles%2F356cc52fd6b643048d371b11cb8fcb4f.xml&id=fe40411c2a90405392d59e1d9a604f88&bgqDm=19770000 NBS GDP DATA – Revisions of China GDP 1952-1977 by province-level divisions]
+
+==References==
+* {{note|A}}All the comparative data for Chinese Yuan Renminbi is based on World Economic Outlook Database of the [[International Monetary Fund]].
+* [[Mainland China]] figures were calculated by dividing figures in the [[list of Chinese provincial-level divisions by GDP]] by figures in the [[list of Chinese administrative divisions by population]].
+
+{{Reflist|refs=
+<ref name="China NBS GDP data">最新年份人均GDP基于各省统计公报公布的当年末人口与上年末人口平均数计算。其他历史年份各省人均GDP参考China NBS数据库。The latest GDP per capita figures are calculated based on the average of the year-end population published in the provincial statistical communiqué for that year and the year-end population for the previous year. For other historical years, GDP per capita for each province is referenced from the China NBS database. refer to China NBS National data {{cite press release | url=https://data.stats.gov.cn/english| title=regional - Annual by province - national accounts - gross regional product| publisher=China NBS|access-date=May 5, 2026}}</ref>
+
+<ref name="IMFPPP">Purchasing power parity index reference to the {{cite press release | url=https://data.imf.org/en/datasets/IMF.RES:WEO | title=April 2026 World Economic Outlook | publisher=IMF |access-date= May 5, 2026}}</ref>
+
+<ref name="population">China uses the calendar year as its fiscal year, its official GDP per capita is based on mid-year population. The mid-year population is the average at the end of the previous year and the end of the current year. Population of each province at the end of each year {{cite press release | url= https://data.stats.gov.cn/english/easyquery.htm?cn=E0102| title=Home - Regional - annual - population | publisher=China NBS}}</ref>
+
+<ref name="EXrate">For the exchange rate of the latest year, refer to the Statistical Communiqué of that year {{cite press release | url=https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html| title=Statistical communiqué of the People's Republic of China on the national economic and social development| publisher=China NBS |date=February 28, 2026 |access-date=April 19, 2026}};  Refer to the national statistical database for the historical exchange rates {{cite press release | url=https://data.stats.gov.cn/english| title=national data - annual - foreign tarde and economic cooperation - reference exchange rate of renminbi (period average)| publisher=China NBS|access-date=April 19, 2026}}, and for the historical exchange rates also published on the statistical yearbooks {{cite press release | url=http://www.stats.gov.cn/sj/ndsj| title=statistical yearbooks (Chinese / English)| publisher=China NBS|access-date=April 19, 2026}}</ref>
+
+<ref name="5th-economic-census">The economic data for 2023 and previous years were revised based on the 5th National Economic Census in 2023 and released by the National Bureau of Statistics of China {{cite press release | url=https://www.stats.gov.cn/english/PressRelease/202501/t20250117_1958330.html| title=National Economy Witnessed Steady Progress amidst Stability with Major Development Targets Achieved Successfully in 2024| publisher=China NBS| date=January 17, 2025| access-date=November 11, 2025}}.</ref>
+
+<ref name="HMT">Hong Kong, Macau and Taiwan exist as separate customs territories, and their social and economic development indicators are not included in China's data. All data concerning these regions here references to the {{cite press release | url=https://data.imf.org/en/datasets/IMF.RES:WEO | title=April 2026 World Economic Outlook | publisher=IMF |access-date= May 5, 2026}} Their GDP data for Hong Kong and Macau are based on data released by the IMF; actual GDP per capita is calculated at year-end population. For the annual average exchange rate of local currency to Chinese yuan (CN¥‌), refer to chl.cn {{cite press release | url=https://chl.cn/huilv/ | title=zh: 汇率 | publisher=chl.cn|access-date= May 5, 2026}}; GDP figures based on local currency, US dollar, and purchasing power parity over the years, referenced from the IMF April 2026 World Economic Outlook<br>
+{{collapse top|title=List of GDP (local currency) and its average exchange rates to Chinese yuan for the two special administrative regions of Hong Kong and Macau}}
+
+{{Hidden begin
+| title= GDP (local currency) and the average exchange rates to Chinese yuan for HK$ and MOP$
+| titlestyle = background:#99CCFF;
+}}
+
+{| class=wikitable
+|- align=center
+| colspan=10| 香港与澳门两个特别行政区基于当地货币、美元与购买力平价的GDP指标出自IMF数据，折算为人民币指标以本币和当年平均汇率计算
+|-
+| colspan=10| GDP data for the two special administrative regions of Hong Kong and Macau (in local currency, USD, PPP) from IMF (April 2026 World Economic Outlook). CNY equivalents calculated by converting local currency GDP using annual average exchange rates  (1 CNY = ? local currency)
+|-
+| colspan=2|year
+||2025||2024||2023||2022||2021||2020||2010||2000
+
+|-  style="vertical-align:middle; text-align:center;"
+| rowspan=2|Average exchange rate
+||HK$ per Chinese yuan || 1.0915 || 1.0956 || 1.1109 || 1.1643 || 1.2048 || 1.1245 || 1.1477 || 0.9418 
+|- align=center
+||MOP$ per Chinese yuan || 1.1249 || 1.1291 || 1.1467 || 1.1467 || 1.2414 || 1.1588 || 1.1821 || 0.9701 
+
+|-  style="vertical-align:middle; text-align:center;"
+| rowspan=2|GDP (local currency)
+||Hong Kong (HK$ millions)||3,331,774||3,186,841||2,981,210||2,808,922||2,867,973||2,675,793||1,776,332||1,337,501
+|- align=center
+||Macau (MOP$ millions)||418,039||397,560||367,905||201,061||245,242||201,964||226,016||	
+
+|-  style="vertical-align:middle; text-align:center;"
+| rowspan=2|‌GDP (CNY‌)
+||Hongkong (millions) || 3,052,473 || 2,908,763 || 2,683,599 || 2,412,541 || 2,380,456 || 2,379,540 || 1,547,732 || 1,420,159 
+|- align=center
+||Macau (millions) || 371,623 || 352,103 || 320,838 || 175,339 || 197,553 || 174,287 || 191,194 
+
+|-  style="vertical-align:middle; text-align:center;"
+| rowspan=2|GDP per capita (local currency)
+||Hong Kong (HK$)||443,598||424,878||396,021||375,896||387,485||360,294||251,887||199,285
+|- align=center
+||Macau (MOP$)||597,944||577,597||538,109||298,842||358,961||295,658||409,227||	
+
+|-  style="vertical-align:middle; text-align:center;"
+| rowspan=2|‌GDP per capita (CNY‌)
+||Hongkong || 406,411||387,804||356,487||322,852||321,618||320,403||219,471||211,601 
+|- align=center
+||Macau ||531,553||511,555||469,267||260,611||289,158||255,142||346,177||
+
+|}
+
+{{Hidden end}}
+{{collapse bottom}}</ref>
+}}
+
+==External links==
+* [http://www.stats.gov.cn/english/ China National Bureau of Statistics (China NBS)]
+* [http://www.censtatd.gov.hk/home/index.jsp Hong Kong Census and Statistics Department]
+* [http://www.dsec.gov.mo/default.aspx?lang=en-US Macau Statistics and Census Service]
+* [http://www.stat.gov.tw/ ROC Directorate-General of Budget, Accounting and Statistics]
+
+{{Economy of China}}
+{{GDP country lists}}
+
+{{DEFAULTSORT:Province-Level}}
+[[Category:Ranked lists of Chinese administrative divisions|GDP per capita]]
+[[Category:Demographics of China|GDP per capita]]
+[[Category:Economy of China by province|GDP per capita]]
+[[Category:Gross state product|Chinese administrative divisions by GDP per capita]]
+[[Category:Economy of China-related lists]]
+[[Category:Ranked lists of country subdivisions|China, GDP per capita]]

@@ -192,8 +192,8 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
 
         <div className="p-2.5 rounded-lg border border-[var(--border-hairline)] text-[10px] opacity-70 leading-relaxed">
           {L(
-            '地市 GDP 来自 P2 英文维基汇编（各省 2021–2023 年份不一，已与年鉴省 GDP 核对；直辖市/港澳为 2024 官方公报）；10 类特色城区与完整《城市指挥视图》将在 P5 接入产业名录后上线。',
-            'Prefecture GDP from P2 enwiki series (2021–2023 verified vs NBS provincial totals; 2024 official for municipalities/SARs). 10 city districts & full Command View arrive in P5.',
+            '地市 GDP 来自 P2 英文维基汇编（各省 2021–2023 年份不一，已与年鉴省 GDP 核对；直辖市/港澳为 2025 官方公报）；10 类特色城区与完整《城市指挥视图》将在 P5 接入产业名录后上线。',
+            'Prefecture GDP from P2 enwiki series (2021–2023 verified vs NBS provincial totals; 2025 official for municipalities/SARs). 10 city districts & full Command View arrive in P5.',
           )}
         </div>
       </div>

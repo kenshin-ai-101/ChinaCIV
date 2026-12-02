@@ -3,7 +3,7 @@ P3 前端骨架移植的确定性数据汇总与导出层。
 
 [INPUT]: 依赖 M1 格网 (hex_df) 与 lens_arrays、M2 县域交叉表与增速 (data_products/m2)、
          P1 电厂/矿产/高铁站 (data_products/p1、data_seed/p1/osm_rail)、
-         P2 七普省级结构、2020 省级经济、2021–2023 年鉴三产与地市 GDP、2022 官方分省装机 (data_seed/p2)
+         P2 七普省级结构、2024—2025 省级宏观经济与 R&D (nbs_provincial_2025)、2021–2023 地市 GDP、2022 官方分省装机 (data_seed/p2)
 [OUTPUT]: 对外提供 enrich_states()、enrich_cities()、build_counties_payload()、enrich_nation_summary()
 [POS]: 被 build_all.py 调用，把已入库且核对过的 M2/P1/P2 真实数据汇总到 states.json、cities.json、
        meta.json 与 counties.json，支撑顶栏弹窗、9 位内阁顾问、省综合页、县域探索器与双城/双省 PK；
@@ -23,6 +23,7 @@ import pyproj
 
 from .grid.hex_grid import CRS_CHINA, UNIFIED_MUNICIPALITIES
 from .p1.lattice import HexLattice
+from .p2.provincial_2025 import sample_2025_benchmark
 from .provinces_seed import PROVINCE_BY_ADCODE
 
 _T_CHINA = pyproj.Transformer.from_crs("EPSG:4326", CRS_CHINA, always_xy=True)
@@ -209,23 +210,14 @@ def enrich_states(
         if r.get("prov_adcode") and r["prov_adcode"] != "000000"
     }
 
-    # 3. P2 2020 provincial economy (income, fiscal, R&D)
-    econ_by_prov = {
+    # 3. P2 2024-2025 provincial macro (2025 R&D, 2024 income/fiscal/3-sector GDP/pop)
+    macro_by_prov = {
         r["prov_adcode"]: r
-        for r in _read_csv_dicts(pipeline_root / "data_seed/p2/nbs_provincial_2020/province_economy_2020.csv")
-        if r.get("prov_adcode")
+        for r in _read_csv_dicts(pipeline_root / "data_seed/p2/nbs_provincial_2025/province_macro_2025.csv")
+        if r.get("prov_adcode") and r.get("is_mainland") == "1"
     }
 
-    # 4. P2 2023 yearbook 3-sector GDP (matched by short province name)
-    name_to_adcode = {p.short_zh: p.adcode for p in PROVINCE_BY_ADCODE.values()}
-    yb23_by_prov: dict[str, dict] = {}
-    for r in _read_csv_dicts(pipeline_root / "data_seed/p2/wiki_prefecture_gdp/yearbook_gdp_transcribed.csv"):
-        if r.get("year") == "2023":
-            pad = name_to_adcode.get(r["province"])
-            if pad:
-                yb23_by_prov[pad] = r
-
-    # 5. P2 official 2022 provincial power capacity (8 provinces with full/partial)
+    # 4. P2 official 2022 provincial power capacity (8 provinces with full/partial)
     off_pow_by_prov = {
         r["prov_adcode"]: r
         for r in _read_csv_dicts(pipeline_root / "data_seed/p2/official_power_capacity_2022/province_capacity_2022.csv")
@@ -256,8 +248,7 @@ def enrich_states(
         hids = prov_hexes.get(pad, [])
         ctrl = pop_controls.get(pad[:2])
         sr = struct_by_prov.get(pad)
-        ec = econ_by_prov.get(pad)
-        yb = yb23_by_prov.get(pad)
+        ec = macro_by_prov.get(pad)
         op = off_pow_by_prov.get(pad)
 
         pop_2020 = _opt_int(sr["residents"]) if sr else None
@@ -283,16 +274,17 @@ def enrich_states(
             college_pct = round(college_pop / pop_2020, 4)
             edu_breakdown = {"college": ec_c, "bachelor": ec_b, "master": ec_m, "doctor": ec_d}
 
-        income_cny = _opt_int(ec["income_cny"]) if ec else None
-        fiscal_yi = _opt_float(ec["fiscal_revenue_yi"], 2) if ec else None
-        fiscal_per_cap = int(round((fiscal_yi * 1e8) / pop_2020)) if (fiscal_yi is not None and pop_2020) else None
-        rd_yi = _opt_float(ec["rd_yi"], 2) if ec else None
-        rd_intensity = round(float(ec["rd_intensity_pct"]) / 100.0, 4) if (ec and ec.get("rd_intensity_pct")) else None
+        pop_2024 = _opt_int(float(ec["pop_2024_wan"]) * 1e4) if (ec and ec.get("pop_2024_wan")) else None
+        income_cny = _opt_int(ec["income_2024_cny"]) if ec else None
+        fiscal_yi = _opt_float(ec["fiscal_2024_yi"], 2) if ec else None
+        fiscal_per_cap = int(round((fiscal_yi * 1e8) / pop_2024)) if (fiscal_yi is not None and pop_2024) else None
+        rd_yi = _opt_float(ec["rd_2025_yi"], 1) if ec else None
+        rd_intensity = round(float(ec["rd_intensity_2025_pct"]) / 100.0, 4) if (ec and ec.get("rd_intensity_2025_pct")) else None
 
-        gdp_2023_yi = _opt_float(yb["gdp_yi"], 1) if yb else None
-        primary_yi = _opt_float(yb["primary_yi"], 1) if yb else None
-        secondary_yi = _opt_float(yb["secondary_yi"], 1) if yb else None
-        tertiary_yi = _opt_float(yb["tertiary_yi"], 1) if yb else None
+        gdp_2024_yi = _opt_float(ec["gdp_2024_yi"], 1) if ec else None
+        primary_yi = _opt_float(ec["primary_2024_yi"], 1) if ec else None
+        secondary_yi = _opt_float(ec["secondary_2024_yi"], 1) if ec else None
+        tertiary_yi = _opt_float(ec["tertiary_2024_yi"], 1) if ec else None
 
         pf = power_by_prov_fuel.get(pad, {})
         power_mw_by_fuel = {k: pf[k] for k in FUEL_ORDER if pf.get(k, 0) > 0}
@@ -311,6 +303,7 @@ def enrich_states(
             }
 
         st.update({
+            "pop_2024": pop_2024,
             "pop_2020": pop_2020,
             "pop_2010": pop_2010,
             "pop_growth_pct": pop_growth_pct,
@@ -327,7 +320,7 @@ def enrich_states(
             "fiscal_per_cap": fiscal_per_cap,
             "rd_yi": rd_yi,
             "rd_intensity": rd_intensity,
-            "gdp_2023_yi": gdp_2023_yi,
+            "gdp_2024_yi": gdp_2024_yi,
             "primary_yi": primary_yi,
             "secondary_yi": secondary_yi,
             "tertiary_yi": tertiary_yi,
@@ -399,11 +392,11 @@ def enrich_cities(
         pad = c["prov_adcode"]
         hids: list[int] = c["hex_ids"]
 
-        # GDP attachment (official 2024 for municipalities/SARs; P2 prefecture_gdp for prefectures)
+        # GDP attachment (official 2025 for municipalities/SARs; P2 prefecture_gdp for prefectures)
         if cid in UNIFIED_MUNICIPALITIES and c["gdp_yi_cny"] is not None:
             gdp_yi = float(c["gdp_yi_cny"])
             gdp_pc = int(round((gdp_yi * 1e8) / max(1, c["pop"])))
-            gdp_year: str | None = "2024"
+            gdp_year: str | None = "2025"
         else:
             gr = gdp_by_pref.get(cid)
             if gr:
@@ -624,14 +617,15 @@ def enrich_nation_summary(
         tertiary_s = round(sum(s["tertiary_yi"] for s in items if s.get("tertiary_yi") is not None), 1)
         rd_s = round(sum(s["rd_yi"] for s in items if s.get("rd_yi") is not None), 1)
         fiscal_s = round(sum(s["fiscal_yi"] for s in items if s.get("fiscal_yi") is not None), 2)
+        pop24_s = sum(s["pop_2024"] for s in items if s.get("pop_2024") is not None)
         pop20_s = sum(s["pop_2020"] for s in items if s.get("pop_2020") is not None)
         pop10_s = sum(s["pop_2010"] for s in items if s.get("pop_2010") is not None)
         college_pop_s = sum(s["college_pop"] for s in items if s.get("college_pop") is not None)
 
-        # Weighted census7 ratios over provinces that report pop_2020
+        # Weighted census7 ratios over provinces that report pop_2020; 2024 income weighted by 2024 pop
         aging_num = sum((s["aging_65"] or 0.0) * (s["pop_2020"] or 0) for s in items if s.get("aging_65") is not None)
         urban_num = sum((s["urbanization"] or 0.0) * (s["pop_2020"] or 0) for s in items if s.get("urbanization") is not None)
-        income_num = sum((s["income_cny"] or 0) * (s["pop_2020"] or 0) for s in items if s.get("income_cny") is not None)
+        income_num = sum((s["income_cny"] or 0) * (s["pop_2024"] or 0) for s in items if s.get("income_cny") is not None)
 
         fuel_totals: dict[str, float] = {}
         for s in items:
@@ -664,7 +658,7 @@ def enrich_nation_summary(
             "urbanization_pct": round(urban_num / pop20_s, 4) if pop20_s > 0 else None,
             "college_pct": round(college_pop_s / pop20_s, 4) if pop20_s > 0 else None,
             "college_pop": college_pop_s,
-            "income_weighted_cny": int(round(income_num / pop20_s)) if pop20_s > 0 else None,
+            "income_weighted_cny": int(round(income_num / pop24_s)) if pop24_s > 0 else None,
             "power_wri_mw": round(sum(s.get("power_total_mw", 0.0) for s in items), 1),
             "power_wri_plants": sum(s.get("power_plants_count", 0) for s in items),
             "power_by_fuel": power_by_fuel,
@@ -675,3 +669,4 @@ def enrich_nation_summary(
     nation_summary["top_power_plants"] = shared["top_plants"]
     nation_summary["hsr_stations_total"] = shared["hsr_total"]
     nation_summary["mines_total"] = shared["mines_total"]
+    nation_summary["census_2025_sample"] = sample_2025_benchmark()

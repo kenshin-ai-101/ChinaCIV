@@ -144,13 +144,13 @@
 | | `sex_ratio` | 性别比（P2 新增，男/女×100） | Sex Ratio | `linear [98, 114]` | 省（P2） | `nbs_census7_structure` |
 | **经济与财力** | `gdp_per_cap` | 人均 GDP（P2：地市级，2021–2023 各省年份不一） | GDP per Capita | `log [¥15K, ¥260K]` | 市（P2） | `wiki_prefecture_gdp` + 年鉴表 3-9 |
 | | `nightlight` | 夜间灯光经济密度（跳过，需账号） | Nighttime Lights | `log [0.2, 45]` nW/cm²/sr | 格 | `viirs_ntl` |
-| | `fiscal_per_cap` | 人均一般公共预算收入（P2：2020 省级） | Fiscal Revenue / Cap | `log [¥3K, ¥30K]` | 省（P2） | `nbs_provincial_2020` |
-| **民生与住房** | `income` | 人均可支配收入（P2：2020 省级） | Disposable Income | `linear [¥20K, ¥75K]` | 省（P2） | `nbs_provincial_2020` |
+| | `fiscal_per_cap` | 人均一般公共预算收入（2024 省级） | Fiscal Revenue / Cap | `log [¥3.5K, ¥35K]` | 省 | `nbs_provincial_2025` |
+| **民生与住房** | `income` | 人均可支配收入（2024 省级） | Disposable Income | `linear [¥25K, ¥90K]` | 省 | `nbs_provincial_2025` |
 | | `home_price` | 住宅均价 | Median Home Price | `log [¥4K, ¥55K]` /m² | 市 | `city_housing`（市级） |
 | | `affordability` | 房价收入比 | Price-to-Income Ratio | `linear [4×, 22×]` | 市 | `city_housing`（市级） |
 | **科教与基建** | `college_pct` | 大专及以上学历（P2：2020 省级） | College+ Share | `linear [10%, 42%]` | 省（P2） | `nbs_census7_structure` |
 | | `hsr_access` | 最近高铁站距离（P1 改口径：直线距离，非通行时间） | Distance to HSR Station | `log [5, 1000]` km（越低越优） | 格 | `osm_rail` |
-| | `rd_intensity` | R&D 研发投入强度（P2：2020 省级） | R&D % of GDP | `linear [0%, 6.5%]` | 省（P2） | `nbs_provincial_2020` |
+| | `rd_intensity` | R&D 研发投入强度（2025 省级） | R&D % of GDP | `linear [0%, 7.5%]` | 省 | `nbs_provincial_2025` |
 | **文化与方言** | `dialect` | **汉语方言与民族语系**（延后） | **Chinese Dialects & Languages** | 分类着色（12 大方言/语系） | 县 | `china_dialects` |
 | | `heritage_density` | 文脉密度（国保与遗产） | Heritage Density | `log [0.5, 25]` 处/万km² | 县/市 | `ncha_heritage` |
 | | `urbanization` | 常住人口城镇化率（P2：2020 省级） | Urbanization Rate | `linear [35%, 90%]` | 省（P2） | `nbs_census7_structure` |

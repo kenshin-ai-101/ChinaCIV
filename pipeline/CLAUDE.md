@@ -21,7 +21,8 @@ src/chinaciv_etl/p2/provincial.py: 省级口径共用层：省值铺到格（主
 src/chinaciv_etl/p2/census_structure.py: 七普省级结构（官方年鉴 xls）：老龄化、城镇化、性别比、大专及以上；省人口对 M2 县种子、比率对七普公报逐省全等
 src/chinaciv_etl/p2/prefecture_gdp.py: 地市人均 GDP（英文维基固定修订，第三方）：拼音匹配加清单声明、重复值抄录错误剔除、直辖市取年鉴 2022；逐省对同年年鉴省 GDP（2022 年起年鉴只有图片，人工转录并逐行校验三产之和）
 src/chinaciv_etl/p2/clean_power.py: 2022 年省统计公报的分类型发电装机与清洁占比（官方），逐省登记覆盖与缺失原因；完整口径不足 20 省，不发布视角，只与 WRI 基线对照
-src/chinaciv_etl/p2/provincial_economy.py: 2020 年省级收入、人均一般公共预算收入、R&D 强度（统计年鉴 2021 与科技经费公报）；对地方合计与全国 R&D 核对
+src/chinaciv_etl/p2/provincial_2025.py: 2024—2025 年省级宏观与 R&D 主来源（替代旧 2020 表）：34 省 2025 GDP/人口、31 省 2025 R&D 强度、2024 年鉴核实三产/人均可支配收入/一般公共预算收入与 2025-11-01 全国 1% 人口抽样调查基准；31 省 2025 GDP 经 2025 官方 R&D 公报逐省反算强度核对（最大差 ≤0.005 pp）
+src/chinaciv_etl/p2/provincial_economy.py: 历史归档 2020 年省级收入/财政/R&D 解析器（已由 provincial_2025 替代）
 src/chinaciv_etl/p1/archive.py: P1 归档底座（load/write_manifest、verify_seed_files 带 root 参数供 P2 复用）：原件登记与下载核验、mtime=0 的确定性 gzip、确定性 CSV、写出或 --check 比对
 src/chinaciv_etl/p1/lattice.py: 格网点阵索引：经纬度点立方取整 O(1) 落格、格心邻域计数（可按组去重）、最近点距离、点 → 省（DataV 省面，海上点 60 km 内就近）
 src/chinaciv_etl/p1/climate.py: WorldClim 2.1 BIO1/BIO12 中国窗口 int16 种子（原 zip 不入库）；格网采样在 geo_layers.sample_worldclim
@@ -38,7 +39,7 @@ src/chinaciv_etl/manifest.py、provinces_seed.py: M1 来源清单与省市种子
 data_seed/census7_county/: 七普分县种子、来源清单（县界对齐单元、地市核平、未普查县）与 sources/ 原件（京津公报 PDF、国家统计局分省表、郑州公报、28 省 City Population 分县表）
 data_seed/census6_county/: 六普基期种子、来源清单、sources/ 原件（北京 XZQH 表、天津六普公报、河北分县与乡镇表、townships_cn/ 各省乡镇表 gzip 归档、17 份县级七普公报、国家统计局六普分省表）
 data_seed/p1/: 七个来源各一目录（worldclim、acag_pm25、usgs_eq、ibtracs、osm_rail、wri_power、usgs_mrds），manifest.json 登记原件 URL/日期/许可/哈希与种子哈希
-data_seed/p2/: P2 四个来源各一目录（nbs_census7_structure、nbs_provincial_2020、wiki_prefecture_gdp（含年鉴 2021—2023 省 GDP 人工转录表）、official_power_capacity_2022），originals/ 原样入库官方原件，manifest.json 登记 URL/UTC/哈希、权威性（官方/第三方）与种子哈希
+data_seed/p2/: P2 来源目录（nbs_census7_structure、nbs_provincial_2025（2024—2025 官方公报/年鉴原件与 province_macro_2025.csv）、wiki_prefecture_gdp、official_power_capacity_2022，及历史归档 nbs_provincial_2020），originals/ 原样入库原件，manifest.json 登记 URL/UTC/哈希、权威性与种子哈希
 data_products/p2/: hex_lenses（省级、地市级视角铺格）与 coverage.json（格网摘要、种子哈希、对官方合计的核对结果、逐省值）
 data_products/p1/: hex_lenses（六个格网视角）、power_plants、power_provinces、mines、mine_provinces 与 coverage.json（格网摘要、分布、覆盖率核对）
 data_products/m2/: 交叉表、全国格网人口与增速（hex_population）、县级增速表（county_growth）、coverage.json（逐省汇总与全部缺失县原因）

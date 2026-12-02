@@ -1,0 +1,1042 @@
+{{Short description|none}}
+{{redirect|Economy of the Republic of China|the economic history of the Republic of China while based in mainland China|Economic history of China (1912–1949)}}
+{{Use dmy dates|date=September 2020}}
+{{Use American English|date=March 2017}}
+{{Infobox economy
+| country = Taiwan
+| image = Taipei Skyline 2022.06.29.jpg
+| image_size = 330px
+| caption = [[Taipei]], the capital and financial center of Taiwan
+| currency = [[New Taiwan dollar]] (TWD)
+| fixed exchange = 
+| year = [[Calendar year]]
+| organs = [[World Trade Organization|WTO]], [[Asia-Pacific Economic Cooperation|APEC]] and [[International Chamber of Commerce|ICC]]
+| group = {{plainlist|
+*[[Advanced economy]]<ref>{{cite web |url=https://www.imf.org/external/pubs/ft/weo/2019/01/weodata/weoselco.aspx?g=110&sg=All+countries+%2f+Advanced+economies |title=World Economic Outlook Database, April 2019 |publisher=[[International Monetary Fund]] |website=International Monetary Fund |access-date=29 September 2019 |archive-date=17 June 2019 |archive-url=https://web.archive.org/web/20190617091701/https://www.imf.org/external/pubs/ft/weo/2019/01/weodata/weoselco.aspx?g=110&sg=All+countries+%2f+Advanced+economies |url-status=live }}</ref>
+*[[World Bank high-income economy|High-income economy]]<ref>{{cite web |url=https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups |title=World Bank Country and Lending Groups |publisher=[[World Bank]] |website=datahelpdesk.worldbank.org |access-date=29 September 2019 |archive-date=28 October 2019 |archive-url=https://web.archive.org/web/20191028223324/https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups }}</ref>
+}}
+| population = {{IncreaseNeutral}} 23,196,178 (May 2022)<ref>{{cite web|url=https://www.moi.gov.tw/News_Content.aspx?n=9&s=262660 | script-title=zh:民國111年5月戶口統計資料分析 | date=10 June 2022 }}</ref>
+| gdp = {{plainlist|
+*{{increase}}  $1.02 trillion ([[Nominal GDP|nominal]]; 2026)<ref name="IMFWEODE">{{cite web |url=https://www.imf.org/external/datamapper/profile/TWN|publisher=[[International Monetary Fund]]|website=International Monetary Fund|title=Taiwan Province of China}}</ref>
+*{{increase}} $2.41 trillion ([[Purchasing power parity|PPP]]; 2026)<ref name="IMFWEODE"/>
+}}
+| gdp rank = {{plainlist|
+*[[List of countries by GDP (nominal)|22nd (nominal, 2026)]]
+*[[List of countries by GDP (PPP)|20th (PPP, 2026)]]
+}}
+| per capita = {{plainlist|
+*{{increase}} $43,951 (nominal; 2026)<ref name="IMFWEODE"/>
+*{{increase}} $103,743 (PPP; 2026)<ref name="IMFWEODE"/>
+}}
+| per capita rank = {{plainlist|
+*[[List of countries by GDP (nominal) per capita|29th (nominal, 2026)]]
+*[[List of countries by GDP (PPP) per capita|8th (PPP, 2026)]]
+}}
+| growth = {{plainlist|
+* {{Increase}} 13.28% (2026)<ref name="DGBAS_NOVreport">{{Cite report |title=GDP: Preliminary Estimate for 2026Q3, Outlook for 2026-27 |url=https://ws.dgbas.gov.tw/001/Upload/464/relfile/10854/236907/enewstotal11511.pdf |page=1 |access-date=29 November 2026 |website=[[Directorate General of Budget, Accounting and Statistics]]}}</ref>
+* {{Increase}} 6.51% {{abbr|(2027f)|2027 forecast}}<ref name="DGBAS_NOVreport"></ref>
+* {{Increase}} 3.2% {{abbr|(2028f)|2028 forecast}}<ref name="IMFWEODE"/>
+}}
+| sectors = {{plainlist|
+*[[Primary sector of the economy|Agriculture]]: 1.8%
+*[[Secondary sector of the economy|Industry]]: 36%
+*[[Tertiary sector of the economy|Services]]: 62.1% 
+*(2017 est.)<ref name="CIATW"/>}}
+| components = 
+| inflation = 1.66% (April 2025)<ref name="DGBASTW">{{cite web |url=https://www.stat.gov.tw/ct.asp?xItem=48520&ctNode=497&mp=4 |title=GDP: Preliminary Estimate for 2022Q1 and Outlook for 2022 |date=24 February 2022 |publisher=Directorate-General of Budget Accounting and Statistics Executive Yuan |access-date=24 July 2022 |archive-date=25 September 2022 |archive-url=https://web.archive.org/web/20220925094015/https://www.stat.gov.tw/ct.asp?xItem=48520&ctNode=497&mp=4 }} <!--Do not know what this URL is for: |url=https://www.dgbas.gov.tw/pointlist.asp --></ref>
+| poverty = {{decreasePositive}} 1.13% (2024)<ref>{{cite web|url=https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232178/y033.pdf | title=STATISTICAL YEARBOOK OF THE REPUBLIC OF CHINA 2024, Table 33. Low-income families and living assistance |publisher=Directorate-General of Budget Accounting and Statistics Executive Yuan |date=16 September 2025 |access-date=29 November 2025 }}</ref>{{notetag|This statistic measures the percentage of the population classified as low-income persons. After 2011, Taiwan classifies those living below the poverty line, which is 60% of the median disposable income per capita, set per city, as low-income persons.<ref>{{cite web|url=https://www.taipeitimes.com/News/taiwan/archives/2010/09/17/2003483104|title=
+Cabinet moves to redefine poverty|publisher= Taipei Times|date=17 September 2010|access-date=29 November 2025}}</ref>}}
+| labor = {{increase}} 12.001 million (2024)<ref name="DGBASLabor">{{Cite report |title=STATISTICAL YEARBOOK OF THE REPUBLIC OF CHINA 2024, Table 7. Indicators of labor force status |url=https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232174/y007.pdf|page=1 |access-date=29 November 2025 |website=[[Directorate General of Budget, Accounting and Statistics]]}}</ref><br />{{increase}} 59.3% participation rate (2024)<ref name="DGBASLabor"/>
+| average gross salary = [[List of Asian countries by average wage|NT$60,984]]<br /> [[US$]]2,026 per month (2024)<ref>{{cite web |script-title=zh:113年全年受僱員工人數平均為845萬7千人，全年每人每月總薪資平均為60,984元 |url=https://www.stat.gov.tw/News_Content.aspx?n=2724&s=234606 |website=National Statistics |publisher=[[Directorate General of Budget, Accounting and Statistics]] |access-date=16 May 2025 |date=17 February 2025}}</ref>
+| gini = 33.9 {{color|darkorange|medium}} (2023 est.)<ref name="CIATW"/>
+| hdi = {{increase}} 0.926 {{color|darkgreen|very high}} (2021){{notetag|The [[Human Development Report|HDI annual report]] compiled by the [[UNDP]] does not include Taiwan because it is no longer a UN member state, and is neither included as part of the People's Republic of China by the UNDP when calculating data for China.<ref>{{cite web|url=http://hdr.undp.org/en/content/human-development-report-2020-readers-guide|title=Human Development Report 2020: Reader's Guide|publisher= United Nation Development Program|date=2020|access-date=12 March 2021}}</ref> [[Directorate General of Budget, Accounting and Statistics|Taiwan's Statistical Bureau]] calculated its HDI for 2021 to be 0.926 based on UNDP's 2010 methodology,<ref>{{cite web|url=https://eng.stat.gov.tw/public/Data/1513164433IGBKG0IN.pdf|title=What is the human development index (HDI)? How are relevant data queried?|publisher=Directorate General of Budget, Accounting and Statistics, Executive Yuan, Taiwan (ROC)|access-date=14 March 2021|archive-date=12 June 2021|archive-url=https://web.archive.org/web/20210612071634/https://eng.stat.gov.tw/public/Data/1513164433IGBKG0IN.pdf}}</ref><ref>{{cite web|url=https://win.dgbas.gov.tw/eyimc/ebook/SB/statistcs-brief_opf_files/pdfs/statistcs-brief__.pdf|title=人類發展指數(Human Development Index, HDI)|publisher=Directorate General of Budget, Accounting and Statistics, Executive Yuan, Taiwan (ROC)|date=6 January 2011|access-date=13 March 2021|language=zh-tw|archive-date=14 April 2021|archive-url=https://web.archive.org/web/20210414101606/https://win.dgbas.gov.tw/eyimc/ebook/SB/statistcs-brief_opf_files/pdfs/statistcs-brief__.pdf}}</ref> which would place Taiwan at 19th globally in 2021 within the 2022 UNDP report.<ref name="HDI 2021">{{cite web|url=https://ws.dgbas.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMC9yZWxmaWxlLzExMDIwLzIyOTU5MS9iNDdhNmYyYy1jNjY2LTRjZDAtYmQ2Ni03OGEyYjMwMmM4MzkucGRm&n=TjExMTEwMTQucGRm&icon=.pdf|script-title=zh:國情統計通報（第 195 號）|publisher= [[Directorate General of Budget, Accounting and Statistics]], Executive Yuan, Taiwan (ROC)|date=14 October 2021|access-date=16 October 2022}}</ref><ref>{{cite web|url=https://eng.stat.gov.tw/ct.asp?xItem=25280&ctNode=6032&mp=5|title=National Statistics, Republic of China (Taiwan)|publisher=Directorate General of Budget, Accounting and Statistics, Executive Yuan, Taiwan (ROC)|date=14 October 2022|access-date=16 October 2022|archive-date=16 October 2022|archive-url=https://web.archive.org/web/20221016192219/https://eng.stat.gov.tw/ct.asp?xItem=25280&ctNode=6032&mp=5}}</ref>}}
+| occupations = {{plainlist|
+*[[Primary sector of the economy|Agriculture]]: 5%
+*[[Secondary sector of the economy|Industry]]: 30%
+*[[Tertiary sector of the economy|Services]]: 65% 
+*(2022 est.)<ref name="CIATW"/>}}
+| unemployment = {{decreasePositive}} 3.35% (2025)<ref name="DGBASTW"/>
+| industries = {{plainlist|
+*[[Electronics]], communications and information technology products, [[petroleum refining]], [[chemicals]], [[textiles]], [[iron]] and [[steel]], [[machinery]], [[cement]], food processing, [[vehicles]], consumer products, [[pharmaceuticals]]
+*'''Agricultural''':  Rice, corn, vegetables, fruit, tea; pigs, poultry, beef, [[milk]]; fish
+*'''Natural''': Small deposits of coal, [[natural gas]], [[limestone]], marble, and asbestos}}
+| exports = {{increase}} $475 billion (2024)<ref name="Trade Profile">{{cite web|url=https://publicinfo.trade.gov.tw/cuswebo/FSCE3000C?table=FSCE3010F|title=Export/Import Value (By Country)|publisher=[[Bureau of Foreign Trade]]|year=2024|access-date=13 January 2025}}</ref>
+| export-goods = Semiconductors, petrochemicals, automobile/auto parts, ships, wireless communication equipment, flat panel displays, steel, electronics, plastics, computers
+| export-partners = {{Tree list}}
+*{{flag|United States}} 30.9%
+*{{nowrap|{{flag|China}} 26.6%}}
+**{{flag|Hong Kong}} 11.0%
+*{{flag|ASEAN}} 18.6%
+*{{flag|European Union}} 6.4% 
+*{{flag|Japan}} 4.7%
+*{{flag|South Korea}} 4.1%
+*(2025)<ref name="Trade Profile"/>
+{{Tree list/end}}
+| imports = {{increase}} $394 billion (2024)<ref name="Trade Profile"/>
+| import-goods = Oil/petroleum, semiconductors, natural gas, coal, steel, computers, wireless communication equipment, automobiles, fine chemicals, textiles
+| import-partners = {{plainlist|
+*{{flag|China}} 19.6%
+*{{flag|South Korea}} 13.2%
+*{{flag|ASEAN}} 12.9%
+*{{flag|Japan}} 11.3%
+*{{flag|European Union}} 10.4%
+*{{flag|United States}} 10.1%
+*(2025)<ref name="Trade Profile"/>}}
+| current account = {{increase}} $112 billion (2024)<ref>{{cite web|url=https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232194/y087.pdf | title=STATISTICAL YEARBOOK OF THE REPUBLIC OF CHINA 2024, Table 87. Balance of payments |publisher=Directorate-General of Budget Accounting and Statistics Executive Yuan |date=16 September 2025 |access-date=29 November 2025 }}</ref>
+| FDI = {{plainlist|
+*{{increase}} Outward: $567.3 billion (2024)<ref name="FDIStockTW">{{Cite report |title=Taiwan's International Investment Position |url=https://www.cbc.gov.tw/en/dl-216029-3c3f19081c704dc19fc5627b37380eb9.html |page=1 |access-date=29 November 2025 |website=[[Central Bank of the Republic of China (Taiwan)]]}}</ref>
+*{{increase}} Inward: $152.2 billion (2024)<ref name="FDIStockTW"/>}}
+| gross external debt = {{increaseNegative}} $219.947 billion (2024)<ref>{{cite web|url=https://www.cbc.gov.tw/public/data/economic/statistics/bop/english/hist_eDebt1.pdf |title=A1 External Debt and Debt-Service Ratio (by Year) |publisher=Central Bank of the Republic of China (Taiwan) |date=29 November 2025 |access-date=29 November 2025 }}</ref>
+| debt = {{decreasePositive}} 27.1% of GDP (2024)<ref>{{cite web|url=https://www.mof.gov.tw/eng/multiplehtml/7013 |title=Measures for maintaining fiscal stability |publisher=Ministry of Finance, R.O.C. |date=20 November 2025 |access-date=29 November 2025 }}</ref>
+| revenue = TWD{{nbsp}}4.18 trillion (2024)<ref>{{cite web|url=https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232196/y089.pdf | title=STATISTICAL YEARBOOK OF THE REPUBLIC OF CHINA 2024, Table 89. Net government revenues of all levels |publisher=Directorate-General of Budget Accounting and Statistics Executive Yuan |date=16 September 2025 |access-date=29 November 2025 }}</ref><br /> USD{{nbsp}}133 billion{{notetag|Calculated with the spot exchange rate, as of 29 November 2025 of 1 USD≈31.3919 NTD}}
+| expenses = TWD{{nbsp}}4.07 trillion (2024)<ref>{{cite web|url=https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232196/y090.pdf | title=STATISTICAL YEARBOOK OF THE REPUBLIC OF CHINA 2024, Table 90. Net government expenditures of all levels |publisher=Directorate-General of Budget Accounting and Statistics Executive Yuan |date=16 September 2025 |access-date=29 November 2025 }}</ref><br /> USD{{nbsp}}130 billion{{notetag|Calculated with the spot exchange rate, as of 29 November 2025 of 1 USD≈31.3919 NTD}}
+| balance = −0.2% (of GDP) (2022 est.)<ref name="CIATW">{{cite web |url=https://www.cia.gov/the-world-factbook/countries/taiwan/ |archive-url=https://web.archive.org/web/20210109223447/https://www.cia.gov/the-world-factbook/countries/taiwan |archive-date=9 January 2021 |title=The World Factbook |publisher=[[Central Intelligence Agency]] |website=Central Intelligence Agency |access-date=12 May 2019 }}</ref>
+| aid = 
+| credit = {{plainlist|
+*[[Standard & Poor's]]:<ref>{{cite web |title=Sovereign Ratings List |url=https://www.spglobal.com/ratings/en/research/articles/231207-sovereign-ratings-list-12938153 |publisher=S&P Global |access-date=27 April 2024}}</ref>
+*AA+ (Domestic)
+*AA+ (Foreign)
+*AAA (T&C Assessment)
+*Outlook: Stable<ref name="guardian">{{cite news |title=How Fitch, Moody's and S&P rate each country's credit rating |date=15 April 2011 |first1=Simon |last1=Rogers |first2=Ami |last2=Sedghi |work=The Guardian |url=https://www.theguardian.com/news/datablog/2010/apr/30/credit-ratings-country-fitch-moodys-standard |access-date=28 May 2011 |archive-date=1 August 2013 |archive-url=https://web.archive.org/web/20130801105234/http://www.theguardian.com/news/datablog/2010/apr/30/credit-ratings-country-fitch-moodys-standard |url-status=live }}</ref>
+*[[Moody's]]:<ref>{{cite web |title=Moody's - credit ratings, research, tools and analysis for the global capital markets |url=https://m.moodys.com/research-preview/Moodys-changes-Taiwans-outlook-to-positive-from-stable-affirms-Aa3--PR_433862? |publisher=Moody's |access-date=11 August 2021 |date=24 February 2021}}</ref>
+*Aa3
+*Outlook: Stable
+*[[Fitch Group|Fitch]]:<ref name="FitchTW">{{cite web |title=Taiwan - Credit Rating |url=https://www.fitchratings.com/research/sovereigns/fitch-upgrades-taiwan-china-to-aa-outlook-stable-10-09-2021 |website=Fitch Ratings|access-date=11 September 2021}}</ref><ref>{{cite web |title=Taiwan Credit Rating |url=http://www.worldgovernmentbonds.com/credit-rating/taiwan/}}</ref>
+*AA
+*Outlook: Stable}}
+| reserves = {{increase}} $600 billion (Oct 2025)<ref name="CBCReserves">{{cite web |url=https://www.cbc.gov.tw/en/cp-448-187309-5bb18-2.html |title=Foreign Exchange Reserves as of the End of October 2025 |publisher=Central Bank of the Republic of China (Taiwan) |website=cbc.gov.tw |date=5 November 2025 |access-date=29 November 2025 }}</ref>
+| spelling = US
+| cpi = {{steady}} 67 (2024)<ref name="cpi">{{cite web |title=Corruption Perceptions Index |date=11 February 2025 |url=https://www.transparency.org/en/cpi |access-date=29 November 2025 |publisher=[[Transparency International]]}}</ref> ([[Corruption Perceptions Index#Ranking over Time|25th]])
+| NIIP = {{decrease}} 1.556 trillion (2024)<ref>{{cite web|url=https://www.cbc.gov.tw/en/cp-448-182610-0bf5a-2.html |title=Taiwan's International Investment Position (2024) |publisher=Central Bank of the Republic of China (Taiwan) |date=13 June 2025 |access-date=29 November 2025 }}</ref>
+}}
+
+[[Taiwan]] has a [[Developed country|highly developed]] [[free-market economy]]. It is the [[List of countries by GDP (nominal)|22nd]]-largest in the world by nominal GDP and [[List of countries by GDP (PPP)|20th]]-largest by [[purchasing power parity]]. Its GDP per capita (PPP) ranks highly at [[List of countries by GDP (PPP) per capita|8th]] in the world, while its nominal GDP per capita is [[List of countries by GDP (nominal) per capita|29th]] in the world.<ref name="IMFWEODE"/> This large purchasing power parity adjustment has been attributed to Taiwan's localised supply chains, relatively low cost of living, and in particular to accusations that the [[New Taiwan dollar]] is systemically undervalued through currency interventions,<ref>{{Cite web |date=13 November 2025 |title=The hidden risks in Taiwan's boom |url=https://www.economist.com/leaders/2025/11/13/the-hidden-risks-in-taiwans-boom |website=The Economist}}</ref><ref>{{Cite web |last=Setser |first=Brad W. |date=26 January 2026 |title=Taiwan's Backdoor Currency Manipulation |url=https://www.cfr.org/articles/taiwans-backdoor-currency-manipulation |website=Council on Foreign Relations|access-date=28 April 2026}}</ref> although the [[Central Bank of the Republic of China (Taiwan)]] has denied these claims.<ref>{{Cite web |title=Statement Regarding The Economist's Recent Piece ''The Hidden Risks in Taiwan's boom'' |url=https://www.cbc.gov.tw/en/cp-448-187368-a7876-2.html |website=Central Bank of the Republic of China (Taiwan)|access-date=28 April 2026}}</ref> Taiwan is included in the advanced economies group by the [[International Monetary Fund]], and in the high-income economies group by the [[World Bank]].<ref>{{cite web|url=http://www.imf.org/external/pubs/ft/weo/2015/02/weodata/weoselagr.aspx|title=Select Aggregates|website=International Monetary Fund|access-date=27 July 2018|archive-date=14 March 2019|archive-url=https://web.archive.org/web/20190314061223/https://www.imf.org/external/pubs/ft/weo/2015/02/weodata/weoselagr.aspx|url-status=live}}</ref><ref>{{cite web|url=https://datahelpdesk.worldbank.org/knowledgebase/articles/906519#High_income/|title=World Bank Country and Lending Groups – World Bank Data Help Desk|website=datahelpdesk.worldbank.org|access-date=27 July 2018|archive-url=https://web.archive.org/web/20180111190936/https://datahelpdesk.worldbank.org/knowledgebase/articles/906519#High_income/|archive-date=11 January 2018}}</ref>
+
+During [[Dutch Formosa|Dutch]] and [[Taiwan under Qing rule|Qing]] rule, Taiwan primarily exported agricultural goods like rice, sugar, and tea. During the [[Taiwan under Japanese rule|period of Japanese colonization]], Taiwan's agricultural exports benefited from electrification, railroads, and irrigation infrastructure. After [[Retreat of the government of the Republic of China to Taiwan|1949]], the Kuomintang (KMT) instituted large-scale land reforms, turning farmer-renters into landowners. The resulting surplus in agricultural yields, as well as rising rural incomes, laid the groundwork for Taiwan's urbanization and industrialization in the import-substitution phase.<ref name=":9">{{Cite book |last=Rigger |first=Shelley |title=The Tiger Leading the Dragon |publisher=Rowman & Littlefield |year=2021 |isbn=978-1-4422-1959-5 }}</ref> In the subsequent period of [[export-oriented industrialization]] from the 1960s to the 1990s, Taiwan experienced rapid economic development from an agriculture-based society to an industrialized, [[World Bank high-income economy|high-income]] economy. This period of economic growth is also known as the [[Taiwan Miracle]].<ref name=":8" />
+
+As of 2025, [[Small and medium enterprises|SMEs]] provide 80% of all employment opportunities in Taiwan's labor market.<ref>{{Cite web |title=2025 White Paper on Small and Medium Enterprises in Taiwan |url=https://www.sme.gov.tw/article-en-2572-13857 |website=Small and Medium Enterprise and Startup Administration, Ministry of Economic Affairs|access-date=28 April 2026}}</ref> After 1945, the [[Kuomintang]] limited large private enterprise in order to maintain political power.<ref name=":7">{{Cite web |last=Chu |first=Wang-wen |title=Industrial Growth and Small and Medium-sized Enterprises: The Case of Taiwan |url=https://idv.sinica.edu.tw/wwchu/SME%20TW.pdf |website=Academia Sinica|access-date=28 April 2026}}</ref> This provided SMEs the room to grow and take market share. In most sectors, notably in electronics, petrochemicals and textiles, the state provided guidance but did not take any direct ownership. Instead, [[Multinational corporation|transnational corporations]] and local businesses cooperated to provide the capital, [[technology transfer]]s, and cheap labor underpinning the Taiwan Miracle.<ref name=":8">{{Cite book |last=Gold |first=Thomas B. |title=State and Society in the Taiwan Miracle |publisher=Routledge |year=2015 |isbn=978-0-87332-399-4 |pages= }}</ref> Today, Taiwan maintains this same large network of SMEs responsible for the export of downstream products. Taiwan's insularity from the [[1997 Asian financial crisis|1997 Asian Financial Crisis]] is often attributed to the resilience, adaptability, and entrepreneurial nature of SMEs.<ref name=":7" />
+
+Taiwan is a significant creditor nation, despite its economy's modest size, due to large and persistent [[Current account (balance of payments)|current account surpluses]]. Taiwan's central bank, and increasingly Taiwan's life insurers, recycle the surpluses overseas. As a result, Taiwan has the world's [[List of countries by foreign exchange reserves|sixth-largest foreign exchange reserves]], and has holdings of overseas fixed income securities totaling $1.7 trillion, representing 200% of Taiwan's nominal GDP.<ref>{{Cite web |last=Brad Setser and Joshua Younger |title=How Taiwan became a quiet bond market superpower |url=https://www.ft.com/content/972c543a-eb8d-4f31-8407-418d7b70e7da |website=Financial Times|access-date=28 April 2026}}</ref> Taiwan's [[net international investment position]] totals $1.6 trillion.
+
+Taiwan, as one of the leading producers of [[Microchip|computer microchip]] and [[high-tech]] electronics, has benefited from the [[AI boom|AI Boom]].<ref name=":11" /><ref name=":12" /><ref name=":14" /><ref name=":15" /> Taiwan's economy relies heavily on semiconductor and other AI-related gear exports, which account for around 80% of its total exports. The ratio of Taiwan's exports to GDP is 76%. Consumption, by contrast, plays a relatively small role, accounting for 40% of Taiwan's GDP.<ref name=":19" /> As of 2026, Taiwan manufactures over 90% of the world's advanced AI chips.<ref>{{Cite news |last=Mickle |first=Tripp |last2= |first2= |last3= |first3= |last4= |first4= |date=24 February 2026 |title=The Looming Taiwan Chip Disaster That Silicon Valley Has Long Ignored |url=https://www.nytimes.com/2026/02/24/technology/taiwan-china-chips-silicon-valley-tsmc.html |access-date=28 February 2026 |work=The New York Times |language=en-US |issn=0362-4331}}</ref> However, Taiwan's economy also faces challenges, such as low wage growth, concentration of economic growth in a very small number of tech companies such as [[TSMC]], and an aging population.<ref>{{Cite web |date=9 January 2026 |title=Taiwan becomes a super-aged society - Focus Taiwan |url=https://focustaiwan.tw/society/202601090009 |access-date=28 February 2026 |website=Focus Taiwan |language=en-US}}</ref><ref name=":19">{{Cite news |date=27 May 2026 |title=Japan, South Korea and Taiwan are suffering industrial rot |url=https://www.economist.com/finance-and-economics/2026/05/27/japan-south-korea-and-taiwan-are-suffering-industrial-rot |access-date=30 May 2026 |work=[[The Economist]] |issn=0013-0613}}</ref>
+
+==History==
+{{Main|Economic history of Taiwan}}
+
+===Pre-colonial period===
+Prior to the migration of [[Han Chinese]] to Taiwan, [[Taiwanese indigenous peoples|Taiwanese aborigines]] were engaged in varying forms of agriculture, hunting, and gathering. During the [[Ming dynasty|Ming]] dynasty period, Chinese pirates and sailors occasionally engaged in trade with the aborigines. The first permanent Han Chinese population of about 50,000 settled near [[Tainan]] after the [[Dutch East India Company|Dutch East Indies Company]] offered incentives for migrant or permanent settlers to develop agriculture near [[Fort Orange (Taiwan)|Fort Orange]]. At this point, Taiwan's primary exports were sugar, rice, and deerskin. After [[Koxinga]] expelled the Dutch, the [[Kingdom of Tungning|Tungning]] regime went to great lengths to develop Taiwan's economy, with about 100,000 Han Chinese residents by 1683. During the [[Qing dynasty|Qing]] period, Taiwan's frontier status meant that administration was lax and taxes were rarely enforced. Taiwan's tenancy rate in the 18th century was unusually high at 75%.<ref name=":8" />
+
+As a result of the [[First Opium War|Opium Wars]], Qing China was forced to open treaty ports. This included ports in Taiwan: [[Tamsui District|Tamsui]], [[Keelung]], [[Kaohsiung]], which opened between 1862 and 1864. The treaty ports became a boon for Taiwan's economic growth, while sugar, tea, and camphor became major exports. During this period, Taiwan maintained a positive balance of payments. General [[Liu Mingchuan]], Qing governor of Taiwan, spearheaded the modernization of Taiwan's infrastructure including a north–south railway, telegraphs, and modern naval defenses. His policies also promoted the assimilation of aborigines and reclamation of mountainous land. By the end of Qing rule, Taiwan's population numbered over 2.5 million.<ref name=":8" />
+
+===Colonial period===
+{{Main|Taiwan under Japanese rule#Economy}}
+
+After the [[Treaty of Shimonoseki]], the development of Taiwan's economy began in earnest under Governor-general [[Kodama Gentarō|Kodama Gentaro]] and administrator [[Gotō Shinpei|Goto Shinpei]]. Their efforts include [[Taiwanese yen|standardizing the currency]], instituting tariffs, creating domestic monopolies, and the construction of railways, roads, telegraphs, and harbors. The Japanese sought to develop Taiwan's agriculture as a means to supply the grain and commodities necessary to industrialize the Japanese mainland, without necessarily industrializing Taiwan itself. An important first step was a land reform which forced large absentee landowners to sell land to smaller de facto landowners in exchange for government bonds, thereby legitimizing and systematizing private ownership. A combination of advanced farming techniques and new seed varieties produced steady yield growth in the following decades. Taiwan primarily exported rice and sugar, most of which was shipped and processed in Japanese mills.<ref name=":8" />
+
+With the outbreak of the [[Second Sino-Japanese War]] in 1937, colonial authorities set into motion the industrialization of Taiwan, to produce materiel for Japan's war machine. Industrialization was accompanied by two other policies—[[Japanization]], in order to create the compliant labor force necessary to work the factories, and "South Bastion," a broad plan to use Taiwan as a fortified launching pad to secure natural resources in southern China and Southeast Asia. The ''Five-Year Plan of Productivity Expansion'' ''(1938)'' jump-started Taiwan's steel, weapons, chemical, and pharmaceutical industries. As Japan's industrial base suffered due to the [[Pacific War]], Taiwanese factories filled in gaps, birthing a consumer goods industry.<ref name=":9" /> By 1941, Taiwan had transformed from a colonial periphery to a self-sufficient economy.<ref name=":10">{{Cite book |last=Chow |first=Peter C. Y. |title=A century of development in Taiwan: from colony to modern state |date=2022 |publisher=Edward Elgar Publishing |isbn=978-1-80088-015-3 |location=Cheltenham Northampton}}</ref>
+
+=== Early KMT period ===
+
+In 1945, Taiwan was returned to the [[Nationalist government|Nationalist]] government control, leading to swift economic decline. Taiwan's economy, already strained from the demands of the [[Pacific War|Pacific Theater]] and an [[Raid on Taipei|American bombing campaign]], was dealt another blow when the Nationalist government swiftly repurposed Taiwan's agricultural production for the [[Chinese Civil War]]. The Nationalists also inherited the industrial assets of the Japanese, much of which was disassembled and reassembled in mainland China. Inflation skyrocketed to more than 3000%.<ref name=":9" /> In early 1949, [[Chen Cheng]] was assigned governor of Taiwan. His early reforms included a 37.5% cap on rent for tenant farmers, as well as the creation of the [[New Taiwan dollar]].<ref name=":8" /><ref name=":16">{{Cite journal |last=Wu |first=Tsong-Min |date=2016 |title=From Economic Controls to Export Expansion in Postwar Taiwan: 1946-1960 |url=https://www.rieti.go.jp/jp/publications/dp/16e028.pdf |journal=The Research Institute of Economy, Trade and Industry |volume=16-E-028}}</ref>
+
+Following the [[Retreat of the government of the Republic of China to Taiwan|Great Retreat]], the Nationalist government became acutely aware of the importance of land reform—in particular that they had lost the [[Chinese Civil War]] to peasants who had been promised land redistribution. The nationalists began by leasing or selling land inherited from the Japanese to farmers, and continued with the "[[Land reform in Taiwan|land to the tiller]]" program, in which landowners were forced to sell their assets to the government, which would then redistribute that land to the existing tenant farmers. In parallel, farmers were provided loans, training, equipment, and higher-value crops. This land reform improved agricultural yields, boosted rural incomes, and created the necessary surplus to be reinvested into Taiwan's manufacturing sector.<ref name=":9" /><ref name=":8" /><ref name=":16" />
+
+[[Yin Chung-jung]], the primary architect of Taiwan's [[Import substitution industrialization|import-substitution]] phase, overvalued the currency, cheapening input goods and factory construction costs. Simultaneously, the overvalued currency made Taiwan's agricultural exports less competitive, mimicking the effect of an export tax, incentivizing farmers to instead trade their rice for fertilizer to the government, under the rice-fertilizer barter scheme. The resulting domestic food surplus suppressed food costs, inflation, and in particular wage growth. Much of Taiwan's competitive advantage in its exports-led phase would derive from lower wage costs. A simultaneous policy of tariffs ensured Taiwan's nascent manufacturing sector survived, despite the overvalued currency, and could begin exports.<ref name=":10" /><ref name=":16" />
+
+===Taiwan Miracle===
+{{Main|Taiwan Miracle}}
+
+By 1957, and certainly by Yin's death in 1963, Taiwan's import-substitution phase had ended.<ref>{{Cite book |last=Wade |first=Robert |title=Governing the market: economic theory and the role of government in East Asian industrialization |date=2004 |publisher=Princeton University Press |isbn=978-0-691-11729-4 |location=Princeton, N.J}}</ref> Taiwan's policy makers rejected industrial deepening, and instead instituted the ''19-Point Economic Reform Plan (1960)'', a framework for Taiwan's export-led model. Tax rebates encouraged exports, while controls on foreign exchange and trade were dropped. Senior KMT leadership worried about potential inflation and weakening of government control, but ultimately saw the plan as necessary for Taiwan's independence from [[USAID]]. Subsequent economic development took on a liberal tilt, at least by the region's authoritarian standards. In contrast to Korea's centralized economy, or Japan's oligopolisitic companies, Taiwan encouraged free trade, foreign investment, and domestic entrepreneurship. The establishment of a special economic zone in [[Port of Kaohsiung|Kaohsiung Port]] in 1965 presaged the surge of direct foreign investment and [[Small and medium enterprises|small and medium-sized enterprises]] (SMEs) in the following years. In addition to the established textiles industry, policy makers identified electronics as a top priority in 1966. When Japanese foreign investment in electronics faltered due to local-content requirements, Taiwanese entrepreneurs filled the gaps. Beneficiaries would come to include Lin Ting-sheng of [[Tatung Company]], Chen Mao-pang of [[Sampo Corporation]], and C. C. Hong of [[Panasonic]] Taiwan. By 1970, Taiwan had become a leading destination for overseas Chinese, American, and Japanese investors.<ref>{{Cite book |title=The Developmental State |date=1999 |publisher=Cornell University Press |isbn=978-0-8014-8566-4 |editor-last=Woo-Cumings |editor-first=Meredith |edition= |series=Cornell Studies in Political Economy |location=Ithaca, NY}}</ref><ref name=":8" /><ref name=":17">{{Cite book |last=Robert Ash and J. Megan Greene |title=Taiwan in the 21st Century: Aspects and Limitations of a Development Model |publisher=Routledge |year=2007 |isbn=978-0-415-41256-8 |location=270 Madison Ave, New York, NY 10016}}</ref>
+
+The [[1973 oil crisis|oil crisis in 1973]] prompted [[Chiang Ching-kuo]], then president, to launch the [[Ten Major Construction Projects]]. Even prior to 1973, Taiwan's rapid economic growth had strained energy supplies, and was increasingly bottlenecked by poor infrastructure. The national project both stimulated the economy in the immediate aftermath of the oil crisis, and provided the long term energy and transportation infrastructure for Taiwan's continued development.<ref>{{Cite book |author={{zhi|漆高儒}} |script-title=zh:蔣經國的一生 |date=31 March 1991 |publisher={{zhi|傳記文學出版社}} |isbn=957-8506-07-4 |location=Taipei |language=zh |trans-title=The Life of Chiang Ching-kuo}}</ref> The success of the Ten Projects was followed by the state-led establishment of science parks and export processing zones, notably the [[Hsinchu Science Park]] (1981). Thorbecke and Wan rationalize these state interventions, counter to Taiwan's more decentralized economy, as a means to capture 'spill-over' benefits from adopting new technologies, such as knowledge and technology diffusion, or synergistic effects on the entire supply chain. As these benefits may not lead to direct profits for private firms, responsibility fell on the state to construct state of the art facilities and infrastructure.<ref name=":17" />
+
+Although cogent financial policy by the [[Central Bank of the Republic of China (Taiwan)|Taiwanese Central Bank]] and the resilience of SMEs insulated Taiwan from the [[1997 Asian financial crisis]], Taiwan's economic momentum slowed in the 21st century, owing to slowing global trade growth and multiple financial or trade shocks.<ref name=":7" /> After the bursting of the [[Dot-com bubble|Dot-Com Bubble]], Taiwan experienced blow back effects from the corresponding financial crisis. A recovery made possible by post-[[2002–2004 SARS outbreak|SARS]] stimulus was soon followed by the [[Great Recession]], where Taiwan's exports-led economy again faced a downturn due to a reduction in global demand.<ref>{{Cite web |title=Taiwanese economy slumps into recession - CNN.com |url=https://www.cnn.com/2009/BUSINESS/02/18/taiwan.economy.2008.q4/index.html |access-date=28 April 2026 |website=CNN}}</ref> Economic malaise continued into the 2010s with the [[China–United States trade war|US-China Trade War]] and [[COVID-19 pandemic in Taiwan#Economic impact|COVID-19 pandemic]]. In parallel, Taiwan's economy faced longer-term structural obstacles. For one, both foreign and Taiwanese companies increasingly outsourced labor to mainland China. For two, investors feared Taiwan's energy scarcity, as an anti-nuclear lobby prevented the construction of [[Lungmen Nuclear Power Plant|Taiwan's fourth nuclear power plant]].<ref name=":13">{{Cite book |title=Taiwan's economic and diplomatic challenges and opportunities |date=2021 |publisher=Routledge |isbn=978-0-367-54073-9 |editor-last=Thornton |editor-first=Mariah |series=Routledge research on Taiwan |location=Abingdon, Oxon; New York, NY |editor-last2=Ash |editor-first2=Robert F. |editor-last3=Fell |editor-first3=Dafydd}}</ref><ref>{{Cite web |last=Chu |first=Wan-wen |title=The Unsuccessful Transformation of Taiwan's Economy: Democratization and Economic Development |url=https://idv.sinica.edu.tw/wwchu/2023_democratization_and_economic_development.pdf |access-date=14 March 2026 |website=Academia Sinica}}</ref>
+
+===AI Boom===
+
+Taiwan, as one of the leading producers of [[Microchip|computer microchip]] and [[high-tech]] electronics, has benefited from the [[AI boom|Artificial Intelligence Boom]]. Taiwan's economy grew 8.68% in 2025, outperforming peer economies in Asia. UBS estimates that by 2028, Taiwan's economy will produce the most new millionaires in the world.<ref name=":11">{{Cite news |last=Yian Lee and Chien-Hua Wan |date=5 February 2026 |title=Taiwan's AI Boom Is Minting Millionaires, Stoking Inequality |url=https://www.bloomberg.com/news/articles/2026-02-04/taiwan-s-ai-boom-is-minting-millionaires-and-stoking-inequality |access-date=28 April 2026 |work=Bloomberg}}</ref><ref name=":12">{{Cite news |last=Stephens |first=Paddy |date=3 December 2025 |title=Taiwan's AI boom leaves traditional manufacturers trailing |url=https://www.ft.com/content/ef15d02b-daf2-4463-9448-411bce647cc3 |work=Financial Times|access-date=28 April 2026}}</ref><ref name=":14">{{Cite news |last=Hille |first=Kathrine |date=17 July 2024 |title=Island of riches: Taiwan reaps benefits of AI boom |url=https://www.ft.com/content/bfdd0306-1235-4a82-b802-69be03f9d822 |work=Financial Times|access-date=28 April 2026}}</ref><ref name=":15">{{Cite news |last=Kathrin Hille and Demetri Sevastopulo |date=24 October 2022 |title=TSMC: the Taiwanese chipmaker caught up in the tech cold war |url=https://www.ft.com/content/bae9756a-3bce-4595-b6c9-8082fd735aa0 |work=Financial Times|access-date=28 April 2026}}</ref> However, the economic growth is highly concentrated in the tech companies such as TSMC, with smaller and more unproductive small businesses that account for around 80% of Taiwan's employment seeing much slower growth.<ref name=":19" /> The growth has made Taiwan's economy to become heavily reliant on semiconductors; around 80% of Taiwan's exports were semiconductors and other AI-related gear in 2026, compared to around half before the COVID-19 pandemic, while Taiwan's non-semiconductor exports have fallen by 40% since 2022 in face of rising competition from China.<ref name=":19" />
+
+[[File:Taiwan_median_income_map.svg|thumb|Annual median household income in Taiwan by township/city or district in 2016]]
+
+==Sectors==
+{{See also|Category:Companies of Taiwan by industry}}
+
+===Industry===
+[[File:Taipei Skyline 2022.06.29.jpg|thumb|Skyline of modern [[skyscrapers]] in [[Xinyi Business Area|Xinyi Special District]], Taipei.]]
+[[File:Kaohsiung_Skyline_2020.jpg|thumb|Kaohsiung skyline.]]
+[[File:Taichung skyline.png|thumb|[[Taichung's 7th Redevelopment Zone]]]]
+
+{{See also|Category:Manufacturing companies of Taiwan}}
+
+At 38%, industry in Taiwan makes up a sizeable portion of GDP. As China became a destination for low-cost labor, many [[Taishang]] [[Offshoring|off-shored]] traditional industries, hollowing out domestic manufacturing in the late 1990s and early 2000s. In response, Taiwan launched or legislated multiple industrial plans, which specified capital and technology-intensive industries for development. In 2024, the National Development Council approved the Five Trusted Industry Sectors, which specified [[semiconductor]]s, [[Artificial intelligence|AI]], defense, cybersecurity, and communications as the primary focus for future industry.<ref>{{Cite web |last= |first= |date=18 April 2026 |title=Economy |url=http://www.taiwan.gov.tw/content_7.php |access-date=18 April 2026 |website=Government Portal of the Republic of China |language=en}}</ref><ref>{{Cite web |last= |date=16 September 2024 |title=Five Trusted Industry Sectors |url=https://english.ey.gov.tw/News3/9E5540D592A5FECD/52616955-2e61-4a30-95b0-1fd59c010933 |access-date=18 April 2026 |website=Executive Yuan |language=}}</ref>
+
+====Semiconductor====
+{{Main|Semiconductor industry in Taiwan}}
+
+The [[semiconductor]] industry, including IC manufacturing, design, and packing, forms a major part of Taiwan's IT industry.<ref name="emerging">{{cite web|title=Emerging Industries|website=Taiwan.com.au |url=http://www.taiwan.com.au/Polieco/Industry/Emerge/report01.html|access-date=19 January 2011|archive-url=https://web.archive.org/web/20090915014414/http://taiwan.com.au/Polieco/Industry/Emerge/report01.html |archive-date=15 September 2009}}</ref> Due to its strong capabilities in OEM wafer manufacturing and a complete industry [[supply chain]], Taiwan has been able to distinguish itself from its competitors.<ref name="emerging" /><ref>{{cite web|url=http://sourcing.taiwantrade.com.tw/db/IndustryOverview/15.Semiconductor.pdf|archive-url=https://web.archive.org/web/20110827155627/http://sourcing.taiwantrade.com.tw/db/IndustryOverview/15.Semiconductor.pdf|archive-date=27 August 2011|title=The Status of the Semiconductor Industry in Taiwan|publisher=Department of Investment Services, MOEA|access-date=19 January 2011}}</ref> The sector output reached US$39 billion in 2009, ranking first in global market share in IC manufacturing, packaging, and testing, and second in IC design.<ref name="veteran">{{cite news|url=http://taiwantoday.tw/ct.asp?xItem=107417&CtNode=429|title=Veteran tells story of Taiwan's semiconductor industry|last=Chang |first=Meg |newspaper=Taiwan Today|date=18 June 2010|access-date=19 January 2011|archive-url=https://web.archive.org/web/20110830113215/http://taiwantoday.tw/ct.asp?xItem=107417&CtNode=429|archive-date=30 August 2011}}</ref>
+
+[[TSMC|Taiwan Semiconductor Manufacturing Company]] (TSMC) and [[United Microelectronics Corporation]] (UMC) are the two largest contract chipmakers in the world,<ref name="toptwo" /> while [[MediaTek]] is the fourth-largest [[fabless semiconductor company|fabless]] supplier globally.<ref>{{cite web|url=http://www.icinsights.com/news/bulletins/13-Fabless-IC-Suppliers-Forecast-To-Top-10-Billion-In-Sales-In-2010/|title=13 Fabless IC Suppliers Forecast to Top $1.0 Billion in Sales in 2010!|publisher=IC Insights|date=21 December 2010|access-date=19 January 2011|archive-date=26 December 2010|archive-url=https://web.archive.org/web/20101226175010/http://www.icinsights.com/news/bulletins/13-Fabless-IC-Suppliers-Forecast-To-Top-10-Billion-In-Sales-In-2010|url-status=usurped}}</ref> In 1987, TSMC pioneered the fabless foundry model, reshaping the global semiconductor industry.<ref name="veteran" /><ref>{{cite book|url=https://books.google.com/books?id=z_8QLeCk1rQC&pg=PA194|title=Business Network Transformation: Strategies to Reconfigure Your Business Relationships for Competitive Advantage|last=Word |first=Jeffrey |page=194|publisher=John Wiley and Sons|year=2009|isbn=978-0-470-52834-1}}</ref> From [[Industrial Technology Research Institute|ITRI]]'s first 3-inch wafer fabrication plant built in 1977<ref name="veteran" /> and the founding of UMC in 1980,<ref>{{cite web|url=http://web.rollins.edu/~tlairson/easia/taiwansemi.pdf|title=A Silicon Valley of the East: Creating Taiwan's Semiconductor Industry|publisher=California Management Reviews|last=Matthews |first=John A. |year=1997|page=26|access-date=19 January 2011|archive-url=https://web.archive.org/web/20110717011745/http://web.rollins.edu/~tlairson/easia/taiwansemi.pdf|archive-date=17 July 2011}}</ref> the industry has developed into a world leader with 40 fabs in operation by 2002.<ref name="emerging" />
+
+In 2007, the semiconductor industry overtook that of the United States, second only to Japan.<ref>{{cite news|url=http://www.chinapost.com.tw/business/2007/10/29/128610/Taiwan-semiconductor.htm|title=Taiwan semiconductor output overtakes United States|work=China Post|date=29 October 2007|access-date=18 January 2011|archive-date=20 May 2011|archive-url=https://web.archive.org/web/20110520235459/http://www.chinapost.com.tw/business/2007/10/29/128610/Taiwan-semiconductor.htm}}</ref> Although the [[2008 financial crisis]] affected sales and exports,<ref>{{cite web|url=http://www.rncos.com/Blog/2010/01/Taiwan-Semiconductor-Industry-Records-Fastest-YOY-Growth.html|title=Taiwan's Semiconductor Industry Records Fastest YOY Growth|publisher=RNCOS|date=6 January 2010|access-date=19 January 2011|archive-date=25 May 2010|archive-url=https://web.archive.org/web/20100525232054/http://www.rncos.com/Blog/2010/01/Taiwan-Semiconductor-Industry-Records-Fastest-YOY-Growth.html|url-status=live}}</ref> the industry has rebounded with companies posting record profits for 2010.<ref>{{cite news|url=https://www.google.com/hostednews/afp/article/ALeqM5hYEUrZ2T1YoJX0w55juhTc-IAHhA?docId=CNG.6581f16764e24f3824cf7a659616dd6d.21|title=Taiwan's TSMC sales rise more than 40% in 2010|agency=Agence France-Presse|date=10 January 2011|access-date=19 January 2011|archive-date=26 February 2014|archive-url=https://web.archive.org/web/20140226121901/http://www.google.com/hostednews/afp/article/ALeqM5hYEUrZ2T1YoJX0w55juhTc-IAHhA?docId=CNG.6581f16764e24f3824cf7a659616dd6d.21}}</ref><ref>{{cite news|url=http://www.taipeitimes.com/News/biz/archives/2011/01/08/2003492933|title=UMC posts record annual sales as foundry picks up|work=Taipei Times|date=8 January 2011|access-date=19 January 2011|page=12|archive-date=8 October 2012|archive-url=https://web.archive.org/web/20121008180948/http://www.taipeitimes.com/News/biz/archives/2011/01/08/2003492933|url-status=live}}</ref> The international industrial forecast of semiconductor manufacturing, which is the flagship industry of the economy of Taiwan that faces immense competition ahead with its American counterparts.<ref>{{cite web|last=Shah |first=Agam |date=8 May 2013|title=Intel: We don't see the end of Moore's Law yet|url=http://www.citeworld.com/mobile/21843/intel-moores-law-not-dead?page=0|access-date=4 March 2015|work=CITEworld|archive-date=1 March 2014|archive-url=https://web.archive.org/web/20140301110047/http://www.citeworld.com/mobile/21843/intel-moores-law-not-dead?page=0|url-status=live}}</ref><ref>{{cite news|title=Science and technology: No Moore? - The Economist|url=https://www.economist.com/news/21589080-golden-rule-microchips-appears-be-coming-end-no-moore|access-date=4 March 2015|newspaper=The Economist|archive-date=27 February 2015|archive-url=https://web.archive.org/web/20150227082428/http://www.economist.com/news/21589080-golden-rule-microchips-appears-be-coming-end-no-moore|url-status=live}}</ref> By 2020 Taiwan was the unmatched leader of the global semiconductor industry with TSMC alone accounting for more than 50% of the global market.<ref>{{cite web |last1=Chien-chung |first1=Chang |last2=Huang |first2=Frances |title=Taiwan to remain largest semiconductor material market in 2020, 2021 |url=https://focustaiwan.tw/sci-tech/202009220024 |website=Focus Taiwan |date=22 September 2020 |access-date=17 November 2020}}</ref>
+
+====Information technology====
+[[File:TSMC in Tainan Science Park.JPG|thumb|right|A [[TSMC]] factory in [[Southern Taiwan Science Park|Tainan Science Park]], one of the many companies that make up Taiwan's IT industry]]
+
+Taiwan's information technology industry has played an important role in the worldwide IT market over the last 20 years.<ref name="majorind" /> In 1960, the [[electronics]] industry in Taiwan was virtually nonexistent.<ref>{{cite book|last=Chang|first=Chun-Yen|title=Made by Taiwan: booming in the information technology era|publisher=World Scientific|year=2001|page=vii|url=https://books.google.com/books?id=dTJCttEkGnoC|isbn=978-981-02-4779-9}}</ref> However, with the government's focus on development of expertise with high technology, along with marketing and management knowledge to establish its own industries, companies such as [[TSMC]] and [[United Microelectronics Corporation|UMC]] were established.<ref>{{cite book|last=Chang|first=Chun-Yen|title=Made by Taiwan: booming in the information technology era|publisher=World Scientific|year=2001|page=x|url=https://books.google.com/books?id=dTJCttEkGnoC&q=taiwan%20information%20technology&pg=PR10|isbn=978-981-02-4779-9|access-date=12 November 2015|archive-date=2 May 2016|archive-url=https://web.archive.org/web/20160502065952/https://books.google.com/books?id=dTJCttEkGnoC&lpg=PP1&dq=taiwan%20information%20technology&pg=PR10|url-status=live}}</ref> The industry used its industrial resources and product management experience to cooperate closely with major international suppliers to become the [[research and development]] hub of the Asia-Pacific region.<ref name="majorind" />
+
+The structure of the industry in Taiwan includes a handful of companies at the top along with many small and medium-sized enterprises (SME) which account for 85% of industrial output.<ref name="majorind" /> These SMEs usually produce products on an [[original equipment manufacturer]] (OEM) or [[original design manufacturer]] (ODM) basis, resulting in less resources spent on research and development.<ref name="majorind" /> Due to the emphasis of the OEM/ODM model, companies are usually unable to make in-depth assessments for investment, production, and marketing of new products, instead relying upon importation of key components and advanced technology from the United States and Japan.<ref name="majorind" /> Twenty of the top information and communication technology (ICT) companies have International Procurement Offices set up in Taiwan.<ref name="icttotw">{{cite web|url=http://www.austrade.gov.au/ICT-to-Taiwan/default.aspx|title=ICT to Taiwan|publisher=Australian Government|date=18 November 2010|access-date=23 December 2010|archive-date=10 January 2011|archive-url=https://web.archive.org/web/20110110052238/http://www.austrade.gov.au/ICT-to-Taiwan/default.aspx|url-status=live}}</ref> As a signer of the [[Information Technology Agreement]],<ref>{{cite web|url=http://www.wto.org/english/tratop_e/inftec_e/itscheds_e.htm|title=Schedules of concessions|publisher=World Trade Organization|access-date=23 December 2010|archive-date=3 February 2018|archive-url=https://web.archive.org/web/20180203125107/https://www.wto.org/english/tratop_E/inftec_e/itscheds_e.htm|url-status=live}}</ref> Taiwan phased out [[tariff]]s on IT products since 1 January 2002.<ref name="icttotw" />
+
+Taiwan is a hub for global computing, telecommunications, and data management with a number of large server farms operating in the country. Google's data center in Changhua is believed to be the largest in Asia. Taiwan is well connected to the global undersea fiber optic cable network and serves as a substantial traffic interchange.<ref>{{cite web |last1=Chan |first1=KG |title=Taiwan lures businesses amid Hong Kong jitters |url=https://asiatimes.com/2020/06/taiwan-lures-businesses-amid-hong-kong-jitters/ |website=Asia Times |date=19 June 2020 |access-date=19 June 2020 |archive-date=21 June 2020 |archive-url=https://web.archive.org/web/20200621072006/https://asiatimes.com/2020/06/taiwan-lures-businesses-amid-hong-kong-jitters/ |url-status=live }}</ref>
+
+====Automotive====
+{{Main|Automotive industry in Taiwan}}
+{{See also|List of Taiwanese automakers|Plug-in electric vehicles in Taiwan}}
+
+The [[automotive industry in Taiwan]] is significant, with Taiwanese firms increasingly invested in automotive electrification; 75% of [[Tesla, Inc.]]'s suppliers are Taiwanese.<ref>{{cite web |last1=Lu |first1=Kuo-chen |title=Taiwan's Tesla Boom, and Looking for More |url=https://topics.amcham.com.tw/2020/10/taiwan-tesla-boom/ |website=topics.amcham.com.tw |date=20 October 2020 |publisher=Topics |access-date=29 October 2020}}</ref>
+
+====Consumer goods====
+{{See also|Textile industry in Taiwan}}
+
+Taiwan is a major producer of [[sporting goods]] with NT$59.8 billion of production in 2020, 40–50% of production is indoor fitness equipment.<ref>{{cite web |last1=Liao |first1=George |title=Taiwan's sporting goods production expected to break NT$60 billion this year |url=https://www.taiwannews.com.tw/en/news/4264996 |website=Taiwan News |date=5 August 2021 |access-date=5 August 2021}}</ref> Taiwan is the global leader in [[golf]] equipment with 80% of global production concentrated in the country.<ref>{{cite web |last1=Wu |first1=Ching Fang |title=Taiwan's Golf Gear Manufacturers Bounce Back as Tiger Woods Returns to Glory |url=https://english.cw.com.tw/article/article.action?id=2431 |website=english.cw.com.tw |publisher=Commonwealth Magazine |access-date=5 August 2021|date=11 June 2019}}</ref> The four largest golf OEM are all Taiwanese, however, these firms are increasingly selling products under their own brands.<ref>{{cite web |last1=Liu |first1=Philip |title=Swinging For the Fairway: Taiwan Golf Equipment |url=https://topics.amcham.com.tw/2015/08/swinging-for-the-fairway-taiwan-golf-equipment/ |website=topics.amcham.com.tw |date=13 August 2015 |publisher=Taiwan Topics |access-date=5 August 2021}}</ref>
+
+The Taiwanese [[bicycle]] industry is significant. Production peaked at ten million units a year in the 1980s but declined as low end production moved abroad and domestic manufactures moved upmarket. [[Giant Bicycles]] and [[Merida Bikes]] are the largest Taiwanese bicycle manufacturers. [[Mountain bike]]s and [[ebike]]s make up much of contemporary production.<ref>{{cite web |last1=Scanlan |first1=Sean |title=Taipei Cycle: Guide to an industry geared up for change |url=https://www.taiwannews.com.tw/en/news/5108803 |website=Taiwan News |date=6 March 2024 |access-date=6 March 2024}}</ref> In 2022 the bicycle industry hit a record $6 billion US in revenue.<ref>{{cite web |title=Taiwan: The powerhouse behind the Tour De France |url=https://www.bikenews.online/index.php?route=bossblog/article&blog_article_id=616|website=bikenews.online |publisher=Bike News |access-date=6 March 2024}}</ref>
+
+====Construction====
+{{See also|Architecture of Taiwan|Category:Lists of buildings and structures in Taiwan}}
+
+{{Expand section|date=August 2026}}
+Taiwan's construction sector has faced labour shortages as the population ages. Employment of migrant workers in construction was long restricted, but from 1 August 2023 the government allowed qualifying construction and engineering companies to recruit an initial 8,000 migrant workers, with a possible expansion to 15,000 in a second phase.<ref>{{Cite news |date=1 July 2023 |title=Taiwan seeks 8,000 migrant workers for construction sector |url=https://www.taiwannews.com.tw/en/news/4933558 |access-date=27 October 2026 |work=[[Taiwan News]]}}</ref> In 2024, the [[Railway Bureau (Taiwan)|Railway Bureau]] said more than 10 percent of civil engineering vacancies were unfilled, and labour shortages pushed the opening of the first phase of the [[Wanda–Zhonghe–Shulin line|Wanda line]] from 2025 to 2027.<ref>{{Cite news |last=Chen |first=Amy Hsin-Hsiang |date=12 June 2024 |title=Labor shortage delays Taiwan's MRT projects to 2027 |url=https://news.tvbs.com.tw/amp/english/2515300 |access-date=27 October 2026 |work=[[TVBS]]}}</ref>
+
+====Defense and aerospace====
+{{Main|Defense industry of Taiwan|Aerospace industry in Taiwan}}
+
+{{excerpt|Defense industry of Taiwan}}
+{{excerpt|Aerospace industry in Taiwan}}
+
+====Steel and heavy manufacturing====
+{{Main|Steel industry in Taiwan}}
+
+Taiwan, as of 2017, is the world's thirteenth-largest steel exporter. In 2018, Taiwan exported 12.2 million metric tons of steel, a one percent increase from 12.0 million metric tons in 2017. Taiwan's exports represented about 3 percent of all steel exported globally in 2017, based on available data. The volume of Taiwan's 2018 steel exports was one-sixth that of the world's largest exporter, China, and nearly one-third that of the second-largest exporter, Japan. In value terms, steel represented just 3.6 percent of the total amount of goods Taiwan exported in 2018. Taiwan exports steel to more than 130 countries and territories. Over the decade from 2009 to 2019, Taiwan grew its steel exports by 24%. In 2018, the US imported 300,000 metric tons of pipe and tube products. Taiwan has developed a vast export trade to its most proximate neighbors in flat products. Taiwan's [[stainless steel]] exports numbered 2018 about 500,000 metric tons.<ref name="usdoc">{{cite news |title=Global Steel Trade Monitor - Steel Exports Report: Taiwan |url=https://www.trade.gov/steel/countries/pdfs/exports-Taiwan.pdf |agency=International Trade Administration |publisher=US Department of Commerce |date=May 2019 |access-date=9 October 2019 |archive-url=https://web.archive.org/web/20170628011612/http://trade.gov/steel/countries/pdfs/exports-Taiwan.pdf |archive-date=28 June 2017 }}</ref>
+
+Taiwan is the fourth largest exporter of machine tools and machine tool components in the world. The greater [[Taichung]] area is home to a cluster of machine tool manufacturers.<ref>{{cite web |title=Taiwan: Supporting the Next Generation of Aerospace Manufacturing |url=https://www.mmsonline.com/blog/post/upcoming-webinar-taiwan-supporting-the-next-generation-of-aerospace-manufacturing |website=www.mmsonline.com |publisher=Modern Machine Shop |access-date=8 July 2020 |archive-date=11 July 2020 |archive-url=https://web.archive.org/web/20200711104625/https://www.mmsonline.com/blog/post/upcoming-webinar-taiwan-supporting-the-next-generation-of-aerospace-manufacturing |url-status=live }}</ref>
+
+Taiwanese company [[Techman Robot Inc.]] is the world's second largest producer of [[cobots]].<ref>{{cite web |last1=Huang |first1=Elaine |title=This Made-in-Taiwan Robot Is Drawing International Attention |url=https://english.cw.com.tw/article/article.action?id=2436 |website=english.cw.com.tw |publisher=CommonWealth |access-date=8 July 2020 |archive-date=25 December 2019 |archive-url=https://web.archive.org/web/20191225161600/https://english.cw.com.tw/article/article.action?id=2436 |url-status=live |date=12 June 2019}}</ref>
+
+====Maritime industries====
+{{Main|Maritime industries of Taiwan}}
+{{See also|Aquaculture in Taiwan}}
+
+In 2017, Taiwan exported one hundred and sixty-two yachts.<ref>{{cite web |last1=Murray |first1=Simon |title=Yacht Building in Taiwan |url=https://www.powerandmotoryacht.com/blogs/yacht-building-in-taiwan |website=www.powerandmotoryacht.com |date=27 April 2018 |publisher=Power and Motoryacht |access-date=5 December 2019 |archive-date=12 May 2019 |archive-url=https://web.archive.org/web/20190512194601/https://www.powerandmotoryacht.com/blogs/yacht-building-in-taiwan |url-status=live }}</ref> In 2018, Taiwan was the fourth largest yacht building nation by feet of yacht built after Italy, The Netherlands and Turkey.<ref>{{cite web |title=Global Order Book |url=https://www.boatinternational.com/boat-pro?gclid=CjwKCAiA78XTBRBiEiwAGv7EKkll-NYWtl6vakPcNJKEIbx0h06xORD0y3u1ngnT89Pk9iT04N5aRRoCuacQAvD_BwE |website=Boat International |access-date=5 December 2019 |archive-date=12 May 2019 |archive-url=https://web.archive.org/web/20190512194617/https://www.boatinternational.com/boat-pro?gclid=CjwKCAiA78XTBRBiEiwAGv7EKkll-NYWtl6vakPcNJKEIbx0h06xORD0y3u1ngnT89Pk9iT04N5aRRoCuacQAvD_BwE |url-status=live }}</ref> Taiwan is one of the largest fishing nations on earth and the associated fish processing industry is also significant.<ref>{{cite journal |last1=Gulle |first1=Warwick |title=Fishing industry - Taiwan |url=http://ro.uow.edu.au/cgi/viewcontent.cgi?article=1143&context=lawpapers |website=ro.uow.edu.au |date=January 2009 |publisher=Berkshire Publishing Group |access-date=5 December 2019 |archive-date=12 October 2015 |archive-url=https://web.archive.org/web/20151012030306/http://ro.uow.edu.au/cgi/viewcontent.cgi?article=1143&context=lawpapers |url-status=live }}</ref>
+
+==== Mining ====
+{{Main|Mining in Taiwan}}
+
+{{excerpt|Mining in Taiwan}}
+
+===Agriculture, fishing and forestry===
+[[File:Taiwan 2009 WuHe County Tea Plantation FRD 6216.jpg|thumb|right|A tea plantation in [[Ruisui, Hualien|Ruisui]], [[Hualien County|Hualien]], part of Taiwan's agricultural industry which served as the backbone for its [[Taiwan Miracle|economic miracle]]]]
+
+{{Main|Agriculture in Taiwan|Fishing industry in Taiwan|Forestry in Taiwan}}
+{{See also|Banana production in Taiwan|Floriculture in Taiwan|Pineapple production in Taiwan|Beer in Taiwan|Taiwanese tea|Taiwanese wine|Penglai rice|Zailai rice|Ministry of Agriculture (Taiwan)|Chianan Irrigation}}
+
+Agriculture has served as a strong foundation for Taiwan's [[Taiwan Miracle|economic miracle]].<ref>{{cite web|url=http://www.taiwan-agriculture.org/agriculture/eng1.html|title=Land and Natural Environment|publisher=Council of Agriculture, Executive Yuan|access-date=23 December 2010|archive-date=28 July 2011|archive-url=https://web.archive.org/web/20110728081359/http://www.taiwan-agriculture.org/agriculture/eng1.html|url-status=live}}</ref> It contributes 3% to Taiwan's GDP and the service sector makes up 73% of the economy. After [[Retrocession of Taiwan|retrocession from Japan in 1945]], the government announced a long-term strategy of "developing industry through agriculture, and developing agriculture through industry".<ref name="preface">{{cite web|url=http://www.gio.gov.tw/info/taiwan-story/agriculture/eframe/frame2.htm|title=The Story of Taiwan: Preface|publisher=Government Information Office, ROC|access-date=23 December 2010|archive-url=https://web.archive.org/web/20111114005957/http://www.gio.gov.tw/info/taiwan-story/agriculture/eframe/frame2.htm|archive-date=14 November 2011}}</ref> As such, agriculture became the foundation for Taiwan's economic development during early years and served as an anchor for growth in industry and commerce. Whereas in 1951, agricultural production accounted for 35.8% of Taiwan's GDP,<ref name="preface" /> by 2013, it had been vastly surpassed, and its NT$475.90 billion accounted for only 1.69% of the GDP. {{As of|2013}}, Taiwan's agriculture was a mixture of crops (47.88%), livestock (31.16%), fishery (20.87%), and forestry (0.09%).<ref>{{cite web |url=http://www.ey.gov.tw/en/cp.aspx?n=30F733C2E2070422 |title=Executive Yuan, R.O.C. (Taiwan)-Agriculture |access-date=11 July 2015 |archive-url=https://web.archive.org/web/20150924023724/http://www.ey.gov.tw/en/cp.aspx?n=30F733C2E2070422 |archive-date=24 September 2015 }}</ref> Since its accession into the [[World Trade Organization]] and the subsequent trade liberalization, the government has implemented new policies to develop the sector into a more competitive and modernized green industry.<ref name="twauagri">{{cite web|url=http://www.taiwan.com.au/Polieco/Industry/Agriculture/report01.html|title=Agriculture|website=Taiwan.com.au|access-date=23 December 2010|archive-url=https://web.archive.org/web/20090915020546/http://taiwan.com.au/Polieco/Industry/Agriculture/report01.html|archive-date=15 September 2009}}</ref>
+
+Although only about one-quarter of Taiwan's land area is suitable for farming, virtually all farmland is intensely cultivated, with some areas suitable for two and even three crops a year. However, increases in agricultural production have been much slower than industrial growth. Agricultural modernization has been inhibited by the small size of farms and the lack of investment in better facilities and training to develop more profitable businesses.<ref name="twauagri" /> Taiwan's agricultural population has steadily decreased from 1974 to 2002, prompting the [[Council of Agriculture]] to introduce modern farm management, provide technical training, and offer counseling for better production and distribution systems.<ref name="twauagri" /> Promotion of farm [[mechanization]] has helped to alleviate labor shortages while increasing productivity; both rice and [[sugar cane]] production are completely mechanized.<ref>{{cite web|url=http://www.taiwan-agriculture.org/agriculture/eng3.html|title=Mechanization|publisher=Council of Agriculture, Executive Yuan|access-date=23 December 2010|archive-date=28 July 2011|archive-url=https://web.archive.org/web/20110728081453/http://www.taiwan-agriculture.org/agriculture/eng3.html|url-status=live}}</ref> Taiwan's main crops are rice, sugar cane, fruits (many of them tropical), and vegetables. Although self-sufficient in rice production, Taiwan imports large amounts of wheat, mostly from the [[United States]]. Meat production and consumption have risen sharply, reflecting a high standard of living. Taiwan has exported large amounts of frozen pork, although this was affected by an outbreak of hoof and mouth disease in 1997. Other agricultural exports include fish, aquaculture, and sea products, canned and frozen vegetables, and grain products. Taiwan has been a member of the [[World Trade Organization]], under the name Chinese Taipei, since 1 January 2002.<ref>{{Cite web |title=Separate Customs Territory of Taiwan, Penghu, Kinmen and Matsu (Chinese Taipei) and the WTO |url=https://www.wto.org/english/thewto_e/countries_e/chinese_taipei_e.htm |access-date=27 October 2026 |publisher=[[World Trade Organization]]}}</ref>
+
+{{excerpt|Fishing industry in Taiwan}}
+
+===Infrastructure===
+====Energy====
+[[File:Wind power.JPG|thumb|Wind turbines, such as these in [[Qingshui District|Qingshui]], [[Taichung]], are part of the government's efforts in [[renewable energy commercialisation]]]]
+
+{{Main|Energy in Taiwan}}
+{{See also|Renewable energy in Taiwan|Electricity sector in Taiwan}}
+
+Due to the lack of [[natural resources]] on the island, Taiwan is forced to import many of its energy needs (currently at 98%).<ref>{{cite web|url=http://www.moeaboe.gov.tw/About/webpage/book_en1/page0.htm|title=Sustainable Development of Renewable Energy|publisher=Ministry of Economic Affairs, Bureau of Energy|access-date=25 December 2010|archive-url=https://web.archive.org/web/20111008140830/http://www.moeaboe.gov.tw/About/webpage/book_en1/page0.htm|archive-date=8 October 2011}}</ref> Imported energy totaled US$11.52 billion in 2002, accounting for 4.1% of its GDP.<ref name="energy">{{cite web|url=http://www.taiwan.com.au/Polieco/Industry/Energy/report01.html|title=Energy|website=Taiwan.com.au|access-date=25 December 2010|archive-url=https://web.archive.org/web/20090915013809/http://taiwan.com.au/Polieco/Industry/Energy/report01.html|archive-date=15 September 2009}}</ref> Although the industrial sector has traditionally been Taiwan's largest energy consumer, its share has dropped in recent years from 62% in 1986 to 58% in 2002.<ref name="energy" /> Taiwan's energy consumption is dominated by crude oil and petroleum products (48.52%), followed by coal (29.2%), natural gas (12.23%), [[nuclear power]] (8.33%), and [[hydroelectric power]] (0.28%).<ref>{{cite web|url=http://web3.moeaboe.gov.tw/ECW/english/content/wHandMenuFile.ashx?menu_id=1579|title=Energy Supply|publisher=Ministry of Economic Affairs, Bureau of Energy|access-date=24 November 2015|archive-date=4 March 2016|archive-url=https://web.archive.org/web/20160304094637/http://web3.moeaboe.gov.tw/ECW/english/content/wHandMenuFile.ashx?menu_id=1579|url-status=live}}</ref>
+
+The island is also heavily dependent on imported oil, with 72% of its crude oil coming from the Middle East in 2002. Although the [[Taiwan Power Company]] (Taipower), a state-owned enterprise, is in charge of providing electricity for the Taiwan area, a 1994 measure has allowed [[Independent Power Producer|independent power producers]] (IPPs) to provide up to 20% of the island's energy needs.<ref name=":18">{{Cite web |title=Taiwan |url=http://www.eia.doe.gov/emeu/cabs/taiwan.html |archive-url=https://web.archive.org/web/20061215030951/http://www.eia.doe.gov/emeu/cabs/taiwan.html |archive-date=15 December 2006 |access-date=28 April 2026 |website=www.eia.doe.gov |publisher=Energy Information Administration, Department of Energy, USA}}</ref> [[Indonesia]] and [[Malaysia]] supply most of Taiwan's natural gas needs.<ref name=":18" /> It currently has three operational nuclear power plants. A fourth plant under construction was mothballed in 2014.<ref>{{Cite web |last=Lin |first=Sean |date=4 February 2015 |title=AEC approves plan to shutter fourth nuclear facility - Taipei Times |url=http://www.taipeitimes.com/News/front/archives/2015/02/04/2003610768 |archive-url=https://web.archive.org/web/20150209060829/http://www.taipeitimes.com/News/front/archives/2015/02/04/2003610768 |archive-date=9 February 2015 |access-date=28 April 2026 |website=Taipei Times}}</ref>
+
+Although Taiwan's per capita energy use is on par with neighboring Asian countries,<ref>{{cite web|url=http://www.moeaboe.gov.tw/Download/opengovinfo/Plan/all/energy_year/main_en/files/01/chart-05.pdf|archive-url=https://www.webcitation.org/5ylfo8RFw?url=http://www.moeaboe.gov.tw/Download/opengovinfo/Plan/all/energy_year/main_en/files/01/chart-05.pdf|archive-date=18 May 2011|title=Per Capita GDP and Primary Energy Consumption in Major Countries (2007)|publisher=Ministry of Economic Affairs, Bureau of Energy|access-date=25 December 2010}}</ref> in July 2005 the [[Ministry of Economic Affairs (Republic of China)|Ministry of Economic Affairs]] announced plans to cut 170 million tons of [[carbon dioxide]] [[Greenhouse gas#Greenhouse gas emissions from human activities|emissions]] by 2025.<ref name=":18" /> In 2010, carbon dioxide emissions have been reduced by 5.14 million metric tons.<ref name="cens">{{cite news|url=http://news.cens.com/cens/html/en/news/news_inner_34698.html|title=Taiwan's Green Energy Production Value Surges to NT$340B. in First 11 Months of 2010|publisher=CENS|date=23 December 2010|access-date=25 December 2010|archive-url=https://web.archive.org/web/20110724032914/http://news.cens.com/cens/html/en/news/news_inner_34698.html|archive-date=24 July 2011}}</ref> In order to further reduce emissions, the government also plans to increase [[efficient energy use|energy efficiency]] by 2% each year through 2020.<ref name="biofuels" /> In addition, by 2015, emissions are planned to be reduced by 7% compared to 2005 levels.<ref name="biofuels" />
+
+Taiwan is the world's 4th largest producer of solar-powered batteries and largest [[light emitting diode|LED]] manufacturer by volume.<ref name="cens" /> In 2010, Taiwan had over 1.66 million square meters of [[Solar thermal collector|solar heat collectors]] installed, with an installation density that ranks it as third in the world.<ref>{{cite web|title=II. Solar Energy |url=http://www.moeaboe.gov.tw/About/webpage/book_en1/page2.htm|access-date=25 December 2010 |publisher=Ministry of Economic Affairs, Bureau of Energy|archive-url=https://web.archive.org/web/20111008140952/http://www.moeaboe.gov.tw/About/webpage/book_en1/page2.htm |archive-date=8 October 2011}}</ref> The government has already built 155 sets of [[wind turbine]]s capable of producing 281.6 MW of electricity, and additional projects are planned or under construction.<ref>{{cite web |url=http://www.moeaboe.gov.tw/About/webpage/book_en1/page1.htm|title=I. Wind Energy|publisher=Ministry of Economic Affairs, Bureau of Energy|access-date=25 December 2010|archive-url=https://web.archive.org/web/20111008141006/http://www.moeaboe.gov.tw/About/webpage/book_en1/page1.htm|archive-date=8 October 2011}}</ref> Renewable energy accounts for 6.8% of Taiwan's energy usage as of 2010.<ref name="biofuels" /> In 2010, the [[sustainable energy|green energy]] sector generated US$10.97 billion in production value.<ref name="cens" /> The government also announced plans to invest US$838 million for [[renewable energy]] promotion and an additional US$635 million for [[research and development]].<ref name="biofuels">{{cite web|url=http://www.biofuelswatch.com/investment-plan-by-taiwan/|archive-url=https://web.archive.org/web/20110718035737/http://www.biofuelswatch.com/investment-plan-by-taiwan/|archive-date=18 July 2011|title=Investment Plan by Taiwan|publisher=Biofuels Watch|last=Gates |first=Edward C. |date=25 December 2010|access-date=25 December 2010}}</ref>
+
+====Transport====
+{{Main|Transport in Taiwan}}
+{{See also|List of roads in Taiwan|Rail transport in Taiwan|List of airlines of Taiwan|List of airports in Taiwan|Category:Ports and harbors of Taiwan}}
+
+{{excerpt|Transport in Taiwan}}
+
+====Water supply and sanitation====
+{{Main|Water supply and sanitation in Taiwan}}
+
+{{excerpt|Water supply and sanitation in Taiwan}}
+
+===Services===
+
+====Banking and finance====
+{{Main|Banking in Taiwan}}
+{{See also|List of banks in Taiwan|Taiwan Stock Exchange|Taipei Exchange|Taiwan Futures Exchange|Category:Finance in Taiwan}}
+
+{{excerpt|Banking in Taiwan}}
+
+====Education====
+{{Main|Education in Taiwan}}
+
+{{excerpt|Education in Taiwan}}
+
+====Healthcare====
+{{Main|Healthcare in Taiwan}}
+
+{{excerpt|Healthcare in Taiwan}}
+
+====Housing and real estate====
+{{See also|Public housing in Taiwan}}
+
+{{excerpt|Public housing in Taiwan|only=paragraphs}}
+
+====Retail and hospitality====
+{{See also|Shopping in Taipei|List of department stores of Taiwan|List of shopping malls in Taiwan|List of supermarket chains in Taiwan|List of hotels in Taiwan|List of restaurants in Taiwan|Category:Gastronomy in Taiwan|Category:Retailing in Taiwan|Category:Taiwanese brands}}
+
+{{Expand section|date=August 2026}}
+According to the [[Ministry of Economic Affairs (Taiwan)|Ministry of Economic Affairs]], Taiwan's retail sales totalled NT$4.84 trillion (US$154.3 billion) in 2025, ending a nine-year run of annual growth; excluding motor vehicles and motorcycles, retail revenue would have risen 1.5 percent. Food and beverage revenue grew 2.9 percent to NT$1.07 trillion.<ref>{{Cite news |date=24 January 2026 |title=Taiwan retail sales end 9 years of growth |url=https://www.taiwannews.com.tw/en/news/6289018 |access-date=27 October 2026 |work=[[Taiwan News]] |agency=[[Central News Agency (Taiwan)|Central News Agency]]}}</ref> By December 2023, Taiwan had 13,706 convenience stores, about one for every 1,703 residents, the second-highest density after [[South Korea]], and their revenue reached a record NT$412.6 billion that year.<ref>{{Cite news |last=Wang |first=Isabel |date=24 September 2024 |title=Taiwan convenience stores hit record NT$412B revenue in 2023 |url=https://news.tvbs.com.tw/amp/english/2628840 |access-date=27 October 2026 |work=[[TVBS]]}}</ref>
+
+====Telecommunications and media====
+{{Main|Telecommunications in Taiwan|Internet in Taiwan|Media of Taiwan}}
+
+{{excerpt|Telecommunications in Taiwan}}
+
+====Tourism====
+{{Main|Tourism in Taiwan}}
+
+{{excerpt|Tourism in Taiwan}}
+
+==Foreign trade==
+{{See also|Taishang|New Southbound Policy|International Trade Administration (Taiwan)|Fair Trade Commission (Taiwan)|Taiwan External Trade Development Council}}
+
+[[File:2008Computex Day5 TWTC Hall 1.jpg|thumb|[[Computex|Computex Taipei]], the second-largest technology [[trade fair|trade show]] in the world,<ref>{{cite news|url=https://www.pcworld.com/article/216340/tablets_internetlinked_smart_sensors_to_star_at_computex.html|title=Tablets, Internet-linked Smart Sensors to Star at Computex|last=Jennings |first=Ralph |work=PC World|date=10 January 2011|access-date=19 January 2011}}</ref> is a global [[information technology|IT]] exhibition which attracts many foreign investors.<ref>{{cite news|url=http://www.zdnetasia.com/computex-show-draws-over-23-300-foreign-buyers-21212378.htm|archive-url=https://archive.today/20120418225740/http://www.zdnetasia.com/computex-show-draws-over-23-300-foreign-buyers-21212378.htm|archive-date=18 April 2012|title=Computex show draws over 23,300 foreign buyers|work=ZDNet|date=11 June 2001|access-date=19 January 2011}}</ref>]]
+
+{{More citations needed section|date=July 2021}}
+
+Foreign trade has been the engine of Taiwan's rapid growth during the past 40 years. Taiwan's economy remains export-oriented; thus, it depends on an open world trade regime and remains vulnerable to downturns in the world economy. The total value of trade increased over fivefold in the 1960s, nearly tenfold in the 1970s, and doubled again in the 1980s.<ref>{{cite web|url=http://www.taiwanembassy.org/ca/ct.asp?xItem=92320&CtNode=181&mp=77&xp1=|title=Services of Economic Division|publisher=Taipei Economic and Cultural Office, Canada|access-date=23 December 2010|archive-url=https://web.archive.org/web/20111003053239/http://www.taiwanembassy.org/ca/ct.asp?xItem=92320&CtNode=181&mp=77&xp1=|archive-date=3 October 2011}}</ref> The 1990s saw a more modest, slightly less than twofold, growth. Export composition changed from predominantly agricultural commodities to industrial goods (now 98%). The electronics sector is Taiwan's most important industrial export sector and is the largest recipient of United States investment.
+
+As an island economy with a lack of [[natural resources]] and low domestic consumption, Taiwan relies on highly educated human resources<ref>{{cite web |title=Background paper |url=https://www.un.org/esa/sustdev/publications/industrial_development/3_1.pdf |website=United Nations |access-date=28 June 2017 |url-status=live |archive-date=12 July 2017 |archive-url=https://web.archive.org/web/20170712102828/http://www.un.org/esa/sustdev/publications/industrial_development/3_1.pdf}}</ref> and innovation<ref>{{cite web |title=Data |url=http://unctad.org/en/PublicationsLibrary/ecidc2013misc1_bp8.pdf |website=unctad.org |access-date=27 February 2018 |archive-date=29 August 2017 |archive-url=https://web.archive.org/web/20170829075848/http://unctad.org/en/PublicationsLibrary/ecidc2013misc1_bp8.pdf |url-status=live}}</ref><ref>{{cite web|last=Karimaa|first=Alexandra|date=February 2013|title=Value-Aware Approach to Management of Innovative Software Products and Services|url=http://www.joebm.com/papers/16-E00039.pdf|website=www.joebm.com|access-date=27 September 2015|archive-date=27 September 2015|archive-url=https://web.archive.org/web/20150927184208/http://www.joebm.com/papers/16-E00039.pdf|url-status=live}}</ref><ref>{{cite web |url=http://iic.wiki.fgv.br/file/view/Developing+Innovation+Capability+in+Organizations+a+Dynamic+Capabilities+Approach.pdf |title=Developing Innovation Capability In Organizations |website=iic.wiki.fgv.br |access-date=17 January 2022 |archive-url=https://web.archive.org/web/20120813045719/http://iic.wiki.fgv.br/file/view/Developing+Innovation+Capability+in+Organizations+a+Dynamic+Capabilities+Approach.pdf |archive-date=13 August 2012 }}</ref><ref>{{cite web|title=Bloomberg Pursuits - Bloomberg|url=https://www.bloomberg.com/slideshow/2014-01-22/30-most-innovative-countries.html#slide22|access-date=27 July 2018|website=Bloomberg|archive-date=1 July 2016|archive-url=https://web.archive.org/web/20160701043449/http://www.bloomberg.com/slideshow/2014-01-22/30-most-innovative-countries.html#slide22|url-status=live}}</ref> for a competitive advantage in<ref>{{cite web |title=Chinese Taipei |website=Innovationpolicyplatform.org |url=https://www.innovationpolicyplatform.org/content/chinese-taipei|access-date=27 July 2018|archive-url=https://web.archive.org/web/20180714164617/https://www.innovationpolicyplatform.org/content/chinese-taipei|archive-date=14 July 2018}}</ref> international trade.
+
+Taiwan joined the [[World Trade Organization]] (WTO) in January 2002. Taiwan is also a member of the [[International Chamber of Commerce]],<ref>{{cite web|title=Chinese Taipei Business Council of ICC details &#124; ICC - International Chamber of Commerce|url=http://www.iccwbo.org/Worldwide-Membership/National-Committees/Chinese-Taipei-Business-Council-of-ICC/|website=Iccwbo.org|access-date=13 October 2012|archive-date=23 August 2013|archive-url=https://web.archive.org/web/20130823195747/http://iccwbo.org/worldwide-membership/national-committees/chinese-taipei-business-council-of-icc/|url-status=live}}</ref> [[Asian Development Bank]] (ADB), [[International Energy Agency]]&nbsp;(IEA),<ref>{{cite web |url=https://www.iea.org/countries/chinese-taipei |title=Chinese Taipei |website=International Energy Agency}}</ref> and the [[Asia-Pacific Economic Cooperation]] (APEC). Taiwan is an observer<ref>{{cite web|title=Research from TASC|url=http://www.aseancenter.org.tw/en/CenStudyDetail.aspx?studyid=6&natstudyid=1 |website=Aseancenter.org.tw|access-date=7 October 2012|archive-date=29 July 2013|archive-url=https://web.archive.org/web/20130729172832/http://www.aseancenter.org.tw/en/CenStudyDetail.aspx?studyid=6&natstudyid=1|url-status=live}}</ref> at the [[Organisation for Economic Co-operation and Development]] (OECD).<ref>{{cite journal|year=2011 |title=Chinese Taipei - Organisation for Economic Co-operation and Development |url=http://www.oecd.org/countries/chinesetaipei/|series=OECD Trade and Environment Working Papers |doi=10.1787/5kgcf71l188x-en|website=OECD|access-date=13 October 2012|archive-date=7 June 2013|archive-url=https://web.archive.org/web/20130607030144/http://www.oecd.org/countries/chinesetaipei/|url-status=live|url-access=subscription}}</ref> Taiwan has also signed free trade pacts with Singapore and New Zealand.<ref>{{cite web|last=Hsu |first=Jenny W. |last2=Poon |first2=Aries |date=7 November 2013|title=Taiwan, Singapore Sign Free-Trade Pact|url=https://www.wsj.com/articles/SB10001424052702303309504579182900090244112|access-date=4 March 2015|work=The Wall Street Journal|archive-date=2 April 2015|archive-url=https://web.archive.org/web/20150402125620/http://www.wsj.com/articles/SB10001424052702303309504579182900090244112|url-status=live}}</ref><ref>{{cite web|last=Craymer |first=Lucy |last2=Liu |first2=Fanny |date=11 July 2013|title=Taiwan and New Zealand Sign Free-Trade Agreement|url=https://www.wsj.com/articles/SB10001424127887324425204578597022344060966|access-date=4 March 2015|work=The Wall Street Journal|archive-date=31 March 2015|archive-url=https://web.archive.org/web/20150331171027/http://www.wsj.com/articles/SB10001424127887324425204578597022344060966|url-status=live}}</ref> Taiwan applied for the membership in the [[Asian Infrastructure Investment Bank]] in 2015.<ref>{{cite web|title=Hong Kong, Taiwan seek to join AIIB|url=http://www.chinadaily.com.cn/china/2015-04/02/content_19978113.htm|access-date=27 July 2018|website=China Daily|archive-date=27 July 2018|archive-url=https://web.archive.org/web/20180727151403/http://www.chinadaily.com.cn/china/2015-04/02/content_19978113.htm|url-status=live}}</ref>
+
+Taiwan is the world's largest supplier of contract computer chip manufacturing ([[Semiconductor fabrication plant|foundry services]]) and is a leading [[liquid crystal display|LCD panel]] manufacturer,<ref>{{cite news|url=http://www.taiwantoday.tw/ct.asp?xItem=138976&ctNode=445|title=Taiwan's ICT industry gears up for prosperous 2011|newspaper=Taiwan Today|date=23 December 2010|access-date=23 December 2010|archive-url=https://web.archive.org/web/20110718012053/http://www.taiwantoday.tw/ct.asp?xItem=138976&ctNode=445|archive-date=18 July 2011}}</ref> DRAM computer memory, networking equipment, and consumer electronics designer and manufacturer.<ref name="supercycle">{{cite book|url=https://books.google.com/books?id=cEHPisdNINwC&pg=PA208|title=The Great Super Cycle: Profit from the Coming Inflation Tidal Wave and Dollar Devaluation|page=208|last=Skarica|first=David|publisher=John Wiley and Sons|year=2010|isbn=978-0-470-62418-0|access-date=22 February 2019|archive-date=25 September 2020|archive-url=https://web.archive.org/web/20200925143428/https://books.google.com/books?id=cEHPisdNINwC&pg=PA208&lpg=PA208&hl=en|url-status=live}}</ref> Major hardware companies include [[Acer Inc.|Acer]], [[Asus]], [[HTC]], [[Foxconn]], [[TSMC]] and [[Pegatron]]. Textiles are another major industrial export sector, though of declining importance due to [[labor shortage]]s, increasing overhead costs, land prices, and [[environmental protection]].<ref name="majorind">{{cite web|url=http://www.taiwan.com.au/Polieco/Industry/Major/report01.html|title=Major Industries in Taiwan|website=Taiwan.com.au|access-date=23 December 2010|archive-url=https://web.archive.org/web/20100222091017/http://www.taiwan.com.au/Polieco/Industry/Major/report01.html|archive-date=22 February 2010}}</ref> Imports are dominated by raw materials and capital goods, which account for more than 90% of the total. Taiwan imports most of its energy needs. The [[foreign relations of Taiwan|lack of formal diplomatic relations]] between the Republic of China (Taiwan) with Taiwan's trading partners appears not to have seriously hindered Taiwan's rapidly expanding commerce. The Republic of China (Taiwan) maintains [[Taipei Economic and Cultural Representative Office|cultural and trade offices]] in more than 60 countries with which it does not have official relations to represent Taiwanese interests. In addition to its WTO membership, Taiwan is a member of the ADB as "Taipei, China" (a name resulting from PRC influence on the bank) and the APEC forum as "[[Chinese Taipei]]" (for the same reason as above). These developments reflect Taiwan's economic importance and its desire to become further integrated into the global economy.
+
+The [[Economic Cooperation Framework Agreement]] (ECFA) with the [[People's Republic of China]] (mainland China) was signed on 29 June 2010, in [[Chongqing]].<ref name="xinhuanet1">{{cite web |url=http://news.xinhuanet.com/english2010/china/2010-06/29/c_13375203.htm |title=Chinese, Taiwan sign landmark economic pact |agency=Xinhua News Agency |date=24 June 2010 |access-date=29 June 2010 |archive-url=https://web.archive.org/web/20100703011457/http://news.xinhuanet.com/english2010/china/2010-06/29/c_13375203.htm |archive-date=3 July 2010 }}</ref><ref>Taiwan News, [http://www.etaiwannews.com/etn/news_content.php?id=1299089&lang=eng_news&cate_img=83.jpg&cate_rss=news_Politics_TAIWAN ECFA signing scheduled for June 29] {{Webarchive|url=https://web.archive.org/web/20131021233451/http://www.etaiwannews.com/etn/news_content.php?id=1299089&lang=eng_news&cate_img=83.jpg&cate_rss=news_Politics_TAIWAN |date=21 October 2013 }} 25 June 2010</ref> Its goal is to widen the market for Taiwan's exports. However, the true benefits and impacts brought by ECFA to Taiwan's overall economy are still in dispute.<ref>{{cite web |last=Pike |first=John |url=http://www.globalsecurity.org/military/library/news/2009/07/mil-090716-voa06.htm |title=Taiwan Sees Gains in Closer Ties With China |website=GlobalSecurity.org |date=16 July 2009 |access-date=17 July 2009 |archive-date=5 September 2009 |archive-url=https://web.archive.org/web/20090905161506/http://www.globalsecurity.org/military/library/news/2009/07/mil-090716-voa06.htm |url-status=live}}</ref> The agreement will allow for more than 500 products made in Taiwan to enter mainland China at low or no [[tariff]]s.<ref>{{cite news |url=http://www.chinapost.com.tw/business/asia/b-taiwan/2011/01/02/286001/Taiwan-ranks.htm |title=Taiwan ranks fifth in major importers to China in 2010 |work=China Post |date=2 January 2011 |access-date=1 January 2010 |agency=CNA |archive-date=25 September 2012 |archive-url=https://web.archive.org/web/20120925020348/http://www.chinapost.com.tw/business/asia/b-taiwan/2011/01/02/286001/Taiwan-ranks.htm }}</ref> The [[Cross-Strait Service Trade Agreement]] (CSSTA) was a proposed free trade agreement between mainland China and Taiwan that served as a follow-up treaty to the ECFA. Signed in June 2013, the treaty was designed to liberalize trade in service industries such as banking, healthcare and telecommunications. However, as of 2023, it remains unratified and not been implemented due to intense domestic opposition in Taiwan.<ref>{{Cite web |title=Taiwan's Cross-Strait Service Trade Agreement: Accept or Forgo? {{!}} New Perspectives on Asia {{!}} CSIS |url=https://www.csis.org/blogs/new-perspectives-asia/taiwans-cross-strait-service-trade-agreement-accept-or-forgo |access-date=28 April 2026 |website=Center for Strategic and International Studies |language=en}}</ref> As of 2021, Taiwan's exports to the PRC (including Hong Kong and Macau) totaled about US$270 billion per year, which is equivalent to more than 40% of Taiwan's total GDP.<ref>{{Cite web |last=Goldman |first=David P. |date=14 April 2022 |title=China's trade boom defies new Cold War |url=https://asiatimes.com/2022/04/chinas-trade-boom-defies-new-cold-war/ |access-date=28 April 2026 |website=Asia Times |language=en-US}}</ref>
+
+The government is also looking to establish trade agreements with [[Singapore]],<ref>{{cite news |url=http://focustaiwan.tw/ShowNews/WebNews_Detail.aspx?ID=201012150035&Type=aECO |title=Taiwan, Singapore prepare to forge economic partnership (update) |publisher=Focus Taiwan News Channel |date=15 December 2010 |access-date=23 December 2010 |archive-date=19 January 2012 |archive-url=https://web.archive.org/web/20120119000234/http://focustaiwan.tw/ShowNews/WebNews_Detail.aspx?ID=201012150035&Type=aECO |url-status=live}}</ref> [[New Zealand]] and the United States through the [[Trade and Investment Framework Agreement#Taiwan|Trade and Investment Framework Agreement]].<ref>{{cite news|url=http://www.chinapost.com.tw/taiwan/foreign-affairs/2010/12/23/284795/Taiwan-US-TIFA.htm|title=Taiwan-US TIFA talks to resume next month|work=China Post|date=23 December 2010|access-date=23 December 2010|archive-date=9 January 2011|archive-url=https://web.archive.org/web/20110109081857/http://www.chinapost.com.tw/taiwan/foreign-affairs/2010/12/23/284795/Taiwan-US-TIFA.htm}}</ref>
+
+In 2017, Taiwan and Paraguay signed an Economic Cooperation Agreement aimed at strengthening their economic and commercial relations, as well as promoting the liberalization of trade between the two countries. <ref>{{Cite journal |last=Cabral López |first=Maria Antonella |date=2020-07-07 |title=A LOOK AT TAIWAN'S COOPERATION WITH PARAGUAY (2009 – 2019) |url=https://doi.org/10.22456/2238-6912.100654 |journal=AUSTRAL: Brazilian Journal of Strategy &amp; International Relations |volume=9 |issue=17 |doi=10.22456/2238-6912.100654 |issn=2238-6912}}</ref>
+
+==Labor policy==
+{{See also|Labor movement in Taiwan|Minimum wage in Taiwan}}
+
+===Union policies===
+{{See also|Chinese Federation of Labor|Taiwan Confederation of Trade Unions}}
+
+The Labor Union Laws, legislated by the [[Kuomintang]] (KMT) on the mainland, gave Taiwan workers the right to unionize. However, prior to the democratization of Taiwan, the functions of trade unions were limited under strict regulation and state [[corporatism]].<ref name=":0">{{Cite journal|last=Chu|first=Yin-wah|date=1996|title=Democracy and Organized Labor in Taiwan: The 1986 Transition|journal=Asian Survey|volume=36|issue=5|pages=495–510|doi=10.2307/2645496|jstor=2645496}}</ref> Under the Labor Union Laws, workers were only allowed to be organized at the companies, which means industry level unions were forbidden. Also, only one union could exist within each company or geographical area.<ref name=":0" /> Special occupational groups such as teachers were not allowed to unionize.<ref name=":1">{{Cite journal|last=Shi|first=Shih-Jiunn|date=2012|title=Shifting dynamics of the welfare politics in Taiwan: from income maintenance to labour protection|journal=Journal of Asian Public Policy|volume=5|pages=82–96|doi=10.1080/17516234.2012.662357|s2cid=153774601}}</ref> The right to strike and [[collective bargaining]] were also hamstrung by law.<ref name=":2">{{Cite journal|last=Wang|first=James W. Y.|date=2010|title=The Political Economy of Collective Labour Legislation in Taiwan|journal=Journal of Current Chinese Affairs|volume=39|issue=3|pages=51–85|doi=10.1177/186810261003900303|doi-access=free}}</ref> The Collective Bargaining Agreement in 1930 stipulated that collective bargains were not legally valid without government approval.<ref name=":2" /> The democratization in 1986 brought dramatic changes to union participation and policies. Between 1986 and 1992, unionized workers increased by 13%.<ref name=":2" /> A number of autonomous, non-official trade unions emerged, including the [[Taiwan Confederation of Trade Unions]] (TCTU) which acquired legal recognition in 2000.<ref name=":2" /> The amendments to the Labor Union Laws and Collective Bargaining Agreement both became effective in the early 21st century. The amended Labor Union Law lifted the limitations on special occupational groups from collective representation.<ref name=":1" /> The Collective Bargaining Agreement Act in 2008 guaranteed trade unions the power to negotiate with employers.<ref name=":2" />
+
+===Employment protection===
+
+Taiwan's labor rights and [[employment protection legislation|employment protections]] increased with its democratization progress in the 1980s, and it still has a relatively high level of employment protection compared to other East Asia countries.<ref>{{Cite journal|last=Caraway|first=Teri|date=2009|title=Labor Rights in East Asia: Progress or Regress?|journal=Journal of East Asian Studies|volume=9|issue=2|pages=153–186|doi=10.1017/s1598240800002976|doi-access=free}}</ref> Implemented in August 1984, Labor Standards Law was the first comprehensive employment protection law for Taiwan workers.<ref name=":3">{{Cite journal|last=Lin|first=Yen-Ling|date=2013|title=Wage Effects of Employment Protection Legislation in Taiwan|journal=Asian Economic Journal|volume=27|issue=2|pages=145–161|doi=10.1111/asej.12007|url=http://tkuir.lib.tku.edu.tw:8080/dspace/bitstream/987654321/80045/2/AEJ2190Dfinalversion.pdf}}</ref> Prior to its implementation, the Factory Act was the primary law governing labor affairs, but was ineffective in practice because of its narrow coverage of businesses and issues and absence of penalties for violation.<ref name=":3" /> In contrast, Labor Standards Law covered a broader range of businesses and labor affairs and detailed penalties for its violation. It regulated a period of notice before firing employees and also required a higher level of [[Severance package|severance payment]].<ref name=":3" /> Other labor issues were also regulated by the law, including contract, wage, overtime payment, compensations for occupational accidents, etc.<ref name=":4">{{Cite journal|last=Camhon|first=Kan|date=2011|title=The Effects of Employment Protection on Labor Turnover: Empirical Evidence from Taiwan|journal=Economic Inquiry|volume=49|issue=2|pages=398–433|doi=10.1111/j.1465-7295.2009.00278.x|s2cid=154825637}}</ref> Penalties for employer violation were also clear in the law, stating fines and criminal liabilities.<ref name=":3" /> [[Ministry of Labor (Taiwan)|Council of Labor Affairs]] (CLA) was set up on 1 August 1987 to help with labor inspection and the enforcement of the Labor Standards Law.<ref name=":4" />
+
+In Taiwan, companies with at least a single employee have the compulsion to contribute to the insurer's employment service insurance premium. The share of labor insurance is divided into a 7:2:1 ratio between employer, employee, and state.<ref>{{Cite web|title=Bureau of Labor Insurance Website-Employer-Labors Insurance and Employment Insurance Premium-Premium Sharing Ratio|url=https://www.bli.gov.tw/en/0010791.html|access-date=13 March 2021|website=www.bli.gov.tw}}</ref> As far as a contribution towards social security, companies should pay at least 6% of the wages of its employees towards the social security.<ref>{{Cite web|title=Bureau of Labor Insurance Website-Employment Insurance-Introduction|url=https://www.bli.gov.tw/en/0007480.html|access-date=13 March 2021|website=www.bli.gov.tw}}</ref><ref>{{Cite web|date=9 March 2020|title=Hiring Employees in Taiwan: Benefits, Time-Off, & Termination|url=https://nnroad.com/blog/general/how-to-hire-employees-in-taiwan-benefits-time-off-termination/|access-date=13 March 2021|website=NNRoad}}</ref><ref>{{Cite book|last=Aspalter|first=Christian |url=https://books.google.com/books?id=OiAlDwAAQBAJ|title=The Routledge International Handbook to Welfare State Systems|date=12 January 2017|publisher=Taylor & Francis|isbn=978-1-317-04108-5}}</ref>
+
+===Active labor market policies===
+
+[[Active labour market policies]] were carried out in Taiwan in the late 20th and early 21st centuries as a result of economic structural changes caused by [[globalization]] and [[deindustrialization]].<ref name=":5">{{Cite journal|last=Lue|first=Jen-Der|date=2013|title=Promoting Work: A Review of Active Labour Market Policies in Taiwan|journal=Journal of Asian Public Policy|volume=6|pages=81–98|doi=10.1080/17516234.2013.765184|s2cid=153955361}}</ref> [[Unemployment]] increased and reached approximately 5% in 2002 and 2009.<ref name=":5" /> A set of policies was adopted to help the unemployed and provide jobs. The Employment Insurance Act of 2002 grants income security during unemployment but, at the same time, requires beneficiaries to use all available resources to find jobs.<ref>{{Cite journal|last=Shi|first=Shih-Jiunn|date=2012|title=Shifting Dynamics of the Welfare Politics in Taiwan: from Income Maintenance to Labour Protection|journal=Journal of Asian Public Policy|volume=5|pages=82–96|doi=10.1080/17516234.2012.662357|s2cid=153774601}}</ref> The Multi-Faceted Job Creation Program, first introduced in 1999, creates job in the third sector groups, especially in [[nonprofit organization]]s.<ref name=":5" /> It subsidizes those companies to provide [[Vocational education|vocational trainings]] and job opportunities.<ref name=":6">Fen-ling Chen. "Unemployment and the Government's Role in a Risk Society: A Case Study in Taiwan". Risk and Public Policy in East Asia, edited by Raymond K.H. Chan et al., 2010, 115-131.</ref> The Public Sector Temporary Employment Creation Program directly addressed the [[2008 financial crisis]]. Unlike the Multi-Faceted Job Creation Programs, the Public Sector Temporary Employment Creation Program creates jobs in the government itself. From 2008 to 2009, the government was estimated to create 102,000 job opportunities through that program.<ref name=":2" /> A job creation project was also implemented to help young people by subsidizing the hiring of young people in universities and private companies.<ref name=":6" />
+
+===Working hours===
+
+On 30 July 1984, Taiwan implemented an eighty-six article Labor Standards Act under Presidential Order No.14069.<ref name=":22">{{Cite web |url=https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030001 |title=Labor Standards Act - Article Content - Laws & Regulations Database of the Republic of China |access-date=2 August 2019 |archive-date=10 August 2019 |archive-url=https://web.archive.org/web/20190810150831/https://law.moj.gov.tw/Eng/LawClass/LawAll.aspx?PCode=N0030001 |url-status=live }}</ref> The act defined the standard work week as 40 labor hours with an eight-hour limit per day, permitting an overtime-included maximum of forty-eight labor hours per week.<ref name=":0" />
+
+Article 25 of the Labor Standards Act upholds there will be no sexual discrimination in the conditions of workers,<ref name=":22" /> however, because the Taiwanese culture and thus political economy traditionally "categorizes female employees as naturally marriage- and family-oriented," women are assumed to obtain employment in fields that are limited to these ideals.<ref>Chin TF. (2018) Being Employed as a 'Nyusheng': Gendered and Heteronormative Management in the Workplace. In: Everyday Gender at Work in Taiwan. Gender, Sexualities and Culture in Asia. Palgrave Macmillan, Singapore</ref> As a result of feminist ideals becoming more prevalent with women seeking equal work conditions in modern societies such as Taiwan, even marital status policy and immigration policy have been affected as women seek less patriarchal roles to the point where Taiwanese men have sought higher rates of transnational marriages since the 1990s.<ref>TSENG, H. (2016). Racialization of Foreign Women in the Transnational Marriage Market of Taiwan. In Zheng T. (Ed.), Cultural Politics of Gender and Sexuality in Contemporary Asia (pp. 205-222). Honolulu: University of Hawaiʻi Press. Retrieved from http://www.jstor.org/stable/j.ctvvn5tw.16</ref>
+
+==Science and industrial technology parks==
+{{Main|Category:Science and technology in Taiwan}}
+{{See also|Artificial intelligence industry in Taiwan|Supercomputing in Taiwan}}
+
+[[File:Hsinchu Science and Industrial Park Administration 20101017.jpg|thumb|[[Hsinchu Science and Industrial Park|Hsinchu Science Park]] is home to many of Taiwan's IT companies]]
+[[File:Neihu during 2015 winter solstice.jpg|thumb|Taipei [[Neihu Technology Park]]]]
+
+In order to promote industrial research and development, the government began establishing science parks, economic zones which provide rent and utility breaks, [[tax incentive]]s, and specialized lending rates to attract investment.<ref name="about" /> The first of these, the [[Hsinchu Science and Industrial Park|Hsinchu Science Park]] was established in 1980 by the [[National Science Council]]<ref>{{cite web|url=http://www.biotecheast.com/index.php?module=htmlpages&func=display&pid=5|title=Taiwan's biotech-focused Science Parks|publisher=Biotech East|access-date=17 January 2011|archive-date=10 September 2011|archive-url=https://web.archive.org/web/20110910162412/http://www.biotecheast.com/index.php?module=htmlpages&func=display&pid=5|url-status=live}}</ref> with a focus on [[research and development]] in information technology and [[biotechnology]].<ref name="about">{{cite web|url=http://biotech.about.com/b/2008/09/25/science-parks-in-taiwan.htm|title=Science Parks in Taiwan|website=About.com|date=25 September 2008|access-date=17 January 2011|archive-date=7 July 2011|archive-url=https://web.archive.org/web/20110707074939/http://biotech.about.com/b/2008/09/25/science-parks-in-taiwan.htm|url-status=live}}</ref><ref name="reafac" /> It has been called Taiwan's "[[Silicon Valley]]"<ref>{{cite news|url=https://select.nytimes.com/gst/abstract.html?res=F70C11F63D5B0C718EDDA00894D1494D81|archive-url=https://archive.today/20120714032916/http://select.nytimes.com/gst/abstract.html?res=F70C11F63D5B0C718EDDA00894D1494D81|archive-date=14 July 2012|title=Taiwan's Chip Plants Left Idle by Earthquake|work=The New York Times|last=Robinson |first=Sara |date=22 September 1999|access-date=17 January 2011}}</ref><ref>{{cite news|url=https://abcnews.com/Technology/PCWorld/story?id=4715424|title=LSI's China Plan Changed by Taiwan Election|work=ABC News|last=Nystedt |first=Dan |date=24 April 2008|access-date=17 January 2011|archive-date=26 December 2011|archive-url=https://web.archive.org/web/20111226103552/http://abcnews.go.com/Technology/PCWorld/story?id=4715424|url-status=live}}</ref> and has expanded to six campuses covering an area of {{convert|1140|ha|km2}}.<ref name="hsinchu">{{cite web|url=http://www.sipa.gov.tw/english/home.jsp?mserno=201003210003&serno=201003210014&menudata=EnglishMenu&contlink=content/introduction_1.jsp&level=1|title=An introduction to the Hsinchu Science Park|publisher=Hsinchu Science Park|access-date=17 January 2011|archive-date=27 September 2011|archive-url=https://web.archive.org/web/20110927112609/http://www.sipa.gov.tw/english/home.jsp?mserno=201003210003&serno=201003210014&menudata=EnglishMenu&contlink=content%2Fintroduction_1.jsp&level=1|url-status=live}}</ref> Over 430 companies (including many listed on [[Taiwan Capitalization Weighted Stock Index|TAIEX]]) employing over 130,000 people are located within the park, and [[paid in capital]] totaled US$36.10 billion in 2008.<ref name="scienceparks" /> Both [[TSMC|Taiwan Semiconductor Manufacturing Company]] and [[United Microelectronics Corporation]], the world's largest and second largest [[contract manufacturer|contract]] chipmakers,<ref name="toptwo">{{cite news|url=https://www.reuters.com/article/idUSTOE70605A20110107|title=UPDATE 1-UMC posts weaker sales; fresh demand seen|work=Reuters|date=7 January 2011|access-date=17 January 2011|archive-date=11 January 2011|archive-url=https://web.archive.org/web/20110111135100/http://www.reuters.com/article/idUSTOE70605A20110107|url-status=live}}</ref> are headquartered within the park. Since 1980, the government has invested over US$1 billion in the park's infrastructure,<ref name="reafac">{{cite web|url=http://www.taiwan.com.au/Scitech/RandD/Public/report03.html|title=Public Sector Research Facilities|website=Taiwan.com.au|access-date=17 January 2011|archive-url=https://web.archive.org/web/20090912095402/http://taiwan.com.au/Scitech/RandD/Public/report03.html|archive-date=12 September 2009}}</ref> and further expansion for more specialized parks have been pursued.<ref name="scienceparks">{{cite web|url=http://www.taiwan.gov.tw/ct.asp?xItem=27510&ctNode=1906&mp=1001|title=Science Parks|publisher=[[Government Information Office]], [[Executive Yuan]]|date=25 May 2010|access-date=17 January 2011|archive-url=https://web.archive.org/web/20110727115945/http://www.taiwan.gov.tw/ct.asp?xItem=27510&ctNode=1906&mp=1001|archive-date=27 July 2011}}</ref> The [[Industrial Technology Research Institute]] (ITRI), headquartered within the park, is the largest nonprofit research organization in Taiwan and has worked to develop applied technological research for industry, including for many of Taiwan's traditional industries (such as textiles).<ref name="reafac" />
+
+Following the success of the first park, the [[Southern Taiwan Science Park]] (STSP), consisting of the [[Tainan Science Park]] and the [[Kaohsiung Science Park]], was established in 1996.<ref name="about" /> In addition to companies, several research institutes (including [[Academia Sinica]]) and universities have set up branches within the park with a focus on [[integrated circuit]]s (ICs), [[optoelectronics]], and biotechnology.<ref name="scienceparks" /> The Central Taiwan Science Park (CTSP) was established more recently in 2003.<ref name="ctsp">{{cite web|url=http://www.ctsp.gov.tw/english/01about/abo_a01_list.aspx?v=20&fr=236&no=237|title=Origins|publisher=Central Taiwan Science Park|access-date=17 January 2011|archive-date=22 April 2010|archive-url=https://web.archive.org/web/20100422153016/http://www.ctsp.gov.tw/english/01about/abo_a01_list.aspx?v=20&fr=236&no=237|url-status=live}}</ref> While the CTSP is still under development, many firms (including [[AU Optronics]]) have already moved into the park and begun manufacturing operations.<ref name="ctsp" /> Like the other parks, CTSP also focuses on ICs, optoelectronics, and biotechnology, with the optoelectronics industry accounting for 78% of its revenue in 2008.<ref name="scienceparks" /> These three science parks alone have attracted over NT$4 trillion (US$137 billion) worth of capital inflow,<ref name="reafac" /> and in 2010 total revenue within the parks reached NT$2.16 trillion (US$72.8 billion).<ref>{{cite news|url=http://www.digitimes.com/news/a20110223PD219.html|title=Taiwan top-3 science parks to generate revenues of NT$2.45 trillion in 2011|publisher=DigiTimes|date=24 February 2011|access-date=23 February 2011|url-status=live|archive-date=25 February 2011|archive-url=https://web.archive.org/web/20110225150735/http://www.digitimes.com/news/a20110223PD219.html}}</ref>
+
+The [[Linhai Industrial Park]], established in Kaohsiung in 1960,<ref>{{cite web|url=http://www.moeaidb.gov.tw/iphw/linhai/en/|title=Kaohsiung LihHai Industrial Park|publisher=Kaohsiung LinHai Industrial Park Service Center|access-date=17 January 2011|archive-url=https://web.archive.org/web/20110507103229/http://www.moeaidb.gov.tw/iphw/linhai/en/|archive-date=7 May 2011}}</ref> is a well-developed industrial zone with over 490 companies focusing on other industries including base metals, machinery and repairs, nonmetallic mineral products, chemical products, and food and beverage manufacturing.<ref>{{cite web|url=http://www.moeaidb.gov.tw/iphw/linhai/en/index.do?id=20|title=About Us|publisher=Kaohsiung LinHai Industrial Park Service Center|access-date=17 January 2011 |archive-url=https://web.archive.org/web/20111004150453/http://www.moeaidb.gov.tw/iphw/linhai/en/index.do?id=20|archive-date=4 October 2011}}</ref> The [[Changhua Coastal Industrial Park]], located in Changhua County, is a newer industrial cluster with many different industries such as food production, glass, textiles, and plastics.<ref>{{cite web|url=http://investtaiwan.nat.gov.tw/matter/show_eng.jsp?ID=277|title=Environments of Changhua County|publisher=Invest in Taiwan, Department of Investment Services|access-date=17 January 2011|url-status=live|archive-date=25 September 2020|archive-url=https://web.archive.org/web/20200925143445/https://investtaiwan.nat.gov.tw/homePage}}</ref>
+
+[[Industrial park|Industrial]] and [[science park]]s in Taiwan include:
+* [[Beitou-Shilin Technology Park]]
+* [[Central Taiwan Science Park]]
+* [[Changhua Coastal Industrial Park]]
+* [[Hsinchu Science Park]]
+** [[Hsinchu Biomedical Science Park]]
+* [[Nankang Software Park]]
+* [[Neihu Technology Park]]
+* [[Taichung Shuinan Economic and Trade Park]]
+* [[Tainan Science Park]]
+* [[Tai Yuen Hi-Tech Industrial Park]]
+* [[Southern Taiwan Science Park]]
+** [[Kaohsiung Science Park]]
+* [[National Biotechnology Research Park]]
+* [[Shalun Smart Green Energy Science City]]
+* [[Kaohsiung Software Park]]
+
+== Data ==
+The following table shows the main economic indicators in 1980–2025 (with IMF staff estimates in 2026–2031). Inflation under 5% is in green.<ref>{{cite web |title=World Economic Outlook (April 2026) – Taiwan Province of China |url=https://www.imf.org/external/datamapper/profile/TWN |access-date=4 October 2026 |website=International Monetary Fund |language=en}}</ref>
+{| class="wikitable" style="text-align:center;"
+!Year
+!GDP
+<small>(in bn. US$PPP)</small>
+!GDP per capita
+<small>(in US$ PPP)</small>
+!GDP
+<small>(in bn. US$nominal)</small>
+!GDP per capita
+<small>(in US$ nominal)</small>
+!GDP growth
+<small>(real)</small>
+!Inflation rate
+<small>(in Percent)</small>
+!Unemployment
+<small>(in Percent)</small>
+!Government debt
+<small>(in % of GDP)</small>
+|-
+|1980
+|57.4
+|3,214.2
+|42.3
+|2,366.8
+|{{Increase}}8.0%
+|{{IncreaseNegative}}19.0%
+|1.2%
+|n/a
+|-
+|1981
+|{{Increase}}68.8
+|{{Increase}}3,782.1
+|{{Increase}}49.0
+|{{Increase}}2,691.5
+|{{Increase}}9.5%
+|{{IncreaseNegative}}10.9%
+|{{IncreaseNegative}}1.4%
+|n/a
+|-
+|1982
+|{{Increase}}76.6
+|{{Increase}}4,135.9
+|{{Increase}}49.5
+|{{Decrease}}2,675.3
+|{{Increase}}4.8%
+|{{Increase}}3.0%
+|{{IncreaseNegative}}2.1%
+|n/a
+|-
+|1983
+|{{Increase}}86.8
+|{{Increase}}4,617.2
+|{{Increase}}54.1
+|{{Increase}}2,881.7
+|{{Increase}}9.0%
+|{{Increase}}1.4%
+|{{IncreaseNegative}}2.7%
+|n/a
+|-
+|1984
+|{{Increase}}98.9
+|{{Increase}}5,187.7
+|{{Increase}}61.1
+|{{Increase}}3,202.6
+|{{Increase}}10.0%
+|{{Increase}}0.0%
+|{{DecreasePositive}}2.5%
+|n/a
+|-
+|1985
+|{{Increase}}107.0
+|{{Increase}}5,538.0
+|{{Increase}}63.6
+|{{Increase}}3,293.9
+|{{Increase}}4.8%
+|{{DecreasePositive}}-0.2%
+|{{IncreaseNegative}}2.9%
+|n/a
+|-
+|1986
+|{{Increase}}121.7
+|{{Increase}}6,236.8
+|{{Increase}}78.2
+|{{Increase}}4,008.1
+|{{Increase}}11.5%
+|{{Increase}}0.7%
+|{{DecreasePositive}}2.7%
+|n/a
+|-
+|1987
+|{{Increase}}140.6
+|{{Increase}}7,127.5
+|{{Increase}}105.0
+|{{Increase}}5,325.2
+|{{Increase}}12.8%
+|{{Increase}}0.5%
+|{{DecreasePositive}}2.0%
+|n/a
+|-
+|1988
+|{{Increase}}157.2
+|{{Increase}}7,879.3
+|{{Increase}}126.5
+|{{Increase}}6,338.1
+|{{Increase}}8.0%
+|{{Increase}}1.3%
+|{{DecreasePositive}}1.7%
+|n/a
+|-
+|1989
+|{{Increase}}177.6
+|{{Increase}}8,813.2
+|{{Increase}}152.7
+|{{Increase}}7,575.9
+|{{Increase}}8.7%
+|{{Increase}}4.4%
+|{{DecreasePositive}}1.6%
+|n/a
+|-
+|1990
+|{{Increase}}194.5
+|{{Increase}}9,533.9
+|{{Increase}}166.6
+|{{Increase}}8,167.2
+|{{Increase}}5.5%
+|{{Increase}}4.1%
+|{{IncreaseNegative}}1.7%
+|n/a
+|-
+|1991
+|{{Increase}}217.9
+|{{Increase}}10,575.6
+|{{Increase}}187.1
+|{{Increase}}9,081.9
+|{{Increase}}8.4%
+|{{Increase}}3.6%
+|{{DecreasePositive}}1.5%
+|n/a
+|-
+|1992
+|{{Increase}}241.4
+|{{Increase}}11,604.7
+|{{Increase}}222.9
+|{{Increase}}10,715.5
+|{{Increase}}8.3%
+|{{Increase}}4.5%
+|{{Steady}}1.5%
+|n/a
+|-
+|1993
+|{{Increase}}264.0
+|{{Increase}}12,572.8
+|{{Increase}}236.3
+|{{Increase}}11,256.7
+|{{Increase}}6.8%
+|{{Increase}}2.9%
+|{{Steady}}1.5%
+|n/a
+|-
+|1994
+|{{Increase}}289.8
+|{{Increase}}13,685.9
+|{{Increase}}256.2
+|{{Increase}}12,099.7
+|{{Increase}}7.5%
+|{{Increase}}4.1%
+|{{IncreaseNegative}}1.6%
+|n/a
+|-
+|1995
+|{{Increase}}315.1
+|{{Increase}}14,755.8
+|{{Increase}}279.1
+|{{Increase}}13,066.1
+|{{Increase}}6.5%
+|{{Increase}}3.7%
+|{{IncreaseNegative}}1.8%
+|n/a
+|-
+|1996
+|{{Increase}}340.7
+|{{Increase}}15,829.6
+|{{Increase}}292.5
+|{{Increase}}13,588.3
+|{{Increase}}6.2%
+|{{Increase}}3.1%
+|{{IncreaseNegative}}2.6%
+|n/a
+|-
+|1997
+|{{Increase}}367.6
+|{{Increase}}16,906.2
+|{{Increase}}303.3
+|{{Increase}}13,948.7
+|{{Increase}}6.1%
+|{{Increase}}0.9%
+|{{IncreaseNegative}}2.7%
+|25.0%
+|-
+|1998
+|{{Increase}}387.4
+|{{Increase}}17,664.2
+|{{Decrease}}280.0
+|{{Decrease}}12,767.1
+|{{Increase}}4.2%
+|{{Increase}}1.7%
+|{{Steady}}2.7%
+|{{DecreasePositive}}23.7%
+|-
+|1999
+|{{Increase}}419.3
+|{{Increase}}18,978.4
+|{{Increase}}303.8
+|{{Increase}}13,752.7
+|{{Increase}}6.7%
+|{{Increase}}0.2%
+|{{IncreaseNegative}}2.9%
+|{{Steady}}23.7%
+|-
+|2000
+|{{Increase}}455.8
+|{{Increase}}20,463.1
+|{{Increase}}330.7
+|{{Increase}}14,844.2
+|{{Increase}}6.3%
+|{{Increase}}1.2%
+|{{IncreaseNegative}}3.0%
+|{{IncreaseNegative}}26.2%
+|-
+|2001
+|{{Increase}}459.6
+|{{Increase}}20,511.8
+|{{Decrease}}299.3
+|{{Decrease}}13,357.2
+|{{Decrease}}-1.4%
+|{{Increase}}0.0%
+|{{IncreaseNegative}}4.6%
+|{{IncreaseNegative}}30.1%
+|-
+|2002
+|{{Increase}}492.3
+|{{Increase}}21,860.4
+|{{Increase}}307.4
+|{{Increase}}13,651.4
+|{{Increase}}5.5%
+|{{DecreasePositive}}-0.2%
+|{{IncreaseNegative}}5.2%
+|{{DecreasePositive}}29.8%
+|-
+|2003
+|{{Increase}}523.2
+|{{Increase}}23,147.6
+|{{Increase}}317.4
+|{{Increase}}14,040.6
+|{{Increase}}4.2%
+|{{DecreasePositive}}-0.3%
+|{{DecreasePositive}}5.0%
+|{{IncreaseNegative}}32.1%
+|-
+|2004
+|{{Increase}}574.7
+|{{Increase}}25,327.8
+|{{Increase}}346.9
+|{{Increase}}15,290.3
+|{{Increase}}7.0%
+|{{Increase}}1.6%
+|{{DecreasePositive}}4.4%
+|{{IncreaseNegative}}33.4%
+|-
+|2005
+|{{Increase}}624.6
+|{{Increase}}27,430.0
+|{{Increase}}374.1
+|{{Increase}}16,427.5
+|{{Increase}}5.4%
+|{{Increase}}2.3%
+|{{DecreasePositive}}4.1%
+|{{IncreaseNegative}}34.1%
+|-
+|2006
+|{{Increase}}681.0
+|{{Increase}}29,768.7
+|{{Increase}}386.5
+|{{Increase}}16,892.9
+|{{Increase}}5.8%
+|{{Increase}}0.6%
+|{{DecreasePositive}}3.9%
+|{{DecreasePositive}}33.3%
+|-
+|2007
+|{{Increase}}747.4
+|{{Increase}}32,553.2
+|{{Increase}}406.9
+|{{Increase}}17,723.7
+|{{Increase}}6.9%
+|{{Increase}}1.8%
+|{{Steady}}3.9%
+|{{DecreasePositive}}32.2%
+|-
+|2008
+|{{Increase}}767.9
+|{{Increase}}33,331.2
+|{{Increase}}415.9
+|{{Increase}}18,053.6
+|{{Increase}}0.8%
+|{{Increase}}3.5%
+|{{IncreaseNegative}}4.1%
+|{{IncreaseNegative}}33.4%
+|-
+|2009
+|{{Decrease}}760.1
+|{{Decrease}}32,877.5
+|{{Decrease}}390.8
+|{{Decrease}}16,904.5
+|{{Decrease}}-1.6%
+|{{DecreasePositive}}-0.9%
+|{{IncreaseNegative}}5.9%
+|{{IncreaseNegative}}36.7%
+|-
+|2010
+|{{Increase}}848.2
+|{{Increase}}36,619.3
+|{{Increase}}444.3
+|{{Increase}}19,181.4
+|{{Increase}}10.2%
+|{{Increase}}1.0%
+|{{DecreasePositive}}5.2%
+|{{IncreaseNegative}}36.9%
+|-
+|2011
+|{{Increase}}897.5
+|{{Increase}}38,642.9
+|{{Increase}}484.0
+|{{Increase}}20,838.6
+|{{Increase}}3.7%
+|{{Increase}}1.4%
+|{{DecreasePositive}}4.4%
+|{{IncreaseNegative}}38.3%
+|-
+|2012
+|{{Increase}}934.5
+|{{Increase}}40,079.7
+|{{Increase}}495.6
+|{{Increase}}21,256.4
+|{{Increase}}2.2%
+|{{Increase}}1.9%
+|{{DecreasePositive}}4.2%
+|{{IncreaseNegative}}39.2%
+|-
+|2013
+|{{Increase}}974.0
+|{{Increase}}41,670.9
+|{{Increase}}512.9
+|{{Increase}}21,945.5
+|{{Increase}}2.5%
+|{{Increase}}0.8%
+|{{Steady}}4.2%
+|{{DecreasePositive}}38.9%
+|-
+|2014
+|{{Increase}}1,037.7
+|{{Increase}}44,283.2
+|{{Increase}}535.3
+|{{Increase}}22,844.3
+|{{Increase}}4.7%
+|{{Increase}}1.2%
+|{{DecreasePositive}}4.0%
+|{{DecreasePositive}}37.5%
+|-
+|2015
+|{{Increase}}1,062.7
+|{{Increase}}45,236.4
+|{{Decrease}}534.5
+|{{Decrease}}22,753.0
+|{{Increase}}1.5%
+|{{DecreasePositive}}-0.3%
+|{{DecreasePositive}}3.8%
+|{{DecreasePositive}}35.9%
+|-
+|2016
+|{{Increase}}1,096.0
+|{{Increase}}46,560.3
+|{{Increase}}543.1
+|{{Increase}}23,070.7
+|{{Increase}}2.2%
+|{{Increase}}1.4%
+|{{IncreaseNegative}}3.9%
+|{{DecreasePositive}}35.4%
+|-
+|2017
+|{{Increase}}1,156.5
+|{{Increase}}49,064.2
+|{{Increase}}591.7
+|{{Increase}}25,102.1
+|{{Increase}}3.7%
+|{{Increase}}0.6%
+|{{DecreasePositive}}3.8%
+|{{DecreasePositive}}34.5%
+|-
+|2018
+|{{Increase}}1,183.0
+|{{Increase}}50,151.5
+|{{Increase}}610.7
+|{{Increase}}25,888.8
+|{{Increase}}2.9%
+|{{Increase}}1.4%
+|{{DecreasePositive}}3.7%
+|{{DecreasePositive}}33.8%
+|-
+|2019
+|{{Increase}}1,242.2
+|{{Increase}}52,630.6
+|{{Increase}}613.5
+|{{Increase}}25,992.8
+|{{Increase}}3.1%
+|{{Increase}}0.6%
+|{{Steady}}3.7%
+|{{DecreasePositive}}32.6%
+|-
+|2020
+|{{Increase}}1,366.5
+|{{Increase}}57,996.0
+|{{Increase}}676.9
+|{{Increase}}28,727.7
+|{{Increase}}3.4%
+|{{DecreasePositive}}-0.2%
+|{{IncreaseNegative}}3.9%
+|{{DecreasePositive}}32.0%
+|-
+|2021
+|{{Increase}}1,512.4
+|{{Increase}}64,702.0
+|{{Increase}}777.0
+|{{Increase}}33,238.7
+|{{Increase}}6.7%
+|{{Increase}}2.0%
+|{{IncreaseNegative}}4.0%
+|{{DecreasePositive}}30.1%
+|-
+|2022
+|{{Increase}}1,663.5
+|{{Increase}}71,502.2
+|{{Decrease}}765.6
+|{{Decrease}}32,909.3
+|{{Increase}}2.7%
+|{{Increase}}2.9%
+|{{DecreasePositive}}3.7%
+|{{DecreasePositive}}29.5%
+|-
+|2023
+|{{Increase}}1,743.7
+|{{Increase}}74,453.7
+|{{Decrease}}757.4
+|{{Decrease}}32,338.7
+|{{Increase}}1.1%
+|{{Increase}}2.5%
+|{{DecreasePositive}}3.5%
+|{{DecreasePositive}}29.0%
+|-
+|2024
+|{{Increase}}1,881.2
+|{{Increase}}80,390.3
+|{{Increase}}801.5
+|{{Increase}}34,251.6
+|{{Increase}}5.3%
+|{{Increase}}2.2%
+|{{DecreasePositive}}3.4%
+|{{DecreasePositive}}26.8%
+|-
+|2025
+|{{Increase}}2,102.4
+|{{Increase}}90,233.3
+|{{Increase}}920.1
+|{{Increase}}39,488.6
+|{{Increase}}8.7%
+|{{Increase}}1.7%
+|{{Steady}}3.4%
+|{{DecreasePositive}}22.4%
+|-
+|2026
+|{{Increase}}2,274.6
+|{{Increase}}98,050.7
+|{{Increase}}976.7
+|{{Increase}}42,102.7
+|{{Increase}}5.2%
+|{{Increase}}1.5%
+|{{Steady}}3.4%
+|{{IncreaseNegative}}27.6%
+|-
+|2027
+|{{Increase}}2,393.6
+|{{Increase}}103,626.9
+|{{Increase}}1,036.9
+|{{Increase}}44,892.2
+|{{Increase}}3.0%
+|{{Increase}}1.6%
+|{{Steady}}3.4%
+|{{Steady}}27.6%
+|-
+|2028
+|{{Increase}}2,492.5
+|{{Increase}}108,376.5
+|{{Increase}}1,094.2
+|{{Increase}}47,576.1
+|{{Increase}}2.4%
+|{{Increase}}1.6%
+|{{Steady}}3.4%
+|{{Steady}}27.6%
+|-
+|2029
+|{{Increase}}2,596.9
+|{{Increase}}113,407.9
+|{{Increase}}1,153.4
+|{{Increase}}50,369.8
+|{{Increase}}2.4%
+|{{Increase}}1.6%
+|{{Steady}}3.4%
+|{{Steady}}27.6%
+|-
+|2030
+|{{Increase}}2,708.7
+|{{Increase}}118,801.9
+|{{Increase}}1,214.1
+|{{Increase}}53,250.3
+|{{Increase}}2.4%
+|{{Increase}}1.6%
+|{{Steady}}3.4%
+|{{Steady}}27.6%
+|-
+|2031
+|{{Increase}}2,816.2
+|{{Increase}}124,052.4
+|{{Increase}}1,273.6
+|{{Increase}}56,100.7
+|{{Increase}}2.1%
+|{{Increase}}1.5%
+|{{Steady}}3.4%
+|{{Steady}}27.6%
+|}
+
+The real [[median income]] growth was 1.35% in 2025.<ref name="f015">{{cite web | last1=Tzu-yu | first1=Pan | last2=Huang) | first2=Frances | title=Regular wage growth hits highest in 26 years in 2025, beating inflation | website=Focus Taiwan | date=2026 | url=https://focustaiwan.tw/business/202602110021 | access-date=15 May 2026}}</ref>
+
+== Largest companies ==
+{{See also|List of largest companies in Taiwan}}
+
+According to the 2025 [[Fortune Global 500]] Rankings, Taiwan's largest publicly traded companies are:
+{| class="wikitable sortable"
+|+'''[[Fortune 500|Fortune 500 2025]]'''<ref>{{Cite web |title=Fortune Global 500 |url=https://fortune.com/ranking/global500/2020/?fg500_country=Taiwan |website=Fortune}}</ref>
+|- style="background:#ccc; text-align:center; vertical-align:middle;"
+! Rank !! Company !! Revenues<br />($ billion) !! Profit<br />($ billion) !! Assets<br />($ billion) 
+|- style="text-align:right;"
+| style="text-align:center;" | 1 || style="text-align:left;" |[[Foxconn|Hon Hai Precision]]||213.6
+|4.75
+|133.9
+|- style="text-align:right;"
+| style="text-align:center;" | 2 || style="text-align:left;" | [[TSMC]]||90.1
+|36.08
+|204
+|- style="text-align:right;"
+| style="text-align:center;" | 3 || style="text-align:left;" | [[Quanta Computer]]||43.9
+|1.85
+|28.4
+|- style="text-align:right;"
+| style="text-align:center;" | 4 || style="text-align:left;" | [[Pegatron]]||35
+|0.52
+|20.5
+|- style="text-align:right;"
+| style="text-align:center;" | 5 || style="text-align:left;" |[[CPC Corporation|CPC]]||32.7
+| -1.02
+|33.9
+|- style="text-align:right;"
+| style="text-align:center;" | 6 || style="text-align:left;" |[[Wistron]]||32.6
+|0.54
+|17.9
+|}
+
+== Economic research institutes ==
+[[File:Institute of Economics, Academia Sinica.jpg|thumb|[[Institute of Economics, Academia Sinica]]]]
+* [[Taiwan Institute of Economic Research]]
+* [[Chung-Hua Institution for Economic Research]]
+* [[Institute of Economics, Academia Sinica]]
+* [[Industrial Technology Research Institute]]
+* [[Taiwan Livestock Research Institute]]
+
+==Exchange rates==
+{{Exchange Rate|TWD|CAD|KRW|JPY|CNY|style=navbox}}
+[[File:USD to Taiwan Dollar exchange rate.webp|thumb|center|290px|
+{{legend|#FF6262|[[United States dollar|USD]] / [[New Taiwan dollar|Taiwan Dollar]] [[exchange rate]]|outline=#000095}}
+]]
+[[File:Taiwan Dollar to Chinese Yuan exchange rate.webp|thumb|center|290px|
+{{legend|#FF6262|[[New Taiwan dollar|Taiwan Dollar]] / [[Renminbi|Chinese Yuan]] [[exchange rate]]|outline=#FE0000}}
+]]
+
+==See also==
+* [[List of companies of Taiwan]]
+* [[List of largest companies in Taiwan]]
+* [[List of metropolitan areas in Taiwan]]
+* [[List of state-owned enterprises of Taiwan]]
+* [[List of Taiwanese people by net worth]]
+* [[Corruption in Taiwan]]
+* [[Central Bank of the Republic of China (Taiwan)]]
+* [[Consumer Protection Committee]]
+* [[Council for Economic Planning and Development]]
+* [[Export–Import Bank of the Republic of China]]
+* [[Financial Supervisory Commission (Taiwan)]]
+* [[Four Asian Tigers]]
+* [[Gambling in Taiwan]]
+* [[Industrial Development Administration]]
+* [[Made in Taiwan]]
+* [[Ministry of Economic Affairs (Taiwan)]]
+* [[Ministry of Finance (Taiwan)]]
+* [[Ministry of Labor (Taiwan)]]
+* [[Taiwan Miracle]]
+* [[Taiwan Trade Shows]]
+* [[Taiwanese Wave]]
+* [[Taxation in Taiwan]]
+* [[Asia Silicon Valley Development Plan]]
+* [[Bamboo network]]
+* [[China Circle]]
+* [[New Ten Major Construction Projects]]
+* [[Non-China supply chain]]
+* [[One Town One Product (Taiwan)]]
+* [[Party-state capitalism]]
+* [[Silicon shield]]
+* [[Economy of East Asia]]
+
+==Notes==
+{{reflist|group=n}}
+{{NoteFoot}}
+
+==References==
+{{Reflist}}
+
+==Further reading==
+{{Library resources box}}
+* Taiwan ASEAN Studies Center; ASEAN Outlook Magazine; May 2013. [http://www.oilseedcrops.org/wp-content/uploads/2013/06/ASEAN-Outlook-Magazine-June-2013-David-DuByne-Myanmars-Overlooked-Industry-Opportunities-and-Investment-Climate-.pdf Myanmar's Overlooked Industry Opportunities and Investment Climate], by David DuByne
+
+==External links==
+{{Commons category|Economy of Taiwan}}
+* {{Official website|http://www.moea.gov.tw/}} {{in lang|zh-tw}}
+* [http://eng.stat.gov.tw/ Statistical Information Network of the Republic of China] This website serves as a national statistical portal of the Republic of China.
+* [http://www.tej.com.tw/ Taiwan Economic Journal]
+* [http://rcted.ncu.edu.tw/ Research Center for Taiwan Economic Development]
+
+{{Economy of Taiwan}}
+{{Taiwan topics}}
+{{Asia-Pacific Economic Cooperation}}
+{{World Trade Organization}}
+{{Asia topic|Economy of}}
+{{Portal bar|Taiwan|Economy}}
+
+[[Category:Economy of Taiwan| ]]
+[[Category:World Trade Organization member economies|Taiwan]]

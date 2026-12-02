@@ -8,7 +8,7 @@ src/types/world.ts: 前端数据契约（meta/world_hex/states/cities/layers/cou
 src/features/lenses/lensConfig.ts: 视角分组、色带、口径徽章、色阶换算与格式化的唯一配置源
 src/features/advisors/: 9 位中国口径内阁顾问议事厅（AdvisorsPanel、15 类图表原语 AdvisorCharts、views/WealthViews 与 views/PeopleLandViews）
 src/features/explorer/CountyExplorerPanel.tsx: 34 省 / 345 城 / 2,847 县全维探索器（虚拟滚动、自定义列、组合筛选、CSV 导出、高 DPI 框选散点联动地图）
-src/features/city/StatePanel.tsx: 34 省综合总览抽屉（2024 宏观、七普结构、2020 经济研发、2023 三产、WRI/2022 装机、MRDS 矿产、核心城市与双省 PK）
+src/features/city/StatePanel.tsx: 34 省综合总览抽屉（2025 宏观与 R&D、2024 三产/收入/财政、七普结构、WRI/2022 装机、MRDS 矿产、核心城市与双省 PK）
 src/features/showdown/ShowdownPanel.tsx: 双城 / 双省国力 PK 对决（6 维实测雷达图与指标擂台）
 src/components/LensDock.tsx: 右下角视角坞（每组一个按钮）、40 柱直方图图例（省级/地市级口径徽章与注记）、图层开关、电厂图例
 src/components/MapTooltip.tsx: 城市与六边形悬停框，显示当前视角值、口径徽章与逐省年份

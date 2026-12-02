@@ -126,6 +126,20 @@ sources:
     seed: "data_seed/p2/nbs_census7_structure/"
     used_for: "aging_65、urbanization、sex_ratio、college_pct 四个省级视角（P2）"
 
+  - id: nbs_provincial_2025
+    category: economy
+    fetch_mode: seed_verified
+    granularity: state
+    title: "2024—2025 年分省宏观经济、三次产业、居民收入、地方财政、R&D 与全国 1% 人口抽样调查基准"
+    title_en: "2024–2025 Provincial Macro Economy, 3-Sector GDP, Income, Fiscal, R&D & 2025 1% Population Survey"
+    publisher: "国家统计局（《2025 年国民经济和社会发展统计公报》《2025 年全国科技经费投入统计公报》《2025 年全国 1% 人口抽样调查主要数据公报》《中国统计年鉴—2025》表 2-5、3-9、6-18、7-5）；英文维基（各省 2026 统计公报与 IMF WEO 2026-04 汇编）"
+    homepage: "https://www.stats.gov.cn/sj/ndsj/2025/indexch.htm"
+    vintage: "2024—2025 年"
+    license: "政府公开统计资料 / CC BY-SA 4.0（维基汇编）"
+    authority: "官方 + 维基汇编（31 省 2025 GDP 经 2025 官方 R&D 公报反算强度逐省核对，最大差 ≤0.005 个百分点）"
+    seed: "data_seed/p2/nbs_provincial_2025/"
+    used_for: "34 省 2025 GDP/人口、income(2024)、fiscal_per_cap(2024)、rd_intensity(2025) 视角、2024 三产汇总与 2025-11-01 全国人口结构基准"
+
   - id: stats_gdp
     category: economy
     fetch_mode: seed_verified
@@ -134,10 +148,10 @@ sources:
     title_en: "China Prefectural & County Annual GDP and Sector Composition"
     publisher: "国家统计局 / 各省市统计局国民经济和社会发展统计公报"
     homepage: "https://data.stats.gov.cn/"
-    vintage: "2024"
+    vintage: "2024—2025"
     license: "政府公开统计公报"
     used_for: "金币产出（GDP）、人均真实 GDP 视角、经济顾问与 337 城榜单"
-    p2_status: "P2 地市人均 GDP 用英文维基汇编（wiki_prefecture_gdp，第三方，各省 2021—2023 年份不一）；省级 2020 GDP 取《中国统计年鉴—2021》表 3-9（nbs_provincial_2020）"
+    p2_status: "34 省 GDP 与人口已升级至 2025 年、31 省三次产业升级至 2024 年（nbs_provincial_2025）；地市人均 GDP 用英文维基汇编（wiki_prefecture_gdp，各省 2021—2023 年份不一）"
 
   - id: wiki_prefecture_gdp
     category: economy
@@ -164,7 +178,7 @@ sources:
     vintage: "2024"
     license: "政府公开统计年鉴"
     used_for: "人均可支配收入视角、民生与住房顾问"
-    p2_status: "P2 先做省级 2020：《中国统计年鉴—2021》表 6-18，种子 data_seed/p2/nbs_provincial_2020/"
+    p2_status: "省级已升级至 2024 年：《中国统计年鉴—2025》表 6-18，种子 data_seed/p2/nbs_provincial_2025/"
 
   - id: stats_fiscal
     category: economy
@@ -177,7 +191,7 @@ sources:
     vintage: "2024"
     license: "政府公开财政信息"
     used_for: "人均财力视角、经济与财政顾问、双城 PK 指标"
-    p2_status: "P2 先做省级 2020：《中国统计年鉴—2021》表 7-5 地方一般公共预算收入 ÷ 七普常住人口，种子 data_seed/p2/nbs_provincial_2020/"
+    p2_status: "省级已升级至 2024 年：《中国统计年鉴—2025》表 7-5 地方一般公共预算收入 ÷ 表 2-5 2024 年末常住人口，种子 data_seed/p2/nbs_provincial_2025/"
 
   - id: city_housing
     category: economy
@@ -197,11 +211,11 @@ sources:
     granularity: state
     title: "香港政府统计处（C&SD）、澳门统计暨普查局（DSEC）与台湾地区公开宏观统计"
     title_en: "Official Macro Statistics for Hong Kong, Macao, and Taiwan"
-    publisher: "HK C&SD / Macao DSEC / 公开统计年报"
+    publisher: "HK C&SD / Macao DSEC / IMF WEO 2026-04 公开宏观统计"
     homepage: "https://www.censtatd.gov.hk/"
-    vintage: "2024"
+    vintage: "2025"
     license: "政府公开统计数据"
-    used_for: "全口径 34 省切换及港澳台独立省/都会详情卡（明确标注币种汇率换算基准年）"
+    used_for: "全口径 34 省切换及港澳台独立省/都会详情卡（按国家统计局 2025 年均汇率 7.1429 折算人民币）"
 
   # ==================== 3. 交通网络、港航与国家大动脉 (5 项) ====================
   - id: osm_rail
@@ -331,10 +345,10 @@ sources:
     title_en: "National & Provincial R&D Expenditure Statistical Communique"
     publisher: "国家统计局 / 科技部 / 财政部"
     homepage: "https://www.stats.gov.cn/"
-    vintage: "2024"
+    vintage: "2025"
     license: "政府公开统计公报"
-    used_for: "R&D 研发投入强度视角（省级/重点城市口径）、科教创新顾问"
-    p2_status: "P2 省级 2020：《2020 年全国科技经费投入统计公报》附表 2，种子 data_seed/p2/nbs_provincial_2020/"
+    used_for: "R&D 研发投入强度视角（省级口径）、科教创新顾问"
+    p2_status: "省级已升级至 2025 年：《2025 年全国科技经费投入统计公报》附表 2，种子 data_seed/p2/nbs_provincial_2025/"
 
   # ==================== 5. 科研高校、中华奇观、文脉与重器 (4 项) ====================
   - id: moe_double_first_class

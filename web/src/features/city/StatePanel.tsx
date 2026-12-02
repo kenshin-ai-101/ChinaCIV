@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 types/world 的 StateRecord/CityRecord、store/useAppStore、features/lenses/lensConfig 格式化
  * [OUTPUT]: 对外提供 StatePanel（省级综合总览抽屉）
- * [POS]: 替代早期简版省详情卡，完整展示 34 省 2024 宏观、七普结构、2020 经济研发、2023 三产、WRI/2022 装机、MRDS 矿产与核心城市
+ * [POS]: 替代早期简版省详情卡，完整展示 34 省 2025 宏观与 R&D、2024 三产/收入/财政、七普结构、WRI/2022 装机、MRDS 矿产与核心城市
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from 'react';
@@ -92,12 +92,12 @@ export const StatePanel: React.FC<StatePanelProps> = ({ state, cities }) => {
         <div className="grid grid-cols-2 gap-2">
           {[
             {
-              l: L('2024 常住人口', '2024 Population'),
+              l: L('2025 常住人口', '2025 Population'),
               v: formatPopZh(state.pop, locale),
               sub: `${state.density} ${L('人/km²', '/km²')}${state.pop_growth_pct != null ? ` · 10yr ${formatMetric(state.pop_growth_pct, 'pct_signed', locale)}` : ''}`,
             },
             {
-              l: L('2024 地区生产总值', '2024 Nominal GDP'),
+              l: L('2025 地区生产总值', '2025 Nominal GDP'),
               v: formatGdpCny(state.gdp_yi_cny, locale),
               sub: `${L('人均', 'Per cap')} ¥${(state.gdp_per_cap_cny / 1e4).toFixed(2)}${L('万', '×10K')}`,
               gold: true,
@@ -115,12 +115,12 @@ export const StatePanel: React.FC<StatePanelProps> = ({ state, cities }) => {
               sub: state.college_pop != null ? formatPopZh(state.college_pop, locale) : undefined,
             },
             {
-              l: L('人均可支配收入 (2020)', 'Disposable Income (2020)'),
+              l: L('人均可支配收入 (2024)', 'Disposable Income (2024)'),
               v: formatMetric(state.income_cny, 'cny', locale),
               sub: state.fiscal_per_cap != null ? `${L('人均财政', 'Fiscal/c')} ¥${state.fiscal_per_cap.toLocaleString()}` : undefined,
             },
             {
-              l: L('R&D 研发强度 (2020)', 'R&D Intensity (2020)'),
+              l: L('R&D 研发强度 (2025)', 'R&D Intensity (2025)'),
               v: state.rd_intensity != null ? `${(state.rd_intensity * 100).toFixed(2)}%` : L('无观测', 'No data'),
               sub: state.rd_yi != null ? formatGdpCny(state.rd_yi, locale) : undefined,
             },
@@ -145,12 +145,12 @@ export const StatePanel: React.FC<StatePanelProps> = ({ state, cities }) => {
           ))}
         </div>
 
-        {/* 2023 Three-Sector GDP Composition */}
+        {/* 2024 Three-Sector GDP Composition */}
         {hasSectors && (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-bold">
-              <span>{L('三次产业增加值构成（2023 年鉴）', 'Three-Sector GDP Mix (2023 Yearbook)')}</span>
-              <span className="font-mono-num opacity-75">{formatGdpCny(state.gdp_2023_yi ?? secTot, locale)}</span>
+              <span>{L('三次产业增加值构成（2024 年鉴核实数）', 'Three-Sector GDP Mix (2024 Yearbook)')}</span>
+              <span className="font-mono-num opacity-75">{formatGdpCny(state.gdp_2024_yi ?? secTot, locale)}</span>
             </div>
             <div className="h-3 rounded-full overflow-hidden flex bg-black/25 gap-[1px]">
               <div style={{ width: `${(state.primary_yi! / secTot) * 100}%`, background: '#6E9A3C' }} title={L('第一产业', 'Primary')} />

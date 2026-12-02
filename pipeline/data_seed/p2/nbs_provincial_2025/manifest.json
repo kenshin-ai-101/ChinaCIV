@@ -1,0 +1,95 @@
+{
+  "title": "2024—2025 年分省地区生产总值、常住人口、三次产业、人均可支配收入、一般公共预算收入、R&D 经费与 2025 年全国 1% 人口抽样调查基准",
+  "publisher": "国家统计局（《2025 年国民经济和社会发展统计公报》《2025 年全国科技经费投入统计公报》《2025 年全国 1% 人口抽样调查主要数据公报》《中国统计年鉴—2025》表 2-5、3-9、6-18、7-5）；英文维基（各省 2026 统计公报与 IMF WEO 2026-04 汇编）",
+  "homepage": "https://www.stats.gov.cn/sj/ndsj/2025/indexch.htm",
+  "license": "政府公开统计资料 / CC BY-SA 4.0（维基汇编）",
+  "vintage": "2024—2025 年",
+  "authority": "官方 + 维基汇编（31 省 2025 GDP 经 2025 官方 R&D 公报反算强度逐省核对，最大偏差 ≤ 0.01 个百分点）",
+  "notes": "2025 年 34 省 GDP 与常住人口（大陆 31 省 + 港澳取自 enwiki 修订 1373819856，台湾取自 enwiki 修订 1388828167 并按国家统计局 2025 年均汇率 1 美元 = 7.1429 元折算）；2025 年 31 省 R&D 经费与强度取自国家统计局 2026-10 科技经费公报原件；2024 年 31 省年末常住人口、地区生产总值、三次产业、人均可支配收入、一般公共预算收入转录自《中国统计年鉴—2025》原图并经三次产业恒等、地方财政加总与人均 GDP 交叉校验。港澳台大陆专属口径保持 null。",
+  "originals": {
+    "enwiki_economy_of_taiwan": {
+      "url": "https://en.wikipedia.org/wiki/Economy_of_Taiwan?action=raw&oldid=1388828167",
+      "file": "originals/enwiki_economy_of_taiwan_rev1388828167.wiki",
+      "bytes": 123366,
+      "sha256": "c0d405e67853c1cef8057e00a3aba4b24cd1a7d8a79ed550812ef104835c3a6f",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    },
+    "enwiki_prov_gdp_pc_2025": {
+      "url": "https://en.wikipedia.org/wiki/List_of_Chinese_provincial-level_divisions_by_GDP_per_capita?action=raw&oldid=1373819856",
+      "file": "originals/enwiki_prov_gdp_pc_rev1373819856.wiki",
+      "bytes": 47888,
+      "sha256": "a121c9049cec72d7cd333ed1807610746b9cf3857e7c66db85cd46c134d79691",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    },
+    "nbs_2025_communique": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html",
+      "file": "originals/nbs_2025_communique.html",
+      "bytes": 1118849,
+      "sha256": "38686120cd89155f7614f959d12252b386ada9cda282edd1777616afab0bfcc6",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    },
+    "nbs_2025_income_release": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html",
+      "file": "originals/nbs_2025_income_release.html",
+      "bytes": 252362,
+      "sha256": "e3c70c809c5c5672e30fbd7bbb084423c584397fa30dd8d09de0691644430b4a",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    },
+    "nbs_2025_pop1pct_communique": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202605/t20260522_1963788.html",
+      "file": "originals/nbs_2025_pop1pct_communique.html",
+      "bytes": 93687,
+      "sha256": "59e7c17e455832571e1a9c5b955e94164d52b3ae657197b519fe391cfc6f7b49",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    },
+    "nbs_2025_rd_communique": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261016_1965512.html",
+      "file": "originals/nbs_2025_rd_communique.html",
+      "bytes": 320441,
+      "sha256": "b11e043b6e9aea30317fafb5ff8d4a9422e4da0dbc3a54f0931a7d5cda59b695",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    },
+    "yearbook2025_C02-05": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C02-05.jpg",
+      "file": "originals/yearbook2025_C02-05_pop2024.jpg",
+      "bytes": 218438,
+      "sha256": "6afd253cf5acbab9205abb9cbdcd6aae2cff977420a94f9d338f83b7f50bf32c",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    },
+    "yearbook2025_C03-09": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-09.jpg",
+      "file": "originals/yearbook2025_C03-09_gdp2024.jpg",
+      "bytes": 550889,
+      "sha256": "9576529a881b83beac4718594f3a26d2e1949947a65c7e375b4a5f1c6a69688e",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    },
+    "yearbook2025_C06-18": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C06-18.jpg",
+      "file": "originals/yearbook2025_C06-18_income2024.jpg",
+      "bytes": 223216,
+      "sha256": "35f70042ce23cc42bd2c1a773dc24b62ce2ccafb1f9ca044ec038bcb3e9de6be",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    },
+    "yearbook2025_C07-05": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C07-05.jpg",
+      "file": "originals/yearbook2025_C07-05_fiscal2024.jpg",
+      "bytes": 605448,
+      "sha256": "8a7dbdbed04daa4de79183dc882d211b932feb7cf108f08b0d02ed86f1ec5961",
+      "retrieved_utc": "2026-12-02T01:24:09Z"
+    }
+  },
+  "seed_files": {
+    "originals/enwiki_economy_of_taiwan_rev1388828167.wiki": "c0d405e67853c1cef8057e00a3aba4b24cd1a7d8a79ed550812ef104835c3a6f",
+    "originals/enwiki_prov_gdp_pc_rev1373819856.wiki": "a121c9049cec72d7cd333ed1807610746b9cf3857e7c66db85cd46c134d79691",
+    "originals/nbs_2025_communique.html": "38686120cd89155f7614f959d12252b386ada9cda282edd1777616afab0bfcc6",
+    "originals/nbs_2025_income_release.html": "e3c70c809c5c5672e30fbd7bbb084423c584397fa30dd8d09de0691644430b4a",
+    "originals/nbs_2025_pop1pct_communique.html": "59e7c17e455832571e1a9c5b955e94164d52b3ae657197b519fe391cfc6f7b49",
+    "originals/nbs_2025_rd_communique.html": "b11e043b6e9aea30317fafb5ff8d4a9422e4da0dbc3a54f0931a7d5cda59b695",
+    "originals/yearbook2025_C02-05_pop2024.jpg": "6afd253cf5acbab9205abb9cbdcd6aae2cff977420a94f9d338f83b7f50bf32c",
+    "originals/yearbook2025_C03-09_gdp2024.jpg": "9576529a881b83beac4718594f3a26d2e1949947a65c7e375b4a5f1c6a69688e",
+    "originals/yearbook2025_C06-18_income2024.jpg": "35f70042ce23cc42bd2c1a773dc24b62ce2ccafb1f9ca044ec038bcb3e9de6be",
+    "originals/yearbook2025_C07-05_fiscal2024.jpg": "8a7dbdbed04daa4de79183dc882d211b932feb7cf108f08b0d02ed86f1ec5961",
+    "province_macro_2025.csv": "6ffd7c65e77bee8827a88103bb7b799fd379af188948c39d79db0caf6c949d91",
+    "yearbook2025_transcribed.csv": "a671351759de25a82e64626ebedf44695a1945a137ac904840baa078ac2413fe"
+  }
+}

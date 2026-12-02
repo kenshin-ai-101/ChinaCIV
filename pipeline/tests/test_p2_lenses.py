@@ -73,7 +73,30 @@ class P2LensTest(unittest.TestCase):
                 pl.col("aging_65").unique()).iter_rows():
             self.assertEqual(val, [values[prov]], prov)
 
-    # ------------------------------------------------------------------ 省级经济（2020）
+    # ------------------------------------------------------------------ 省级经济与 R&D（2024—2025）
+    @requires("nbs_provincial_2025")
+    def test_provincial_2025_official_totals(self):
+        from chinaciv_etl.p2 import provincial_2025 as p25
+        from chinaciv_etl.provinces_seed import PROVINCE_BY_ADCODE
+        checks = p25.checks(load_manifest(p25.SOURCE, SEED_ROOT))
+        self.assertLess(checks["rd_2025_max_intensity_gap_pp"], 0.01)
+        self.assertAlmostEqual(checks["rd_2025_sum_yi"], 39287.7, places=1)
+        self.assertAlmostEqual(checks["fiscal_2024_sum_yi"], 119272.25, places=2)
+        self.assertEqual(checks["sample_2025_pop"]["pop_wan"], 140545.0)
+        df = p25.load()
+        self.assertEqual(df.sort("income")[-1, "province"], "上海")
+        self.assertEqual(df.sort("income")[0, "province"], "甘肃")
+        bj = df.filter(pl.col("prov_adcode") == "110000").row(0, named=True)
+        self.assertAlmostEqual(bj["fiscal_per_cap"], 6372.68 * 1e8 / (2183 * 1e4))
+        self.assertAlmostEqual(value("rd_intensity", BEIJING), 0.0710)
+        self.assertAlmostEqual(value("rd_intensity", LHASA), 0.0027)
+        self.assertIsNone(value("income", HONG_KONG))
+        for r in p25.load_all_34().iter_rows(named=True):
+            seed = PROVINCE_BY_ADCODE[r["prov_adcode"]]
+            self.assertAlmostEqual(seed.pop_2025_wan, r["pop_2025_wan"], places=2, msg=r["province"])
+            self.assertAlmostEqual(seed.gdp_2025_yi_cny, r["gdp_2025_yi"], places=2, msg=r["province"])
+
+    # ------------------------------------------------------------------ 省级经济（2020，历史保留）
     @requires("nbs_provincial_2020")
     def test_provincial_economy_official_totals(self):
         from chinaciv_etl.p2 import provincial_economy as pe

@@ -136,6 +136,18 @@ export interface ScopeAggregate {
   mines_count?: number;
 }
 
+export interface Census2025Sample {
+  vintage: string;
+  source: string;
+  pop_wan: number;
+  sex_ratio: number;
+  age_0_14_pct: number;
+  age_65p_pct: number;
+  urbanization_pct: number;
+  college_wan: number;
+  college_pct: number;
+}
+
 export interface NationSummary {
   mainland_31: ScopeAggregate;
   all_34: ScopeAggregate;
@@ -148,6 +160,7 @@ export interface NationSummary {
   top_power_plants?: TopPowerPlant[];
   hsr_stations_total?: number;
   mines_total?: number;
+  census_2025_sample?: Census2025Sample;
 }
 
 export interface WorldMeta {
@@ -272,6 +285,7 @@ export interface StateRecord {
   land_cover: Record<string, number>;
   top_cities: string[];
   // P3 enriched M2/P1/P2 verified fields (null when unavailable for HK/MO/TW)
+  pop_2024?: number | null;
   pop_2020?: number | null;
   pop_2010?: number | null;
   pop_growth_pct?: number | null;
@@ -288,7 +302,7 @@ export interface StateRecord {
   fiscal_per_cap?: number | null;
   rd_yi?: number | null;
   rd_intensity?: number | null;
-  gdp_2023_yi?: number | null;
+  gdp_2024_yi?: number | null;
   primary_yi?: number | null;
   secondary_yi?: number | null;
   tertiary_yi?: number | null;

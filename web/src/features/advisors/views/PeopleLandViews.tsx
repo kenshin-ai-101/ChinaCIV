@@ -121,15 +121,31 @@ export const PeopleView: React.FC<AdvisorViewProps> = ({ meta, states, counties,
 
   const countyByCode = useMemo(() => new Map(countyRows.map((c) => [c.code, c])), [countyRows]);
 
+  const sample25 = meta.nation.census_2025_sample;
+
   return (
     <div className="space-y-4">
       <KpiTiles
         items={[
-          { label: L('2024 常住人口', '2024 Population'), value: fmtCount3(agg.population, locale), sub: `${agg.provinces} ${L('省', 'prov')}`, color: '#C46A4F' },
+          { label: L('2025 常住人口', '2025 Population'), value: fmtCount3(agg.population, locale), sub: `${agg.provinces} ${L('省', 'prov')}`, color: '#C46A4F' },
           { label: L('十年净增 (2010–20)', '10-Yr Growth'), value: fmtSignedPct(agg.pop_growth_10yr, 2), sub: L('大陆 31 省普查口径', 'Mainland 31 census'), color: '#4FB8B0' },
-          { label: L('七普老龄化 (65+)', 'Age 65+ (2020)'), value: agg.aging_65_pct != null ? `${(agg.aging_65_pct * 100).toFixed(1)}%` : '–', sub: agg.urbanization_pct != null ? `${L('城镇化', 'Urb')} ${(agg.urbanization_pct * 100).toFixed(1)}%` : '' },
+          {
+            label: L('2025 老龄化 (65+)', 'Age 65+ (2025 1%)'),
+            value: sample25 ? `${(sample25.age_65p_pct * 100).toFixed(2)}%` : agg.aging_65_pct != null ? `${(agg.aging_65_pct * 100).toFixed(1)}%` : '–',
+            sub: sample25 ? `${L('城镇化', 'Urb')} ${(sample25.urbanization_pct * 100).toFixed(2)}%` : agg.urbanization_pct != null ? `${L('城镇化', 'Urb')} ${(agg.urbanization_pct * 100).toFixed(1)}%` : '',
+          },
         ]}
       />
+
+      {sample25 && (
+        <CalloutNote>
+          <b>{L('2025 年全国 1% 人口抽样调查基准（2025-11-01）：', '2025 1% National Population Sample Survey (2025-11-01): ')}</b>
+          {L(
+            `全国人口 ${(sample25.pop_wan / 10000).toFixed(4)} 亿 · 0–14 岁 ${(sample25.age_0_14_pct * 100).toFixed(2)}% · 65+ 岁 ${(sample25.age_65p_pct * 100).toFixed(2)}%（较七普 13.50% +2.37pp）· 城镇化 ${(sample25.urbanization_pct * 100).toFixed(2)}% · 性别比 ${sample25.sex_ratio.toFixed(2)} · 大学及以上 ${(sample25.college_wan / 10000).toFixed(2)} 亿（${(sample25.college_pct * 100).toFixed(2)}%）。分省结构与县域增速保持七普/六普实测口径。`,
+            `National ${(sample25.pop_wan / 10000).toFixed(4)}×10⁸ · Age 0–14 ${(sample25.age_0_14_pct * 100).toFixed(2)}% · Age 65+ ${(sample25.age_65p_pct * 100).toFixed(2)}% (+2.37pp vs 2020) · Urban ${(sample25.urbanization_pct * 100).toFixed(2)}% · Sex ratio ${sample25.sex_ratio.toFixed(2)} · College+ ${(sample25.college_wan / 10000).toFixed(2)}×10⁸ (${(sample25.college_pct * 100).toFixed(2)}%). Provincial & county breakdowns remain 2020/2010 Census.`,
+          )}
+        </CalloutNote>
+      )}
 
       <MapPickerBar
         value={activeLensId ?? ''}
@@ -281,8 +297,12 @@ export const KnowledgeView: React.FC<AdvisorViewProps> = ({ meta, states, stateH
     <div className="space-y-4">
       <KpiTiles
         items={[
-          { label: L('2020 R&D 经费', '2020 Total R&D'), value: fmtYiCny(agg.rd_yi, locale), sub: L('31 省公报合计', '31-prov communique'), color: '#4A86D6' },
-          { label: L('大专及以上人口', 'College+ Pop'), value: fmtCount3(agg.college_pop, locale), sub: agg.college_pct != null ? `${(agg.college_pct * 100).toFixed(1)}% ${L('常住人口', 'of pop')}` : '' },
+          { label: L('2025 R&D 经费', '2025 Total R&D'), value: fmtYiCny(agg.rd_yi, locale), sub: L('31 省公报合计', '31-prov communique'), color: '#4A86D6' },
+          {
+            label: L('大学及以上 (2025 1%)', 'College+ (2025 1%)'),
+            value: meta.nation.census_2025_sample ? fmtCount3(meta.nation.census_2025_sample.college_wan * 1e4, locale) : fmtCount3(agg.college_pop, locale),
+            sub: meta.nation.census_2025_sample ? `${(meta.nation.census_2025_sample.college_pct * 100).toFixed(2)}% ${L('全国占比', 'national')}` : agg.college_pct != null ? `${(agg.college_pct * 100).toFixed(1)}% ${L('常住人口', 'of pop')}` : '',
+          },
           { label: L('研究生人口 (七普)', 'Master & PhD'), value: fmtCount3(eduTotals.master + eduTotals.doctor, locale), sub: `${L('博士', 'PhD')} ${fmtCount3(eduTotals.doctor, locale)}`, color: '#9A7BC9' },
         ]}
       />
@@ -310,7 +330,7 @@ export const KnowledgeView: React.FC<AdvisorViewProps> = ({ meta, states, stateH
       <BrushScatter
         points={scatterPts}
         xLabel={L('大专及以上占比 (七普)', 'College+ Share')}
-        yLabel={L('R&D 占 GDP 强度 (2020)', 'R&D % of GDP')}
+        yLabel={L('R&D 占 GDP 强度 (2025)', 'R&D % of GDP (2025)')}
         xFmt="pct"
         yFmt="pct"
         labelIds={labelSet}
@@ -318,7 +338,7 @@ export const KnowledgeView: React.FC<AdvisorViewProps> = ({ meta, states, stateH
         onClickPoint={(p) => openState(p.id)}
       />
 
-      <SectionTitle title={L('省级 R&D 投入强度与经费排行', 'Provincial R&D Intensity & Spend')} />
+      <SectionTitle title={L('2025 省级 R&D 投入强度与经费排行', '2025 Provincial R&D Intensity & Spend')} />
       <LinkedBarList
         rows={[...valid]
           .sort((a, b) => (b.rd_intensity ?? 0) - (a.rd_intensity ?? 0))
@@ -338,9 +358,9 @@ export const KnowledgeView: React.FC<AdvisorViewProps> = ({ meta, states, stateH
 
       <SourcesFooter
         sources={meta.sources}
-        sourceIds={['nbs_provincial_2020', 'nbs_census7_structure']}
+        sourceIds={['nbs_provincial_2025', 'nbs_census7_structure']}
         notes={[
-          L('R&D 经费与强度取《2020 年全国科技经费投入统计公报》附表 2；高等教育分层取七普年鉴表 1-6。147 所双一流高校点位将于 P5 接入。', 'R&D from 2020 Communique; degree tiers from NBS 2020 Census Table 1-6. 147 Double First-Class university points arrive in P5.'),
+          L('R&D 经费与强度取国家统计局《2025 年全国科技经费投入统计公报》附表 2；全国大学及以上人口基准取 2025 年 1% 抽样公报，高等教育 4 级分层取七普年鉴表 1-6。147 所双一流高校点位将于 P5 接入。', 'R&D from 2025 NBS Communique; national college+ benchmark from 2025 1% Sample Survey, 4-tier degrees from 2020 Census Table 1-6. 147 Double First-Class university points arrive in P5.'),
         ]}
       />
     </div>

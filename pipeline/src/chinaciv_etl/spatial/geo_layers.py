@@ -345,7 +345,7 @@ def sample_worldpop(hex_df: pl.DataFrame, raw_dir: Path) -> pl.DataFrame:
                     raw_pop[i] += float(np.sum(patch[mask])) * 0.866
         print(f"[worldpop] Sampled {fp.name} ({len(cand):,} candidate hexes)")
 
-    # Calibrate each province's hex population sum to match authoritative 2024 official population
+    # Calibrate each province's hex population sum to match authoritative 2025 official population
     cal_pop = raw_pop.copy()
     by_prov: dict[str, list[int]] = {}
     for i, pad in enumerate(prov_arr):
@@ -355,7 +355,7 @@ def sample_worldpop(hex_df: pl.DataFrame, raw_dir: Path) -> pl.DataFrame:
         seed = PROVINCE_BY_ADCODE.get(pad)
         if not seed:
             continue
-        target_pop = seed.pop_2024_wan * 10_000.0
+        target_pop = seed.pop_2025_wan * 10_000.0
         cur_sum = float(np.sum(raw_pop[idxs]))
         if cur_sum > 100.0:
             scale = target_pop / cur_sum

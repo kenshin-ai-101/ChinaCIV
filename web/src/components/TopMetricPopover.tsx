@@ -62,9 +62,17 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
         advisorId: 'people',
         lensId: 'density',
         kpis: [
-          { l: L('2024 常住人口', '2024 Population'), v: formatPopZh(agg.population, locale), sub: L(`${agg.provinces} 省 · ${agg.cities} 城`, `${agg.provinces} prov · ${agg.cities} cities`) },
+          { l: L('2025 常住人口', '2025 Population'), v: formatPopZh(agg.population, locale), sub: L(`${agg.provinces} 省 · ${agg.cities} 城`, `${agg.provinces} prov · ${agg.cities} cities`) },
           { l: L('十年增速 (六普→七普)', '10-Yr Growth (2010–20)'), v: agg.pop_growth_10yr != null ? `+${(agg.pop_growth_10yr * 100).toFixed(2)}%` : '–', sub: L('大陆 31 省普查口径', 'Mainland 31 census') },
-          { l: L('七普老龄化 / 城镇化', 'Age 65+ / Urbanization'), v: agg.aging_65_pct != null && agg.urbanization_pct != null ? `${(agg.aging_65_pct * 100).toFixed(1)}% / ${(agg.urbanization_pct * 100).toFixed(1)}%` : '–', sub: L('国家统计局七普年鉴', 'NBS 2020 Census') },
+          {
+            l: L('老龄化 / 城镇化 (2025 1%抽样)', 'Age 65+ / Urban (2025 1%)'),
+            v: meta.nation.census_2025_sample
+              ? `${(meta.nation.census_2025_sample.age_65p_pct * 100).toFixed(2)}% / ${(meta.nation.census_2025_sample.urbanization_pct * 100).toFixed(2)}%`
+              : agg.aging_65_pct != null && agg.urbanization_pct != null
+                ? `${(agg.aging_65_pct * 100).toFixed(1)}% / ${(agg.urbanization_pct * 100).toFixed(1)}%`
+                : '–',
+            sub: L('国家统计局 2025-11 抽样公报', 'NBS 2025-11 1% Sample'),
+          },
         ],
         segments: [
           { label: L('华东', 'East'), value: scopedStates.filter((s) => s.region_name === '华东').reduce((a, b) => a + b.pop, 0), color: '#3A6FB8' },
@@ -85,7 +93,7 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
           valText: formatPopZh(s.pop, locale),
           color: '#C46A4F',
         })),
-        note: L('常住人口取 2024 年官方统计公报；老龄化、城镇化与十年增速取国家统计局七普（2020）与六普（2010）大陆 31 省口径。', 'Population from 2024 official communiques; aging, urbanization & 10-yr growth from NBS 2020/2010 censuses (Mainland 31).'),
+        note: L('常住人口取 2025 年统计公报；全国老龄化/城镇化基准取国家统计局《2025 年全国 1% 人口抽样调查主要数据公报》（2025-11-01），分省结构与十年增速取七普/六普口径。', 'Population from 2025 communiques; national aging/urbanization benchmark from NBS 2025 1% Sample Survey (2025-11-01); provincial structure & 10-yr growth from 2020/2010 censuses.'),
       };
     }
 
@@ -95,11 +103,11 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
       const totCropKm2 = scopedStates.reduce((a, s) => a + s.land_km2 * (s.land_cover.crop ?? 0), 0);
       return {
         title: L('粮食 · 第一产业与耕地底座', 'Food · Primary Industry & Cropland'),
-        badge: L('大陆 31 省 · 2023 年鉴', 'Mainland 31 · 2023 Yearbook'),
+        badge: L('大陆 31 省 · 2024 年鉴核实数', 'Mainland 31 · 2024 Yearbook'),
         advisorId: 'land',
         lensId: 'cropland',
         kpis: [
-          { l: L('第一产业增加值 (2023)', 'Primary GDP (2023)'), v: fmtYi(agg.primary_yi, locale), sub: L('农林牧渔业现价', 'Agri / Forestry / Fishery') },
+          { l: L('第一产业增加值 (2024)', 'Primary GDP (2024)'), v: fmtYi(agg.primary_yi, locale), sub: L('农林牧渔业现价', 'Agri / Forestry / Fishery') },
           { l: L('耕地覆盖面积', 'Mapped Cropland'), v: `${Math.round(totCropKm2 / 1e4).toLocaleString()}${L(' 万km²', '×10⁴ km²')}`, sub: 'EarthEnv 1km' },
           { l: L('头号农业大省', 'Top Agricultural Prov.'), v: valid[0] ? (isEn ? valid[0].name_en : valid[0].short_name) : '–', sub: valid[0] ? fmtYi(valid[0].primary_yi, locale) : undefined },
         ],
@@ -118,7 +126,7 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
           valText: fmtYi(s.primary_yi, locale),
           color: '#6E9A3C',
         })),
-        note: L('第一产业增加值取《中国统计年鉴—2024》表 3-9（2023 年核实数，大陆 31 省）；港澳台该口径留空。', 'Primary industry value-added from China Statistical Yearbook 2024 Table 3-9 (2023 verified, Mainland 31).'),
+        note: L('第一产业增加值取《中国统计年鉴—2025》表 3-9（2024 年核实数，大陆 31 省）；港澳台该口径留空。', 'Primary industry value-added from China Statistical Yearbook 2025 Table 3-9 (2024 verified, Mainland 31).'),
       };
     }
 
@@ -130,11 +138,11 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
         : null;
       return {
         title: L('产能 · 第二产业工业底座', 'Production · Secondary Industrial Output'),
-        badge: L('大陆 31 省 · 2023 年鉴', 'Mainland 31 · 2023 Yearbook'),
+        badge: L('大陆 31 省 · 2024 年鉴核实数', 'Mainland 31 · 2024 Yearbook'),
         advisorId: 'economy',
         lensId: 'builtup',
         kpis: [
-          { l: L('第二产业增加值 (2023)', 'Secondary GDP (2023)'), v: fmtYi(agg.secondary_yi, locale), sub: L('制造·建筑·采矿·电力', 'Mfg / Constr / Mining / Power') },
+          { l: L('第二产业增加值 (2024)', 'Secondary GDP (2024)'), v: fmtYi(agg.secondary_yi, locale), sub: L('制造·建筑·采矿·电力', 'Mfg / Constr / Mining / Power') },
           { l: L('二产占三产总盘', 'Secondary Share'), v: secShare != null ? `${(secShare * 100).toFixed(1)}%` : '–', sub: L('大陆 31 省合计', 'Mainland 31 sum') },
           { l: L('头号工业大省', 'Top Industrial Prov.'), v: valid[0] ? (isEn ? valid[0].name_en : valid[0].short_name) : '–', sub: valid[0] ? fmtYi(valid[0].secondary_yi, locale) : undefined },
         ],
@@ -147,13 +155,13 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
           id: s.fips,
           kind: 'state' as const,
           label: isEn ? s.name_en : s.short_name,
-          sub: s.gdp_2023_yi ? `${L('二产占比', 'Share')} ${(((s.secondary_yi ?? 0) / s.gdp_2023_yi) * 100).toFixed(1)}%` : '',
+          sub: s.gdp_2024_yi ? `${L('二产占比', 'Share')} ${(((s.secondary_yi ?? 0) / s.gdp_2024_yi) * 100).toFixed(1)}%` : '',
           val: s.secondary_yi ?? 0,
           max: maxV,
           valText: fmtYi(s.secondary_yi, locale),
           color: '#D98A2B',
         })),
-        note: L('第二产业增加值取《中国统计年鉴—2024》表 3-9（2023 年核实数，大陆 31 省）；工业产出按官方现价人民币亿元汇总。', 'Secondary industry GDP from China Statistical Yearbook 2024 Table 3-9 (2023 verified, Mainland 31).'),
+        note: L('第二产业增加值取《中国统计年鉴—2025》表 3-9（2024 年核实数，大陆 31 省）；工业产出按官方现价人民币亿元汇总。', 'Secondary industry GDP from China Statistical Yearbook 2025 Table 3-9 (2024 verified, Mainland 31).'),
       };
     }
 
@@ -167,14 +175,14 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
         advisorId: 'economy',
         lensId: 'gdp_per_cap',
         kpis: [
-          { l: L('2024 GDP 汇总', '2024 Nominal GDP'), v: fmtYi(agg.gdp_yi_cny, locale), sub: `${L('人均', 'Per cap')} ¥${Math.round(agg.gdp_per_cap_cny).toLocaleString()}` },
-          { l: L('地方财政收入 (2020)', 'Local Fiscal (2020)'), v: fmtYi(agg.fiscal_yi, locale), sub: L('大陆 31 省一般公共预算', 'Mainland 31 general budget') },
+          { l: L('2025 GDP 汇总', '2025 Nominal GDP'), v: fmtYi(agg.gdp_yi_cny, locale), sub: `${L('人均', 'Per cap')} ¥${Math.round(agg.gdp_per_cap_cny).toLocaleString()}` },
+          { l: L('地方财政收入 (2024)', 'Local Fiscal (2024)'), v: fmtYi(agg.fiscal_yi, locale), sub: L('大陆 31 省一般公共预算', 'Mainland 31 general budget') },
           { l: L('头号经济大市', 'Top City GDP'), v: topCities[0] ? (isEn ? topCities[0].name_en : topCities[0].short_name) : '–', sub: topCities[0] ? `${fmtYi(topCities[0].gdp_yi_cny, locale)} (${topCities[0].gdp_year ?? ''})` : undefined },
         ],
         segments: [
-          { label: L('第一产业 (23)', 'Primary'), value: agg.primary_yi ?? 0, color: '#6E9A3C' },
-          { label: L('第二产业 (23)', 'Secondary'), value: agg.secondary_yi ?? 0, color: '#D98A2B' },
-          { label: L('第三产业 (23)', 'Tertiary'), value: agg.tertiary_yi ?? 0, color: '#C9A43A' },
+          { label: L('第一产业 (24)', 'Primary (24)'), value: agg.primary_yi ?? 0, color: '#6E9A3C' },
+          { label: L('第二产业 (24)', 'Secondary (24)'), value: agg.secondary_yi ?? 0, color: '#D98A2B' },
+          { label: L('第三产业 (24)', 'Tertiary (24)'), value: agg.tertiary_yi ?? 0, color: '#C9A43A' },
         ],
         rows: sorted.slice(0, 8).map((s) => ({
           id: s.fips,
@@ -186,7 +194,7 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
           valText: fmtYi(s.gdp_yi_cny, locale),
           color: '#C9A43A',
         })),
-        note: L('省级 GDP 为 2024 年官方公报现价汇总（港澳台按 2024 年均汇率折算）；地市人均 GDP 视角为 P2 2021–2023 年口径。', 'Provincial GDP from 2024 official communiques (HK/MO/TW at 2024 avg FX); city GDP lens uses P2 2021–2023 series.'),
+        note: L('省级 GDP 为 2025 年现价汇总（大陆 31 省经 2025 官方 R&D 公报逐省核对，港澳台按 2025 年均汇率 7.1429 折算）；地方财政与三产取《中国统计年鉴—2025》（2024 年）。', 'Provincial GDP from 2025 official communiques (31 mainland verified vs NBS 2025 R&D; HK/MO/TW at 2025 avg FX 7.1429); fiscal & 3-sector from Yearbook 2025 (2024).'),
       };
     }
 
@@ -196,12 +204,16 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
       const topInt = [...valid].sort((a, b) => (b.rd_intensity ?? 0) - (a.rd_intensity ?? 0))[0];
       return {
         title: L('科技 · R&D 经费投入与高等教育', 'Science · R&D Expenditure & Higher Education'),
-        badge: L('大陆 31 省 · 2020 官方公报', 'Mainland 31 · 2020 Official'),
+        badge: L('大陆 31 省 · 2025 官方公报', 'Mainland 31 · 2025 Official'),
         advisorId: 'knowledge',
         lensId: 'rd_intensity',
         kpis: [
-          { l: L('R&D 经费合计 (2020)', 'Total R&D (2020)'), v: fmtYi(agg.rd_yi, locale), sub: L('科技经费投入统计公报', 'NBS / MOST R&D Communique') },
-          { l: L('大专及以上人口 (七普)', 'College+ Population'), v: agg.college_pop ? formatPopZh(agg.college_pop, locale) : '–', sub: agg.college_pct != null ? `${L('占常住人口', 'Share')} ${(agg.college_pct * 100).toFixed(1)}%` : undefined },
+          { l: L('R&D 经费合计 (2025)', 'Total R&D (2025)'), v: fmtYi(agg.rd_yi, locale), sub: L('2025 科技经费投入公报', '2025 NBS R&D Communique') },
+          {
+            l: L('大学及以上 (2025 1%抽样)', 'College+ (2025 1%)'),
+            v: meta.nation.census_2025_sample ? formatPopZh(meta.nation.census_2025_sample.college_wan * 1e4, locale) : agg.college_pop ? formatPopZh(agg.college_pop, locale) : '–',
+            sub: meta.nation.census_2025_sample ? `${L('占全国人口', 'Share')} ${(meta.nation.census_2025_sample.college_pct * 100).toFixed(2)}%` : undefined,
+          },
           { l: L('研发强度最高省市', 'Top R&D Intensity'), v: topInt ? (isEn ? topInt.name_en : topInt.short_name) : '–', sub: topInt?.rd_intensity != null ? `${(topInt.rd_intensity * 100).toFixed(2)}% GDP` : undefined },
         ],
         segments: valid.slice(0, 6).map((s, i) => ({
@@ -219,7 +231,7 @@ export const TopMetricPopover: React.FC<TopMetricPopoverProps> = ({
           valText: fmtYi(s.rd_yi, locale),
           color: '#4A86D6',
         })),
-        note: L('R&D 经费与投入强度取《2020 年全国科技经费投入统计公报》附表 2；高等教育人数取国家统计局七普年鉴表 1-6。', 'R&D spend & intensity from 2020 National R&D Communique; college+ population from NBS 2020 Census Table 1-6.'),
+        note: L('R&D 经费与投入强度取《2025 年全国科技经费投入统计公报》附表 2；全国大学及以上人口基准取 2025 年 1% 抽样公报，分省学历分级取七普年鉴表 1-6。', 'R&D spend & intensity from 2025 National R&D Communique; national college+ benchmark from 2025 1% Sample Survey, provincial tiers from 2020 Census Table 1-6.'),
       };
     }
 

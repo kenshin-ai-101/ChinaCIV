@@ -331,9 +331,9 @@ export const EconomyView: React.FC<AdvisorViewProps> = ({ meta, states, cities, 
     <div className="space-y-4">
       <KpiTiles
         items={[
-          { label: L('2024 GDP 总盘', '2024 Nominal GDP'), value: fmtYiCny(agg.gdp_yi_cny, locale), sub: `${L('人均', '/c')} ¥${Math.round(agg.gdp_per_cap_cny).toLocaleString()}`, color: 'var(--y-gold)' },
-          { label: L('2023 三产构成', '2023 3-Sector'), value: agg.secondary_yi && agg.tertiary_yi ? `${Math.round((agg.secondary_yi / ((agg.primary_yi ?? 0) + agg.secondary_yi + agg.tertiary_yi)) * 100)}% 二产` : '–', sub: L('大陆 31 省年鉴', 'Mainland 31 yearbook') },
-          { label: L('2020 地方财政', '2020 Local Fiscal'), value: fmtYiCny(agg.fiscal_yi, locale), sub: L('一般公共预算收入', 'General public budget'), color: '#3E9965' },
+          { label: L('2025 GDP 总盘', '2025 Nominal GDP'), value: fmtYiCny(agg.gdp_yi_cny, locale), sub: `${L('人均', '/c')} ¥${Math.round(agg.gdp_per_cap_cny).toLocaleString()}`, color: 'var(--y-gold)' },
+          { label: L('2024 三产构成', '2024 3-Sector'), value: agg.secondary_yi && agg.tertiary_yi ? `${Math.round((agg.secondary_yi / ((agg.primary_yi ?? 0) + agg.secondary_yi + agg.tertiary_yi)) * 100)}% 二产` : '–', sub: L('大陆 31 省年鉴', 'Mainland 31 yearbook') },
+          { label: L('2024 地方财政', '2024 Local Fiscal'), value: fmtYiCny(agg.fiscal_yi, locale), sub: L('一般公共预算收入', 'General public budget'), color: '#3E9965' },
         ]}
       />
 
@@ -359,7 +359,7 @@ export const EconomyView: React.FC<AdvisorViewProps> = ({ meta, states, cities, 
 
       {tab === 'provinces' && (
         <>
-          <SectionTitle title={L('2023 全国三次产业增加值构成（大陆 31 省）', '2023 Three-Sector Composition (Mainland 31)')} />
+          <SectionTitle title={L('2024 全国三次产业增加值构成（大陆 31 省）', '2024 Three-Sector Composition (Mainland 31)')} />
           <ShareBar
             segments={[
               { key: 'p', label: L('一产 · 粮', 'Primary'), value: agg.primary_yi ?? 0, color: '#6E9A3C', valueText: fmtYiCny(agg.primary_yi, locale) },
@@ -367,7 +367,7 @@ export const EconomyView: React.FC<AdvisorViewProps> = ({ meta, states, cities, 
               { key: 't', label: L('三产 · 服', 'Tertiary'), value: agg.tertiary_yi ?? 0, color: '#3A6FB8', valueText: fmtYiCny(agg.tertiary_yi, locale) },
             ]}
           />
-          <SectionTitle title={L('省级 2024 GDP 梯队（按 2023 三产着色）', 'Provincial 2024 GDP Ladder')} />
+          <SectionTitle title={L('省级 2025 GDP 梯队（按 2024 三产着色）', 'Provincial 2025 GDP Ladder')} />
           <StackedBarList
             rows={provRows}
             keys={[
@@ -419,7 +419,7 @@ export const EconomyView: React.FC<AdvisorViewProps> = ({ meta, states, cities, 
 
       {tab === 'fiscal' && (
         <>
-          <SectionTitle title={L('2020 省级人均一般公共预算收入排行', '2020 Provincial Fiscal Revenue per Capita')} />
+          <SectionTitle title={L('2024 省级人均一般公共预算收入排行', '2024 Provincial Fiscal Revenue per Capita')} />
           <LinkedBarList
             rows={fiscalRows}
             ranked
@@ -432,9 +432,9 @@ export const EconomyView: React.FC<AdvisorViewProps> = ({ meta, states, cities, 
 
       <SourcesFooter
         sources={meta.sources}
-        sourceIds={['wiki_prefecture_gdp', 'nbs_provincial_2020']}
+        sourceIds={['wiki_prefecture_gdp', 'nbs_provincial_2025']}
         notes={[
-          L('省级 2024 GDP 为官方公报现价；三产增加值取《中国统计年鉴—2024》表 3-9（2023 核实数）；地市人均 GDP 各省 2021–2023 年份不一，阿克苏因维基抄录错误留空。', 'Provincial 2024 GDP from official communiques; 3-sector breakdown from Yearbook 2024 (2023); city GDP spans 2021–2023 (Aksu excluded).'),
+          L('省级 2025 GDP 为官方公报现价（31 省经 2025 官方 R&D 公报逐省核对，最大差 ≤0.005 个百分点）；三产增加值与地方财政取《中国统计年鉴—2025》（2024 核实数）；地市人均 GDP 各省 2021–2023 年份不一，阿克苏留空。', 'Provincial 2025 GDP verified vs NBS 2025 R&D communique; 3-sector & fiscal from Yearbook 2025 (2024); city GDP spans 2021–2023 (Aksu excluded).'),
         ]}
       />
     </div>
@@ -474,7 +474,7 @@ export const ProsperityView: React.FC<AdvisorViewProps> = ({ meta, states, state
     <div className="space-y-4">
       <KpiTiles
         items={[
-          { label: L('人口加权可支配收入', 'Pop-Weighted Income'), value: agg.income_weighted_cny ? `¥${agg.income_weighted_cny.toLocaleString()}` : '–', sub: L('2020 大陆 31 省', '2020 Mainland 31'), color: '#E3C15C' },
+          { label: L('人口加权可支配收入', 'Pop-Weighted Income'), value: agg.income_weighted_cny ? `¥${agg.income_weighted_cny.toLocaleString()}` : '–', sub: L('2024 大陆 31 省', '2024 Mainland 31'), color: '#E3C15C' },
           { label: L('最高省市', 'Highest'), value: sortedIncome[0] ? `¥${sortedIncome[0].income_cny!.toLocaleString()}` : '–', sub: sortedIncome[0] ? (isEn ? sortedIncome[0].name_en : sortedIncome[0].short_name) : '' },
           { label: L('最低省区', 'Lowest'), value: sortedIncome.at(-1) ? `¥${sortedIncome.at(-1)!.income_cny!.toLocaleString()}` : '–', sub: sortedIncome.at(-1) ? (isEn ? sortedIncome.at(-1)!.name_en : sortedIncome.at(-1)!.short_name) : '' },
         ]}
@@ -506,8 +506,8 @@ export const ProsperityView: React.FC<AdvisorViewProps> = ({ meta, states, state
 
       <BrushScatter
         points={scatterPts}
-        xLabel={xAxis === 'gdp_pc' ? L('2024 人均 GDP', '2024 GDP/cap') : L('七普城镇化率', 'Urbanization')}
-        yLabel={L('2020 人均可支配收入', '2020 Disposable Income')}
+        xLabel={xAxis === 'gdp_pc' ? L('2025 人均 GDP', '2025 GDP/cap') : L('七普城镇化率', 'Urbanization')}
+        yLabel={L('2024 人均可支配收入', '2024 Disposable Income')}
         xFmt={xAxis === 'gdp_pc' ? 'cny' : 'pct'}
         yFmt="cny"
         labelIds={labelSet}
@@ -515,7 +515,7 @@ export const ProsperityView: React.FC<AdvisorViewProps> = ({ meta, states, state
         onClickPoint={(p) => openState(p.id)}
       />
 
-      <SectionTitle title={L('2020 省级全体居民人均可支配收入榜', '2020 Disposable Income by Province')} />
+      <SectionTitle title={L('2024 省级全体居民人均可支配收入榜', '2024 Disposable Income by Province')} />
       <LinkedBarList
         rows={sortedIncome.map((s) => ({
           id: s.fips,
@@ -533,16 +533,16 @@ export const ProsperityView: React.FC<AdvisorViewProps> = ({ meta, states, state
 
       <CalloutNote>
         {L(
-          '说明：当前已接入 2020 年国家统计局分省人均可支配收入与一般公共预算收入；地市住宅均价与房价收入比暂缺公开权威直链种子，按真实性纪律严格留白，不合成估算。',
-          'Note: Verified 2020 NBS provincial disposable income and fiscal revenues are live. City home prices & price-to-income ratios remain unpopulated until an authoritative public seed is archived.',
+          '说明：省级全体居民人均可支配收入与一般公共预算收入已升级至 2024 年官方年鉴核实数（2025 年全国人均可支配收入为 ¥43,377）；地市住宅均价与房价收入比暂缺公开权威直链种子，按真实性纪律严格留白。',
+          'Note: Provincial disposable income & fiscal revenues upgraded to 2024 verified NBS Yearbook figures (2025 national income = ¥43,377). City home prices remain unpopulated until an authoritative public seed is archived.',
         )}
       </CalloutNote>
 
       <SourcesFooter
         sources={meta.sources}
-        sourceIds={['nbs_provincial_2020', 'nbs_census7_structure']}
+        sourceIds={['nbs_provincial_2025', 'nbs_census7_structure']}
         notes={[
-          L('全体居民人均可支配收入取《中国统计年鉴—2021》表 6-18（2020 年，大陆 31 省）。', 'Disposable income from China Statistical Yearbook 2021 Table 6-18 (2020, Mainland 31).'),
+          L('全体居民人均可支配收入取《中国统计年鉴—2025》表 6-18（2024 年，大陆 31 省）。', 'Disposable income from China Statistical Yearbook 2025 Table 6-18 (2024, Mainland 31).'),
         ]}
       />
     </div>

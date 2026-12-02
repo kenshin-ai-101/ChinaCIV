@@ -312,13 +312,13 @@ export const ShowdownPanel: React.FC<ShowdownPanelProps> = ({ cities, states }) 
             <SixAxisRadar axes={stateAxes} nameA={isEn ? stateA.name_en : stateA.short_name} nameB={isEn ? stateB.name_en : stateB.short_name} />
 
             <div className="space-y-2.5 pt-2 border-t border-[var(--border-hairline)]">
-              <CompareRow label={L('2024 地区生产总值', '2024 Nominal GDP')} va={stateA.gdp_yi_cny} vb={stateB.gdp_yi_cny} fmtVal={fmtYiOpt} />
-              <CompareRow label={L('2024 人均 GDP', '2024 GDP per Capita')} va={stateA.gdp_per_cap_cny} vb={stateB.gdp_per_cap_cny} fmtVal={fmtCnyOpt} />
-              <CompareRow label={L('2024 常住总人口', '2024 Population')} va={stateA.pop} vb={stateB.pop} fmtVal={fmtPopOpt} />
+              <CompareRow label={L('2025 地区生产总值', '2025 Nominal GDP')} va={stateA.gdp_yi_cny} vb={stateB.gdp_yi_cny} fmtVal={fmtYiOpt} />
+              <CompareRow label={L('2025 人均 GDP', '2025 GDP per Capita')} va={stateA.gdp_per_cap_cny} vb={stateB.gdp_per_cap_cny} fmtVal={fmtCnyOpt} />
+              <CompareRow label={L('2025 常住总人口', '2025 Population')} va={stateA.pop} vb={stateB.pop} fmtVal={fmtPopOpt} />
               <CompareRow label={L('十年人口增速 (2010–20)', '10-Yr Pop Growth')} va={stateA.pop_growth_pct} vb={stateB.pop_growth_pct} fmtVal={(v) => formatMetric(v, 'pct_signed', locale)} />
-              <CompareRow label={L('人均可支配收入 (2020)', 'Disposable Income (2020)')} va={stateA.income_cny} vb={stateB.income_cny} fmtVal={fmtCnyOpt} />
-              <CompareRow label={L('人均一般公共预算 (2020)', 'Fiscal Rev / Cap (2020)')} va={stateA.fiscal_per_cap} vb={stateB.fiscal_per_cap} fmtVal={fmtCnyOpt} />
-              <CompareRow label={L('R&D 研发强度 (2020)', 'R&D Intensity (2020)')} va={stateA.rd_intensity} vb={stateB.rd_intensity} fmtVal={(v) => (v == null ? L('无观测', 'No data') : `${(v * 100).toFixed(2)}%`)} />
+              <CompareRow label={L('人均可支配收入 (2024)', 'Disposable Income (2024)')} va={stateA.income_cny} vb={stateB.income_cny} fmtVal={fmtCnyOpt} />
+              <CompareRow label={L('人均一般公共预算 (2024)', 'Fiscal Rev / Cap (2024)')} va={stateA.fiscal_per_cap} vb={stateB.fiscal_per_cap} fmtVal={fmtCnyOpt} />
+              <CompareRow label={L('R&D 研发强度 (2025)', 'R&D Intensity (2025)')} va={stateA.rd_intensity} vb={stateB.rd_intensity} fmtVal={(v) => (v == null ? L('无观测', 'No data') : `${(v * 100).toFixed(2)}%`)} />
               <CompareRow label={L('大专及以上学历 (七普)', 'College+ Share (2020)')} va={stateA.college_pct} vb={stateB.college_pct} fmtVal={(v) => formatMetric(v, 'pct', locale)} />
               <CompareRow label={L('城镇化率 (七普)', 'Urbanization (2020)')} va={stateA.urbanization} vb={stateB.urbanization} fmtVal={(v) => formatMetric(v, 'pct', locale)} />
               <CompareRow label={L('65+ 老龄化率 (七普)', 'Age 65+ Share (2020)')} va={stateA.aging_65} vb={stateB.aging_65} fmtVal={(v) => formatMetric(v, 'pct', locale)} />

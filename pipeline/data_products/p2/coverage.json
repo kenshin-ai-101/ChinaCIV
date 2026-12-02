@@ -1,5 +1,5 @@
 {
-  "grid_input_digest": "8603ca99b2ade0e2b4083ecd118a8711c2aee29b34db85e2d43f4809cfa1c9f1",
+  "grid_input_digest": "fbeb51b4f765468b5216165f7db8e9663638e9215c9e1a7650963661ab5b7e09",
   "seed_files": {
     "nbs_census7_structure": {
       "originals/A0101.xls": "0eb1fd5ddff58ca9086f2beed5eb7f3f099cfd4b588fef15dace1e62babb94e1",
@@ -14,12 +14,19 @@
       "originals/census7_bulletin_6_education.html": "d42b21dc3a944ed3ff48fd815aaae76f00cffc36877631a1baac875ec06264d4",
       "province_structure.csv": "f74dc0d86098b0b5ddaf0a13ea7f75edf8e647c3a5c9b16f7672df317f73f68d"
     },
-    "nbs_provincial_2020": {
-      "originals/rd_bulletin_2020.html": "a2da1e71874c757013c429b2ee29f7d8b9a7355b1c5584cae97364255c11daf0",
-      "originals/yearbook2021_C03-09.xls": "9173ce6e71f738135ddfe9fd15254c0e00643999e5d48f5d024dc69ad62b8153",
-      "originals/yearbook2021_C06-18.xls": "f2e2f00085169e5761e1294eec4188620ab06a0e16ce871d96cb3b7d4a0928b0",
-      "originals/yearbook2021_C07-05.xls": "0189f02b609c2aadb0a5df26ea3a31a1324188f96e99f57514344122124000c2",
-      "province_economy_2020.csv": "0ed3571965780a6abc1f1a9c67018b4a8a389168756b92cd923a3504e4dc2722"
+    "nbs_provincial_2025": {
+      "originals/enwiki_economy_of_taiwan_rev1388828167.wiki": "c0d405e67853c1cef8057e00a3aba4b24cd1a7d8a79ed550812ef104835c3a6f",
+      "originals/enwiki_prov_gdp_pc_rev1373819856.wiki": "a121c9049cec72d7cd333ed1807610746b9cf3857e7c66db85cd46c134d79691",
+      "originals/nbs_2025_communique.html": "38686120cd89155f7614f959d12252b386ada9cda282edd1777616afab0bfcc6",
+      "originals/nbs_2025_income_release.html": "e3c70c809c5c5672e30fbd7bbb084423c584397fa30dd8d09de0691644430b4a",
+      "originals/nbs_2025_pop1pct_communique.html": "59e7c17e455832571e1a9c5b955e94164d52b3ae657197b519fe391cfc6f7b49",
+      "originals/nbs_2025_rd_communique.html": "b11e043b6e9aea30317fafb5ff8d4a9422e4da0dbc3a54f0931a7d5cda59b695",
+      "originals/yearbook2025_C02-05_pop2024.jpg": "6afd253cf5acbab9205abb9cbdcd6aae2cff977420a94f9d338f83b7f50bf32c",
+      "originals/yearbook2025_C03-09_gdp2024.jpg": "9576529a881b83beac4718594f3a26d2e1949947a65c7e375b4a5f1c6a69688e",
+      "originals/yearbook2025_C06-18_income2024.jpg": "35f70042ce23cc42bd2c1a773dc24b62ce2ccafb1f9ca044ec038bcb3e9de6be",
+      "originals/yearbook2025_C07-05_fiscal2024.jpg": "8a7dbdbed04daa4de79183dc882d211b932feb7cf108f08b0d02ed86f1ec5961",
+      "province_macro_2025.csv": "6ffd7c65e77bee8827a88103bb7b799fd379af188948c39d79db0caf6c949d91",
+      "yearbook2025_transcribed.csv": "a671351759de25a82e64626ebedf44695a1945a137ac904840baa078ac2413fe"
     },
     "wiki_prefecture_gdp": {
       "originals/enwiki_prefecture_gdp_rev1370039454.wiki": "170efde22da4909d4afca804394121ced33d967778c1779f69c30ae91fb865c6",
@@ -42,7 +49,7 @@
     }
   },
   "parquet_sha256": {
-    "hex_lenses": "6c62172edd97c559bea763d742cbfa9db7763be039ac7480daef3ef16a5c907f"
+    "hex_lenses": "5f9cd8d465d9f16a1a71d777500d0a150a3ba09abe9201ab3d46ac9c78fcc558"
   },
   "lenses": {
     "aging_65": {
@@ -97,37 +104,37 @@
       "hexes": 18256,
       "no_data": 105,
       "zero": 0,
-      "p02": 20335.0,
-      "p05": 21744.0,
-      "p50": 24810.0,
-      "p95": 37202.0,
-      "p98": 43390.0,
-      "min": 20335.0,
-      "max": 72232.0
+      "p02": 26612.0,
+      "p05": 28561.0,
+      "p50": 31358.0,
+      "p95": 47857.0,
+      "p98": 55415.0,
+      "min": 26612.0,
+      "max": 88366.0
     },
     "fiscal_per_cap": {
       "hexes": 18256,
       "no_data": 105,
       "zero": 0,
-      "p02": 3425.193,
-      "p05": 3495.427,
-      "p50": 5714.066,
-      "p95": 8529.198,
-      "p98": 10689.324,
-      "min": 3425.193,
-      "max": 28331.51
+      "p02": 3665.111,
+      "p05": 4279.455,
+      "p50": 7491.622,
+      "p95": 13193.342,
+      "p98": 13193.342,
+      "min": 3665.111,
+      "max": 33766.815
     },
     "rd_intensity": {
       "hexes": 18256,
       "no_data": 105,
       "zero": 0,
-      "p02": 0.002,
-      "p05": 0.002,
-      "p50": 0.009,
-      "p95": 0.024,
-      "p98": 0.031,
-      "min": 0.002,
-      "max": 0.064
+      "p02": 0.003,
+      "p05": 0.003,
+      "p50": 0.01,
+      "p95": 0.029,
+      "p98": 0.038,
+      "min": 0.003,
+      "max": 0.071
     },
     "gdp_per_cap": {
       "hexes": 17755,
@@ -341,202 +348,186 @@
         }
       }
     },
-    "nbs_provincial_2020": {
+    "nbs_provincial_2025": {
       "checks": {
-        "year": 2020,
-        "fiscal_revenue_sum_yi": 100143.18,
-        "fiscal_revenue_local_total_yi": 100143.1638,
-        "rd_sum_yi": 24393.2,
-        "rd_national_yi": 24393.1,
-        "rd_over_yearbook_gdp_minus_bulletin_pp": {
-          "110000": 0.004,
-          "120000": 0.004,
-          "130000": 0.002,
-          "140000": -0.004,
-          "150000": -0.002,
-          "210000": -0.004,
-          "220000": -0.004,
-          "230000": 0.004,
-          "310000": 0.005,
-          "320000": -0.004,
-          "330000": -0.001,
-          "340000": 0.003,
-          "350000": -0.001,
-          "360000": -0.004,
-          "370000": -0.0,
-          "410000": -0.001,
-          "420000": 0.004,
-          "430000": 0.001,
-          "440000": 0.002,
-          "450000": 0.002,
-          "460000": 0.002,
-          "500000": -0.003,
-          "510000": 0.001,
-          "520000": -0.003,
-          "530000": 0.003,
-          "540000": 0.001,
-          "610000": -0.005,
-          "620000": -0.004,
-          "630000": -0.001,
-          "640000": 0.0,
-          "650000": -0.004
+        "gdp_pop_rd_year": 2025,
+        "income_fiscal_sectors_year": 2024,
+        "usd_cny_2025": 7.1429,
+        "gdp_2025_31prov_sum_yi": 1393768.0,
+        "pop_2025_31prov_sum_wan": 140469.7,
+        "rd_2025_sum_yi": 39287.7,
+        "rd_2025_national_yi": 39288.2,
+        "rd_2025_max_intensity_gap_pp": 0.0048,
+        "fiscal_2024_sum_yi": 119272.25,
+        "fiscal_2024_local_total_yi": 119272.24,
+        "income_2024_national_cny": 41314.0,
+        "sample_2025_pop": {
+          "vintage": "2025-11-01",
+          "source": "国家统计局《2025年全国1%人口抽样调查主要数据公报》",
+          "pop_wan": 140545.0,
+          "sex_ratio": 104.21,
+          "age_0_14_pct": 0.1525,
+          "age_65p_pct": 0.1587,
+          "urbanization_pct": 0.6774,
+          "college_wan": 27233.0,
+          "college_pct": 0.1938
         }
       },
       "province_values": {
         "110000": {
-          "income": 69434.0,
-          "fiscal_per_cap": 25048.491317,
-          "rd_intensity": 0.0644
+          "income": 85415.0,
+          "fiscal_per_cap": 29192.304169,
+          "rd_intensity": 0.071
         },
         "120000": {
-          "income": 43854.0,
-          "fiscal_per_cap": 13869.239519,
-          "rd_intensity": 0.0344
+          "income": 53581.0,
+          "fiscal_per_cap": 15646.627566,
+          "rd_intensity": 0.0347
         },
         "130000": {
-          "income": 27136.0,
-          "fiscal_per_cap": 5128.599313,
-          "rd_intensity": 0.0175
+          "income": 34665.0,
+          "fiscal_per_cap": 5842.843589,
+          "rd_intensity": 0.0209
         },
         "140000": {
-          "income": 25214.0,
-          "fiscal_per_cap": 6577.486704,
-          "rd_intensity": 0.012
+          "income": 32441.0,
+          "fiscal_per_cap": 10279.280325,
+          "rd_intensity": 0.0124
         },
         "150000": {
-          "income": 31497.0,
-          "fiscal_per_cap": 8529.197803,
-          "rd_intensity": 0.0093
+          "income": 40077.0,
+          "fiscal_per_cap": 13193.341709,
+          "rd_intensity": 0.0104
         },
         "210000": {
-          "income": 32738.0,
-          "fiscal_per_cap": 6235.412697,
-          "rd_intensity": 0.0219
-        },
-        "220000": {
-          "income": 25751.0,
-          "fiscal_per_cap": 4507.122431,
-          "rd_intensity": 0.013
-        },
-        "230000": {
-          "income": 24902.0,
-          "fiscal_per_cap": 3618.545732,
-          "rd_intensity": 0.0126
-        },
-        "310000": {
-          "income": 72232.0,
-          "fiscal_per_cap": 28331.509582,
-          "rd_intensity": 0.0417
-        },
-        "320000": {
-          "income": 43390.0,
-          "fiscal_per_cap": 10689.323984,
-          "rd_intensity": 0.0293
-        },
-        "330000": {
-          "income": 52397.0,
-          "fiscal_per_cap": 11225.81813,
-          "rd_intensity": 0.0288
-        },
-        "340000": {
-          "income": 28103.0,
-          "fiscal_per_cap": 5269.800234,
-          "rd_intensity": 0.0228
-        },
-        "350000": {
-          "income": 37202.0,
-          "fiscal_per_cap": 7412.213831,
-          "rd_intensity": 0.0192
-        },
-        "360000": {
-          "income": 28017.0,
-          "fiscal_per_cap": 5549.05011,
-          "rd_intensity": 0.0168
-        },
-        "370000": {
-          "income": 32886.0,
-          "fiscal_per_cap": 6461.237632,
+          "income": 39844.0,
+          "fiscal_per_cap": 6996.245487,
           "rd_intensity": 0.023
         },
+        "220000": {
+          "income": 31318.0,
+          "fiscal_per_cap": 5141.950798,
+          "rd_intensity": 0.0174
+        },
+        "230000": {
+          "income": 31269.0,
+          "fiscal_per_cap": 4794.783757,
+          "rd_intensity": 0.0163
+        },
+        "310000": {
+          "income": 88366.0,
+          "fiscal_per_cap": 33766.814516,
+          "rd_intensity": 0.0455
+        },
+        "320000": {
+          "income": 55415.0,
+          "fiscal_per_cap": 11773.586676,
+          "rd_intensity": 0.0348
+        },
+        "330000": {
+          "income": 67013.0,
+          "fiscal_per_cap": 13054.827586,
+          "rd_intensity": 0.0336
+        },
+        "340000": {
+          "income": 36782.0,
+          "fiscal_per_cap": 6600.751266,
+          "rd_intensity": 0.0286
+        },
+        "350000": {
+          "income": 47857.0,
+          "fiscal_per_cap": 8622.203673,
+          "rd_intensity": 0.0226
+        },
+        "360000": {
+          "income": 36007.0,
+          "fiscal_per_cap": 6812.350067,
+          "rd_intensity": 0.0199
+        },
+        "370000": {
+          "income": 42077.0,
+          "fiscal_per_cap": 7650.535714,
+          "rd_intensity": 0.0274
+        },
         "410000": {
-          "income": 24810.0,
-          "fiscal_per_cap": 4195.459393,
-          "rd_intensity": 0.0164
+          "income": 31552.0,
+          "fiscal_per_cap": 4489.187532,
+          "rd_intensity": 0.0203
         },
         "420000": {
-          "income": 27881.0,
-          "fiscal_per_cap": 4348.794461,
-          "rd_intensity": 0.0231
+          "income": 36947.0,
+          "fiscal_per_cap": 6749.880014,
+          "rd_intensity": 0.0261
         },
         "430000": {
-          "income": 29380.0,
-          "fiscal_per_cap": 4528.05502,
-          "rd_intensity": 0.0215
+          "income": 37679.0,
+          "fiscal_per_cap": 5274.919712,
+          "rd_intensity": 0.027
         },
         "440000": {
-          "income": 41029.0,
-          "fiscal_per_cap": 10256.005535,
-          "rd_intensity": 0.0314
+          "income": 51474.0,
+          "fiscal_per_cap": 10589.968701,
+          "rd_intensity": 0.0378
         },
         "450000": {
-          "income": 24562.0,
-          "fiscal_per_cap": 3425.193435,
-          "rd_intensity": 0.0078
+          "income": 31125.0,
+          "fiscal_per_cap": 3665.110712,
+          "rd_intensity": 0.0092
         },
         "460000": {
-          "income": 27904.0,
-          "fiscal_per_cap": 8094.843964,
-          "rd_intensity": 0.0066
+          "income": 34829.0,
+          "fiscal_per_cap": 8497.232824,
+          "rd_intensity": 0.0167
         },
         "500000": {
-          "income": 30824.0,
-          "fiscal_per_cap": 6535.345382,
-          "rd_intensity": 0.0211
+          "income": 39713.0,
+          "fiscal_per_cap": 8136.520376,
+          "rd_intensity": 0.0254
         },
         "510000": {
-          "income": 26522.0,
-          "fiscal_per_cap": 5092.198176,
-          "rd_intensity": 0.0217
+          "income": 34325.0,
+          "fiscal_per_cap": 6737.924438,
+          "rd_intensity": 0.023
         },
         "520000": {
-          "income": 21795.0,
-          "fiscal_per_cap": 4633.559313,
-          "rd_intensity": 0.0091
+          "income": 28561.0,
+          "fiscal_per_cap": 5621.761658,
+          "rd_intensity": 0.0112
         },
         "530000": {
-          "income": 23295.0,
-          "fiscal_per_cap": 4483.631469,
-          "rd_intensity": 0.01
+          "income": 29932.0,
+          "fiscal_per_cap": 4712.524168,
+          "rd_intensity": 0.0114
         },
         "540000": {
-          "income": 21744.0,
-          "fiscal_per_cap": 6057.673858,
-          "rd_intensity": 0.0023
+          "income": 31358.0,
+          "fiscal_per_cap": 7491.621622,
+          "rd_intensity": 0.0027
         },
         "610000": {
-          "income": 26226.0,
-          "fiscal_per_cap": 5710.516474,
-          "rd_intensity": 0.0242
+          "income": 33905.0,
+          "fiscal_per_cap": 8584.062737,
+          "rd_intensity": 0.0262
         },
         "620000": {
-          "income": 20335.0,
-          "fiscal_per_cap": 3495.427287,
-          "rd_intensity": 0.0122
+          "income": 26612.0,
+          "fiscal_per_cap": 4279.454841,
+          "rd_intensity": 0.013
         },
         "630000": {
-          "income": 24037.0,
-          "fiscal_per_cap": 5030.252583,
-          "rd_intensity": 0.0071
+          "income": 30117.0,
+          "fiscal_per_cap": 6247.048904,
+          "rd_intensity": 0.009
         },
         "640000": {
-          "income": 25735.0,
-          "fiscal_per_cap": 5823.408982,
-          "rd_intensity": 0.0152
+          "income": 33355.0,
+          "fiscal_per_cap": 7086.282579,
+          "rd_intensity": 0.0178
         },
         "650000": {
-          "income": 23845.0,
-          "fiscal_per_cap": 5714.065784,
-          "rd_intensity": 0.0045
+          "income": 30899.0,
+          "fiscal_per_cap": 9186.770873,
+          "rd_intensity": 0.0078
         }
       }
     },

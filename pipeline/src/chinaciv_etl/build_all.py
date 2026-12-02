@@ -46,7 +46,7 @@ LENS_SPECS_M1 = [
         "density",
         "neutral",
         "worldpop_china",
-        "每平方公里陆地常住人口数（WorldPop 1km 空间栅格按 34 省 2024 官方人口口径校准）。对数色阶 [1, 2500] 清晰呈现胡焕庸线东西人口大格局。",
+        "每平方公里陆地常住人口数（WorldPop 1km 空间栅格按 34 省 2025 官方人口口径校准）。对数色阶 [1, 2500] 清晰呈现胡焕庸线东西人口大格局。",
         "log",
         (1.0, 2500.0),
         "hex",
@@ -202,7 +202,7 @@ def _build_cities(hex_df: pl.DataFrame, pref_meta: dict[str, dict]) -> tuple[lis
             continue
         # Anchor at highest-population hex (exact downtown core)
         best_h = max(hids, key=lambda h: pop_arr[h])
-        pop_val = round(pseed.pop_2024_wan * 10_000.0)
+        pop_val = round(pseed.pop_2025_wan * 10_000.0)
         cities.append({
             "id": pad,
             "name": pseed.full_zh,
@@ -218,7 +218,7 @@ def _build_cities(hex_df: pl.DataFrame, pref_meta: dict[str, dict]) -> tuple[lis
             "y": round(float(my[best_h]), 1),
             "anchor_hex_id": int(best_h),
             "pop": int(pop_val),
-            "gdp_yi_cny": pseed.gdp_2024_yi_cny,
+            "gdp_yi_cny": pseed.gdp_2025_yi_cny,
             "hex_ids": hids,
         })
 
@@ -404,8 +404,8 @@ def run_build():
         cx = float(np.average(mx[hids], weights=ws))
         cy = float(np.average(my[hids], weights=ws))
         area_km2 = float(np.sum(land_km2_arr[hids]))
-        pop_total = round(pseed.pop_2024_wan * 10_000.0)
-        gdp_yi = pseed.gdp_2024_yi_cny
+        pop_total = round(pseed.pop_2025_wan * 10_000.0)
+        gdp_yi = pseed.gdp_2025_yi_cny
         gdp_pc_cny = round((gdp_yi * 1e8) / max(1, pop_total))
 
         def mean_valid(arr: np.ndarray) -> float:
