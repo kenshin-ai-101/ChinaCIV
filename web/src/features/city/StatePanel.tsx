@@ -125,14 +125,22 @@ export const StatePanel: React.FC<StatePanelProps> = ({ state, cities }) => {
               sub: state.rd_yi != null ? formatGdpCny(state.rd_yi, locale) : undefined,
             },
             {
-              l: L('高铁站 / 中位距离', 'HSR Stations / Median'),
-              v: state.hsr_stations != null ? `${state.hsr_stations} ${L('座', 'stns')}` : L('无观测', 'No data'),
-              sub: state.hsr_km_median != null ? `${L('格网中位', 'Med.')} ${state.hsr_km_median.toFixed(0)} km` : L('OSM 中国分区不含台湾', 'Excl. TW in OSM extract'),
+              l: L('高铁站 / 民航机场', 'HSR / Airports (2025)'),
+              v: state.hsr_stations != null ? `${state.hsr_stations} ${L('站', 'HSR')}${state.airports_count != null ? ` · ${state.airports_count} ${L('机场', 'apts')}` : ''}` : L('无观测', 'No data'),
+              sub: state.airports_pax_2025
+                ? `${L('2025 航空', '2025 Air')} ${(state.airports_pax_2025 / 1e4).toFixed(0)}${L('万人次', '0K')}`
+                : state.hsr_km_median != null
+                  ? `${L('高铁中位', 'Med.')} ${state.hsr_km_median.toFixed(0)} km`
+                  : L('OSM 中国分区不含台湾', 'Excl. TW in OSM extract'),
             },
             {
-              l: L('海拔 / 降水 / PM2.5', 'Elev / Precip / PM2.5'),
-              v: `${Math.round(state.elev_mean_m).toLocaleString()} m`,
-              sub: `${state.precip_mm != null ? `${Math.round(state.precip_mm)}mm` : '–'} · PM2.5 ${state.pm25 != null ? state.pm25.toFixed(0) : '–'}`,
+              l: state.ports_cargo_2025_wt ? L('2025 主要港口吞吐', '2025 Major Ports') : L('海拔 / 降水 / PM2.5', 'Elev / Precip / PM2.5'),
+              v: state.ports_cargo_2025_wt
+                ? `${(state.ports_cargo_2025_wt / 10000).toFixed(2)} ${L('亿吨', '×10⁸t')}`
+                : `${Math.round(state.elev_mean_m).toLocaleString()} m`,
+              sub: state.ports_cargo_2025_wt
+                ? `${state.ports_count ?? 0}${L('港', 'p')} · ${state.ports_teu_2025_w ? `${state.ports_teu_2025_w.toLocaleString()}${L('万TEU', '0K TEU')}` : `${Math.round(state.elev_mean_m)}m`}`
+                : `${state.precip_mm != null ? `${Math.round(state.precip_mm)}mm` : '–'} · PM2.5 ${state.pm25 != null ? state.pm25.toFixed(0) : '–'}`,
             },
           ].map((x) => (
             <div key={x.l} className="p-2.5 rounded-xl bg-[var(--surface-paper-subtle)]/70 border border-[var(--border-hairline)]">

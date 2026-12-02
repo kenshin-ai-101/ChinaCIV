@@ -148,6 +148,13 @@ export interface Census2025Sample {
   college_pct: number;
 }
 
+export interface NationP4Summary {
+  airports_2025: { count: number; pax_total: number; cargo_total_t: number; over_10m: number };
+  ports_2025: { count: number; national_cargo_wt: number; national_teu_w: number; coastal_cargo_wt: number; inland_cargo_wt: number };
+  corridors_count: number;
+  hsr_polylines: number;
+}
+
 export interface NationSummary {
   mainland_31: ScopeAggregate;
   all_34: ScopeAggregate;
@@ -161,6 +168,7 @@ export interface NationSummary {
   hsr_stations_total?: number;
   mines_total?: number;
   census_2025_sample?: Census2025Sample;
+  p4?: NationP4Summary;
 }
 
 export interface WorldMeta {
@@ -313,6 +321,12 @@ export interface StateRecord {
   mines_by_group?: Record<string, number>;
   mines_count?: number;
   hsr_stations?: number | null;
+  airports_count?: number | null;
+  airports_pax_2025?: number | null;
+  airports_cargo_2025_t?: number | null;
+  ports_count?: number | null;
+  ports_cargo_2025_wt?: number | null;
+  ports_teu_2025_w?: number | null;
   precip_mm?: number | null;
   temp_c?: number | null;
   pm25?: number | null;
@@ -370,6 +384,12 @@ export interface MapLayersData {
   scs_nine_dash?: [number, number][][];
   scs_islands?: [number, number][];
   power_plants?: PowerPlantLayer;
+  hsr_lines?: [number, number][][];
+  airports?: AirportsLayer;
+  ports?: PortsLayer;
+  mines?: MinesLayer;
+  corridors?: CorridorsLayer;
+  prov_resources?: ProvResourceBadge[];
 }
 
 // WRI 电厂点位：pts 每项为 [地图 x km, 地图 y km, 装机 MW, fuels 下标]
@@ -380,6 +400,76 @@ export interface PowerPlantLayer {
   note_en: string;
 }
 
+// CAAC 2025 机场点位：[x, y, pax, cargo_t, mov, rank, name_zh, iata, prov_adcode, intl_pax, pax_yoy]
+export type AirportPointTuple = [number, number, number, number, number, number, string, string, string, number | null, number | null];
+export interface AirportsLayer {
+  vintage: string;
+  total_pax: number;
+  total_cargo_t: number;
+  over_10m: number;
+  note_zh: string;
+  note_en: string;
+  pts: AirportPointTuple[];
+}
+
+// MOT 2025 港口点位：[x, y, cargo_wt, foreign_wt, teu_w, kind_idx(0=coastal,1=inland), name_zh, name_en, prov_adcode, cargo_yoy, teu_yoy]
+export type PortPointTuple = [number, number, number, number | null, number | null, number, string, string, string, number | null, number | null];
+export interface PortsLayer {
+  vintage: string;
+  national_cargo_wt: number;
+  national_teu_w: number;
+  coastal_cargo_wt: number;
+  inland_cargo_wt: number;
+  note_zh: string;
+  note_en: string;
+  pts: PortPointTuple[];
+}
+
+// USGS MRDS 矿产点位：[x, y, group_idx, site_name, primary_commodity, prov_adcode]
+export type MinePointTuple = [number, number, number, string, string, string];
+export interface MinesLayer {
+  count: number;
+  groups: { code: string; zh: string; en: string; sym: string; color: string }[];
+  note_zh: string;
+  note_en: string;
+  pts: MinePointTuple[];
+}
+
+export type CorridorMode = 'hsr' | 'air' | 'maritime' | 'energy';
+export interface CorridorItem {
+  id: string;
+  mode: CorridorMode;
+  name_zh: string;
+  name_en: string;
+  from_zh: string;
+  from_en: string;
+  to_zh: string;
+  to_en: string;
+  length_km: number;
+  metric_zh: string;
+  metric_en: string;
+  spec_zh: string;
+  spec_en: string;
+  weight: number;
+  p0: [number, number];
+  cp: [number, number];
+  p1: [number, number];
+}
+export interface CorridorsLayer {
+  count: number;
+  modes: { id: CorridorMode; zh: string; en: string; color: string }[];
+  items: CorridorItem[];
+}
+
+export interface ProvResourceBadge {
+  fips: string;
+  abbr: string;
+  x: number;
+  y: number;
+  total: number;
+  items: { code: string; zh: string; en: string; sym: string; color: string; count: number }[];
+}
+
 export interface LayerToggles {
   borders: boolean;
   banners: boolean;
@@ -388,4 +478,10 @@ export interface LayerToggles {
   scsInset: boolean;
   terrainArt: boolean;
   powerPlants: boolean;
+  hsrLines: boolean;
+  airports: boolean;
+  ports: boolean;
+  mines: boolean;
+  corridors: boolean;
+  resourceBadges: boolean;
 }

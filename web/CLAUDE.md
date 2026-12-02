@@ -14,7 +14,7 @@ src/components/LensDock.tsx: 右下角视角坞（每组一个按钮）、40 柱
 src/components/MapTooltip.tsx: 城市与六边形悬停框，显示当前视角值、口径徽章与逐省年份
 src/components/TopBar.tsx、TopMetricPopover.tsx: 顶栏总量胶囊与全国产出下钻弹窗、模式入口、模糊搜索、双主题/双语切换
 src/components/DetailDrawer.tsx、Minimap.tsx、AlmanacModal.tsx: 城市详情抽屉、小地图、数据源百科与快捷键指南
-src/engine/: WebGL2 六边形渲染（webgl/HexRenderer）、叠加层（overlay/OverlayRenderer）、地形精灵（sprites/terrainArt）、相机、拓扑、拾取
+src/engine/: WebGL2 六边形渲染（webgl/HexRenderer）、叠加层（overlay/OverlayRenderer + overlay/p4Layers 渲染高铁网/机场/港口/矿产/48 大动脉/省资源徽章）、地形精灵（sprites/terrainArt）、相机、拓扑、拾取（picking 支持城市/机场/港口/大动脉/矿点/六角格）
 src/store/useAppStore.ts: Zustand 全局状态（视角、切片、图层、主题、语言、选区、顾问、探索器、PK 与双向刷选）
 src/i18n/index.ts: 中英文案与 useL()
 public/data/: pipeline build_all 生成的六份 JSON（只读产物，勿手改）

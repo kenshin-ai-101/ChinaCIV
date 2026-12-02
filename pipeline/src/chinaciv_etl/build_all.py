@@ -447,10 +447,17 @@ def run_build():
             "top_cities": top_c,
         })
 
-    # 4.5 Enrich states, cities, counties & nation macro summary with verified M2/P1/P2 metrics (P3)
+    # 4.5 Enrich states, cities, counties & nation macro summary with verified M2/P1/P2/P4 metrics (P3+P4)
     p3_shared = enrich_states(states_out, hex_df, lens_arrays, PIPELINE_ROOT, grid_meta["input_digest"])
     enrich_cities(cities, hex_df, lens_arrays, PIPELINE_ROOT, p3_shared)
     counties_payload = build_counties_payload(hex_df, lens_arrays, PIPELINE_ROOT, grid_meta["input_digest"])
+    from .build_p4 import published_p4
+    p4_pub = published_p4(PIPELINE_ROOT / "data_products/p4", grid_meta["input_digest"], grid_meta["insets"], states_out)
+    p4_nation = None
+    if p4_pub is not None:
+        p4_layers, p4_sources, p4_nation = p4_pub
+        art_layers.update(p4_layers)
+        phase_sources.extend(p4_sources)
 
     # 5. Compute national summaries for BOTH statistical scopes (Mainland 31 vs All 34 incl. HK/MO/TW)
     def agg_scope(items: list[dict]) -> dict:
@@ -478,6 +485,8 @@ def run_build():
         "compliance_note_en": "This local study edition uses DataV.GeoAtlas areas_v3 boundaries and maritime dashes. The source lists May 2021 data for study and exchange, © 2026 AutoNavi, source map approval GS(2025)5996. Public distribution rights and approval for this reprojected hex map remain unverified.",
     }
     enrich_nation_summary(nation_summary, states_out, counties_payload, p3_shared)
+    if p4_nation is not None:
+        nation_summary["p4"] = p4_nation
 
     # 6. Export compact frontend JSON bundles
     # world_hex.json (compact columnar arrays matching HexRenderer & hexTopology!)

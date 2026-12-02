@@ -44,7 +44,12 @@ data_products/p2/: hex_lenses（省级、地市级视角铺格）与 coverage.js
 data_products/p1/: hex_lenses（六个格网视角）、power_plants、power_provinces、mines、mine_provinces 与 coverage.json（格网摘要、分布、覆盖率核对）
 data_products/m2/: 交叉表、全国格网人口与增速（hex_population）、县级增速表（county_growth）、coverage.json（逐省汇总与全部缺失县原因）
 config/sources.yaml: 数据源登记
-tests/: test_m1_bundle（格网与前端包）、test_m2_counties（人口分配守恒、七普种子重建、逐省官方控制）、test_m2_growth（增速回算、六普种子重建、口径开关）、test_p1_lenses（P1 种子重建、逐视角回算与暴力核对、地理常识、归省、前端数组）、test_p2_lenses（P2 原件与种子重建、对官方合计核对、省值铺格、前端数组与口径元数据）
+src/chinaciv_etl/seed_p4.py: P4 来源登记表 SEEDERS（caac_airports、mot_ports、national_corridors）与种子生成器入口，复用 seed_p1.cli
+src/chinaciv_etl/build_p4.py: P4 构建与发布入口（build() 生成 data_products/p4/{airports,ports,corridors}.parquet 与 hsr_lines.json；published_p4() 供 build_all 写入 layers.json、meta.json 与 states.json）
+src/chinaciv_etl/p4/: P4 交通与基建来源包（caac_airports 2025 268 机场、mot_ports 2025 64 港口几何列解析、national_corridors 48 条多模国家大动脉、infra_layers 简化 OSM 高铁网/MRDS 矿产点位/32 省资源徽章）
+data_seed/p4/: P4 三个来源目录（caac_airports、mot_ports、national_corridors），归档 CAAC 2025 Excel、MOT 2025 PDF、OurAirports 中国子集与 manifest.json
+data_products/p4/: airports/ports/corridors.parquet、hsr_lines.json 与 coverage.json
+tests/: test_m1_bundle（格网与前端包）、test_m2_counties（人口分配守恒、七普种子重建、逐省官方控制）、test_m2_growth（增速回算、六普种子重建、口径开关）、test_p1_lenses（P1 种子重建、逐视角回算与暴力核对、地理常识、归省、前端数组）、test_p2_lenses（P2 原件与种子重建、对官方合计核对、省值铺格、前端数组与口径元数据）、test_p3_exports（P3 省市县与全国汇总）、test_p4_infrastructure（P4 机场/港口/大动脉/高铁网/矿产与资源徽章）
 
 法则: 成员完整·一行一文件·父级链接·技术词前置
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

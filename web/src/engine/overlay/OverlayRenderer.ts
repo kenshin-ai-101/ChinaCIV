@@ -27,9 +27,10 @@ import {
 } from '../../features/lenses/lensConfig';
 import type { MapCamera } from '../camera';
 import { getWorldTopology } from '../hexTopology';
-import type { BannerHitBox } from '../picking';
+import type { BannerHitBox, OverlayHits } from '../picking';
 import { HEX_DRAW_SCALE } from '../webgl/HexRenderer';
 import { drawCityTilesOverlay, drawPainterlyTerrain } from '../sprites/terrainArt';
+import { drawP4BaseLines, drawP4PointsAndCorridors } from './p4Layers';
 
 export interface OverlayRenderContext {
   camera: MapCamera;
@@ -45,11 +46,10 @@ export interface OverlayRenderContext {
   selectedCity: CityRecord | null;
   selectedState: StateRecord | null;
   hoveredHexId: number;
+  hoveredCorridorId: string | null;
 }
 
-export interface OverlayHitResult {
-  banners: BannerHitBox[];
-}
+export type OverlayHitResult = OverlayHits;
 
 const TAU = Math.PI * 2;
 const SERIF_FONT = '"Noto Serif SC", "Songti SC", "STSong", "Fraunces", Georgia, serif';
@@ -474,6 +474,7 @@ export function renderMapOverlay(ctx: CanvasRenderingContext2D, rc: OverlayRende
     selectedCity,
     selectedState,
     hoveredHexId,
+    hoveredCorridorId,
   } = rc;
   const { width: w, height: h, scale } = camera;
   const isInkGold = theme === 'ink_gold';
@@ -483,6 +484,7 @@ export function renderMapOverlay(ctx: CanvasRenderingContext2D, rc: OverlayRende
 
   ctx.clearRect(0, 0, w, h);
   const banners: BannerHitBox[] = [];
+  const hits: OverlayHits = { banners, airports: [], ports: [], corridors: [], mines: [] };
 
   const drawPolylineList = (lines: [number, number][][], stroke: string, lw: number, dash?: number[]) => {
     ctx.save();
@@ -541,6 +543,9 @@ export function renderMapOverlay(ctx: CanvasRenderingContext2D, rc: OverlayRende
         drawPolylineList([layers.grand_canal], isInkGold ? '#56c7be' : '#2f8a88', rivW * 0.92, [5, 3]);
       }
     }
+
+    // Z-52: P4 OSM High-Speed Rail Line Skeleton
+    drawP4BaseLines({ ctx, camera, theme, locale, layers, toggles, hoveredCorridorId, hits });
 
     // Z-50: 12 Traditional Chinese Mineral Color Inner Province Border Ribbons + Crisp Boundaries
     if (toggles.borders) {
@@ -664,6 +669,9 @@ export function renderMapOverlay(ctx: CanvasRenderingContext2D, rc: OverlayRende
     if (toggles.terrainArt) {
       drawCityTilesOverlay(ctx, camera, world, topo, dpr);
     }
+
+    // Z-62..Z-88: P4 MRDS Mines, MOT 2025 Ports, CAAC 2025 Airports, 48 Hoverable Multimodal Corridors & Provincial Resource Badges
+    drawP4PointsAndCorridors({ ctx, camera, theme, locale, layers, toggles, hoveredCorridorId, hits });
 
     // Z-90: Antique Noto Serif SC Province Names (wide letter spacing + subtle PCA tilt)
     if (toggles.borders && Rpx <= 24) {
@@ -904,5 +912,5 @@ export function renderMapOverlay(ctx: CanvasRenderingContext2D, rc: OverlayRende
     }
   }
 
-  return { banners };
+  return hits;
 }

@@ -1,0 +1,74 @@
+{
+  "title": "2025 年全国民用运输机场生产统计公报与吞吐量排名（含 OurAirports 坐标）",
+  "publisher": "中国民用航空局（CAAC） / OurAirports（Public Domain 坐标）",
+  "homepage": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/t20260226_230119.html",
+  "license": "政府公开统计资料 / Public Domain（OurAirports）",
+  "vintage": "2025 年",
+  "authority": "官方（CAAC 2025 公报 Excel 原件；坐标取 Public Domain OurAirports 中国子集）",
+  "notes": "2025 年内地 268 座在航运输机场（含 2025 年颁证合计 270 座）旅客、货邮、起降架次全量表，合计旅客 1,529,045,687 人次、货邮 21,864,226.64 吨、起降 12,447,526 架次，逐行与官方合计核平；三沙永兴机场采用项目既有南海永兴岛民用锚点坐标。",
+  "overrides": {
+    "烟台/蓬莱": "YNT",
+    "乌兰察布/集宁": "UCB",
+    "呼和浩特/白塔": "HET",
+    "呼伦贝尔/海拉尔": "HLD",
+    "鄂尔多斯/伊金霍洛": "DSN",
+    "和田/昆冈": "HTN",
+    "锡林浩特": "XIL",
+    "阿勒泰/雪都": "AAT",
+    "乌兰浩特/义勒力特": "HLH",
+    "林芝/米林": "LZY",
+    "克拉玛依/古海": "KRY",
+    "阿拉尔/塔里木": "ACF",
+    "格尔木": "GOQ",
+    "伊春/林都": "LDS",
+    "阿里/昆莎": "NGQ",
+    "日喀则/和平": "RKZ",
+    "阿拉善左旗/巴彦浩特": "AXF",
+    "果洛/玛沁": "GMQ",
+    "甘孜/格萨尔": "GZG",
+    "布尔津/喀纳斯": "KJI",
+    "重庆/仙女山": "CQW",
+    "日喀则/定日": "DDR",
+    "长海/大长山岛": "CNI"
+  },
+  "originals": {
+    "caac_2025_communique_html": {
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/t20260226_230119.html",
+      "file": "originals/caac_2025_communique.html",
+      "bytes": 47088,
+      "sha256": "3dc6776c7a66219ee6bc321089fdcb32704d6517bf06b1599fa0d856682d2d74",
+      "retrieved_utc": "2026-12-02T02:02:32Z"
+    },
+    "caac_2025_airport_ranking_xlsx": {
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "file": "originals/caac_2025_airport_ranking.xlsx",
+      "bytes": 42924,
+      "sha256": "0f74dc7bbac864ddc64c6e940f5c4b0710a3d1ad61e77eb0dc0085ba61908794",
+      "retrieved_utc": "2026-12-02T02:02:32Z"
+    },
+    "caac_2025_hub_routes_xlsx": {
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830545167.xlsx",
+      "file": "originals/caac_2025_hub_routes.xlsx",
+      "bytes": 15992,
+      "sha256": "536f44a002dcc1d32bae398001c9ee6ea658db3600623eb354440735886ed530",
+      "retrieved_utc": "2026-12-02T02:02:32Z"
+    },
+    "ourairports_china": {
+      "url": "https://cdn.jsdelivr.net/gh/davidmegginson/ourairports-data@main/airports.csv",
+      "file": "originals/ourairports_china.csv",
+      "bytes": 71842,
+      "sha256": "7bcdfa2c179f0b40ac2cfd0a4684df8ac126589b72e2a0829b5a5a25baa26932",
+      "retrieved_utc": "2026-12-02T02:02:32Z",
+      "upstream_full_sha256": "e58eba02c17ac4ef55c3c6b9b492e88b031015058325f8b419b0b183a2417e5a",
+      "upstream_full_bytes": 12766559
+    }
+  },
+  "seed_files": {
+    "airports_2025.csv": "a9c2e552f58ca93e141d9b85ab362d829f5c377a37ca26d76e37784d0b17f93f",
+    "hub_routes_2025.csv": "9fda8a0ac451403acd0792733331cf2d06258413defdc0a7ae340373e83dfa9f",
+    "originals/caac_2025_airport_ranking.xlsx": "0f74dc7bbac864ddc64c6e940f5c4b0710a3d1ad61e77eb0dc0085ba61908794",
+    "originals/caac_2025_communique.html": "3dc6776c7a66219ee6bc321089fdcb32704d6517bf06b1599fa0d856682d2d74",
+    "originals/caac_2025_hub_routes.xlsx": "536f44a002dcc1d32bae398001c9ee6ea658db3600623eb354440735886ed530",
+    "originals/ourairports_china.csv": "7bcdfa2c179f0b40ac2cfd0a4684df8ac126589b72e2a0829b5a5a25baa26932"
+  }
+}

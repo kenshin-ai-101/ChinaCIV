@@ -1,0 +1,30 @@
+{
+  "title": "2025 年全国主要港口货物、外贸与集装箱吞吐量（沿海 24 港 + 内河 40 港）",
+  "publisher": "中华人民共和国交通运输部综合规划司",
+  "homepage": "https://xxgk.mot.gov.cn/jigou/zhghs/202601/t20260130_4199411.html",
+  "license": "政府公开统计资料",
+  "vintage": "2025 年",
+  "authority": "官方（交通运输部 2026-01-30 公开 PDF 原件逐列几何坐标解析）",
+  "notes": "2025 年全国港口货物吞吐量 183.38 亿吨（沿海 116.34 亿吨 + 内河 67.04 亿吨）、集装箱吞吐量 35,447 万 TEU；收录《全国港口与航道布局规划》全部 64 个主要港口（沿海 24 港、内河 40 港）。",
+  "originals": {
+    "mot_2025_ports_html": {
+      "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202601/t20260130_4199411.html",
+      "file": "originals/mot_2025_ports.html",
+      "bytes": 23394,
+      "sha256": "1a93ac49d387b46b1f7ce859c901441a8599eae38a7bf888ff06000041f4e419",
+      "retrieved_utc": "2026-12-02T02:02:32Z"
+    },
+    "mot_2025_ports_pdf": {
+      "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202601/P020260130498887936897.pdf",
+      "file": "originals/mot_2025_ports.pdf",
+      "bytes": 165122,
+      "sha256": "45a0951379fb1988f307dda7dee9c19531383affeb52a7711e8eb3a07313de3a",
+      "retrieved_utc": "2026-12-02T02:02:32Z"
+    }
+  },
+  "seed_files": {
+    "originals/mot_2025_ports.html": "1a93ac49d387b46b1f7ce859c901441a8599eae38a7bf888ff06000041f4e419",
+    "originals/mot_2025_ports.pdf": "45a0951379fb1988f307dda7dee9c19531383affeb52a7711e8eb3a07313de3a",
+    "ports_2025.csv": "2f30167dbc09e4cb288bf3902813edc292c0fbd4f068824c1155adef45f774f8"
+  }
+}

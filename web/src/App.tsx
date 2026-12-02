@@ -12,7 +12,7 @@ import {
   computeHexBounds,
   HexSpatialIndex,
   hitTestScreen,
-  type BannerHitBox,
+  type OverlayHits,
   type PickedItem,
 } from './engine/picking';
 import { useAppStore } from './store/useAppStore';
@@ -43,6 +43,7 @@ export default function App() {
     showdownA,
     showdownB,
     hoveredHexId,
+    hoveredCorridorId,
     brushedHexIds,
     advisorDimTerrain,
     almanacOpen,
@@ -58,6 +59,7 @@ export default function App() {
     openShowdown,
     closeSidePanel,
     setHoveredHex,
+    setHoveredCorridor,
     setAlmanacOpen,
     setHelpOpen,
     setActiveTopMetric,
@@ -84,7 +86,7 @@ export default function App() {
   const cameraRef = useRef(new MapCamera());
   const rendererRef = useRef<HexRenderer | null>(null);
   const hexIndexRef = useRef<HexSpatialIndex | null>(null);
-  const hitStateRef = useRef<{ banners: BannerHitBox[] }>({ banners: [] });
+  const hitStateRef = useRef<OverlayHits>({ banners: [], airports: [], ports: [], corridors: [], mines: [] });
 
   const dragRef = useRef<{ active: boolean; sx: number; sy: number; moved: boolean }>({
     active: false,
@@ -281,7 +283,7 @@ export default function App() {
 
   useEffect(() => {
     requestDraw();
-  }, [layersData, toggles, theme, locale, activeLens, advisorDimTerrain, requestDraw]);
+  }, [layersData, toggles, theme, locale, activeLens, advisorDimTerrain, hoveredCorridorId, requestDraw]);
 
   // Triple-canvas RAF loop
   useEffect(() => {
@@ -334,6 +336,7 @@ export default function App() {
             selectedCity,
             selectedState,
             hoveredHexId,
+            hoveredCorridorId,
           });
         }
       }
@@ -344,7 +347,7 @@ export default function App() {
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [meta, world, cities, states, layersData, toggles, theme, locale, activeLens, selectedCity, selectedState, hoveredHexId, advisorDimTerrain]);
+  }, [meta, world, cities, states, layersData, toggles, theme, locale, activeLens, selectedCity, selectedState, hoveredHexId, hoveredCorridorId, advisorDimTerrain]);
 
   // Keyboard pan, zoom, theme (T), lens cycle (L), Advisors (A), Explorer (E), Showdown (V), help (?), Esc
   useEffect(() => {
@@ -496,10 +499,12 @@ export default function App() {
     }
 
     const [wx, wy] = cameraRef.current.screenToWorld(sx, sy);
-    const picked = hitTestScreen(sx, sy, wx, wy, hitStateRef.current.banners, hexIndexRef.current);
+    const picked = hitTestScreen(sx, sy, wx, wy, hitStateRef.current, hexIndexRef.current);
     setHoverInfo({ x: e.clientX, y: e.clientY, picked });
     const nextHex = picked?.kind === 'hex' ? picked.hexId : -1;
     if (nextHex !== useAppStore.getState().hoveredHexId) setHoveredHex(nextHex);
+    const nextCorr = picked?.kind === 'corridor' ? picked.corridor.id : null;
+    if (nextCorr !== useAppStore.getState().hoveredCorridorId) setHoveredCorridor(nextCorr);
   };
 
   const onPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -532,7 +537,7 @@ export default function App() {
     lastTapRef.current = { t: now, x: sx, y: sy };
 
     const [wx, wy] = cameraRef.current.screenToWorld(sx, sy);
-    const picked = hitTestScreen(sx, sy, wx, wy, hitStateRef.current.banners, hexIndexRef.current);
+    const picked = hitTestScreen(sx, sy, wx, wy, hitStateRef.current, hexIndexRef.current);
     if (!picked) return;
 
     if (pendingTapRef.current !== null) window.clearTimeout(pendingTapRef.current);
@@ -540,6 +545,12 @@ export default function App() {
       pendingTapRef.current = null;
       if (picked.kind === 'city') {
         openCity(picked.city.id);
+      } else if (picked.kind === 'airport' && picked.pt[8]) {
+        openState(picked.pt[8]);
+      } else if (picked.kind === 'port' && picked.pt[8]) {
+        openState(picked.pt[8]);
+      } else if (picked.kind === 'mine' && picked.pt[5]) {
+        openState(picked.pt[5]);
       } else if (picked.kind === 'hex') {
         const hid = picked.hexId;
         const cid = world.cbsa[hid];
@@ -599,6 +610,7 @@ export default function App() {
         onPointerLeave={() => {
           setHoverInfo((h) => (h.picked ? { ...h, picked: null } : h));
           setHoveredHex(-1);
+          setHoveredCorridor(null);
         }}
         onWheel={onWheel}
         className="fixed inset-0 w-full h-full touch-none cursor-grab active:cursor-grabbing"
@@ -621,7 +633,7 @@ export default function App() {
         />
       )}
 
-      <LensDock lenses={meta.lenses} world={world} powerPlants={layersData?.power_plants ?? null} />
+      <LensDock lenses={meta.lenses} world={world} layersData={layersData} />
 
       {/* Left Panels: 9 Advisors & 2,847-County Full Explorer */}
       {mode === 'advisor' && (

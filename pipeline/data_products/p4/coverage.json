@@ -1,0 +1,81 @@
+{
+  "grid_input_digest": "fbeb51b4f765468b5216165f7db8e9663638e9215c9e1a7650963661ab5b7e09",
+  "seed_files": {
+    "caac_airports": {
+      "airports_2025.csv": "a9c2e552f58ca93e141d9b85ab362d829f5c377a37ca26d76e37784d0b17f93f",
+      "hub_routes_2025.csv": "9fda8a0ac451403acd0792733331cf2d06258413defdc0a7ae340373e83dfa9f",
+      "originals/caac_2025_airport_ranking.xlsx": "0f74dc7bbac864ddc64c6e940f5c4b0710a3d1ad61e77eb0dc0085ba61908794",
+      "originals/caac_2025_communique.html": "3dc6776c7a66219ee6bc321089fdcb32704d6517bf06b1599fa0d856682d2d74",
+      "originals/caac_2025_hub_routes.xlsx": "536f44a002dcc1d32bae398001c9ee6ea658db3600623eb354440735886ed530",
+      "originals/ourairports_china.csv": "7bcdfa2c179f0b40ac2cfd0a4684df8ac126589b72e2a0829b5a5a25baa26932"
+    },
+    "mot_ports": {
+      "originals/mot_2025_ports.html": "1a93ac49d387b46b1f7ce859c901441a8599eae38a7bf888ff06000041f4e419",
+      "originals/mot_2025_ports.pdf": "45a0951379fb1988f307dda7dee9c19531383affeb52a7711e8eb3a07313de3a",
+      "ports_2025.csv": "2f30167dbc09e4cb288bf3902813edc292c0fbd4f068824c1155adef45f774f8"
+    },
+    "national_corridors": {
+      "corridors_2025.csv": "cd7ee447490fbe7be4f305d0995f3aaccb9849bb7b8c7dbba717036090ad9457"
+    }
+  },
+  "parquet_sha256": {
+    "airports": "e90dc8d6e9f8874e32b824b1abf13710e2823c3561bc42321dc929318b669565",
+    "ports": "7157497de943f01493cb748db4a3696fe631de83b668a0759b6fd16ef980bf00",
+    "corridors": "66da6f82f0c8b9c3abf7e56074558e1787c799c18bdbbe513783ef6529715892"
+  },
+  "hsr_lines_sha256": "f5a00b9b7e589f8da81c9c2ee32dbfa46efe24d8e3d9a8153e7011cf49aa8b0b",
+  "sources": {
+    "caac_airports": {
+      "airports": 268,
+      "pax_2025_total": 1529045687,
+      "cargo_2025_total_t": 21864226.4,
+      "movements_2025_total": 12447526,
+      "over_10m_count": 41,
+      "unassigned_province": 0
+    },
+    "mot_ports": {
+      "ports": 64,
+      "coastal_ports": 24,
+      "inland_ports": 40,
+      "billion_ton_ports": 39,
+      "major_ports_cargo_wt": 1413608,
+      "major_ports_teu_w": 32904,
+      "official_totals": {
+        "national": {
+          "cargo_wt": 1833806,
+          "cargo_yoy": 4.2,
+          "foreign_wt": 565256,
+          "teu_w": 35447,
+          "teu_yoy": 6.8
+        },
+        "coastal": {
+          "cargo_wt": 1163392,
+          "cargo_yoy": 3.7,
+          "foreign_wt": 506551,
+          "teu_w": 31198,
+          "teu_yoy": 7.0
+        },
+        "inland": {
+          "cargo_wt": 670414,
+          "cargo_yoy": 5.1,
+          "foreign_wt": 58705,
+          "teu_w": 4248,
+          "teu_yoy": 5.2
+        }
+      }
+    },
+    "national_corridors": {
+      "corridors": 48,
+      "by_mode": {
+        "air": 12,
+        "energy": 12,
+        "hsr": 14,
+        "maritime": 10
+      }
+    },
+    "hsr_lines": {
+      "polylines": 855,
+      "vertices": 2611
+    }
+  }
+}

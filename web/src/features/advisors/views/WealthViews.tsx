@@ -233,9 +233,30 @@ export const EnergyView: React.FC<AdvisorViewProps> = ({ meta, states, stateHexM
         </>
       ) : (
         <>
+          <div className="flex flex-wrap gap-1.5">
+            {([
+              ['mines', L('地图：1,092 矿产点位', 'Map: 1,092 Mines')],
+              ['resourceBadges', L('地图：省级矿产资源徽章', 'Map: Prov. Resource Badges')],
+            ] as const).map(([key, lbl]) => {
+              const on = toggles[key];
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setLayer(key, !on)}
+                  className={`px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border cursor-pointer transition ${
+                    on ? 'border-[var(--brass)] bg-[var(--brass-soft)]' : 'border-[var(--border-hairline)] opacity-80 hover:opacity-100'
+                  }`}
+                  style={on ? { color: 'var(--brass-bright)' } : undefined}
+                >
+                  {on ? '✓ ' : '+ '}{lbl}
+                </button>
+              );
+            })}
+          </div>
           <SectionTitle title={L('USGS MRDS 12 大矿产资源组', 'USGS MRDS 12 Mineral Groups')} />
           <LinkedBarList rows={mineGroupTotals} compact />
-          <SectionTitle title={L('矿产记录最多省份（P4 省资源徽章底座）', 'Top Provinces by MRDS Records')} />
+          <SectionTitle title={L('矿产记录最多省份（省级资源徽章底座）', 'Top Provinces by MRDS Records')} />
           <LinkedBarList
             rows={mineProvRows}
             ranked
@@ -549,14 +570,22 @@ export const ProsperityView: React.FC<AdvisorViewProps> = ({ meta, states, state
   );
 };
 
-/** 4. 交通与基建顾问 (Transport & HSR) */
-export const CommerceView: React.FC<AdvisorViewProps> = ({ meta, world, states, cities, stateHexMap, statScope, onFlyTo }) => {
+/** 4. 交通与商贸顾问 (Commerce & Corridors — P4 Full) */
+export const CommerceView: React.FC<AdvisorViewProps> = ({ meta, world, states, cities, layers, stateHexMap, statScope, onFlyTo }) => {
   const { locale, isEn, L } = useL();
-  const { setBrushed, openState, openCity, setLens, activeLensId } = useAppStore();
-  const [viewTab, setViewTab] = useState<'provinces' | 'cities'>('provinces');
+  const {
+    setBrushed, openState, openCity, setLens, activeLensId,
+    layers: mapLayers, toggleLayer, setLayer, hoveredCorridorId, setHoveredCorridor,
+  } = useAppStore();
+  const [section, setSection] = useState<'corridors' | 'airports' | 'ports' | 'hsr'>('corridors');
+  const [corrFilter, setCorrFilter] = useState<'all' | 'hsr' | 'air' | 'maritime' | 'energy'>('all');
+  const [portKind, setPortKind] = useState<'all' | 'coastal' | 'inland'>('all');
+  const [hsrSub, setHsrSub] = useState<'provinces' | 'cities'>('provinces');
 
   const agg = statScope === 'mainland_31' ? meta.nation.mainland_31 : meta.nation.all_34;
+  const p4 = meta.nation.p4;
   const hsrLens = world.lenses.hsr_access;
+  const stateAbbrByFips = useMemo(() => new Map(states.map((s) => [s.fips, s.abbr])), [states]);
 
   const hexHistValues = useMemo(() => {
     if (!hsrLens) return [];
@@ -594,87 +623,366 @@ export const CommerceView: React.FC<AdvisorViewProps> = ({ meta, world, states, 
     [cities],
   );
 
+  const corridorItems = useMemo(() => {
+    const all = layers?.corridors?.items ?? [];
+    return corrFilter === 'all' ? all : all.filter((c) => c.mode === corrFilter);
+  }, [layers, corrFilter]);
+
+  const airportRows = useMemo(
+    () =>
+      (layers?.airports?.pts ?? []).map((pt) => ({
+        id: `${pt[7]}_${pt[6]}`,
+        x: pt[0],
+        y: pt[1],
+        pax: pt[2],
+        cargo: pt[3],
+        mov: pt[4],
+        rank: pt[5],
+        name: pt[6],
+        iata: pt[7],
+        prov: pt[8],
+        abbr: stateAbbrByFips.get(pt[8]) ?? '',
+        intl: pt[9],
+        yoy: pt[10],
+      })),
+    [layers, stateAbbrByFips],
+  );
+
+  const portRows = useMemo(() => {
+    const all = (layers?.ports?.pts ?? []).map((pt) => ({
+      id: `${pt[5]}_${pt[6]}`,
+      x: pt[0],
+      y: pt[1],
+      cargo: pt[2],
+      foreign: pt[3],
+      teu: pt[4],
+      kind: pt[5] === 0 ? 'coastal' : 'inland',
+      name: pt[6],
+      nameEn: pt[7],
+      prov: pt[8],
+      abbr: stateAbbrByFips.get(pt[8]) ?? '',
+      cargoYoy: pt[9],
+      teuYoy: pt[10],
+    }));
+    return portKind === 'all' ? all : all.filter((p) => p.kind === portKind);
+  }, [layers, portKind, stateAbbrByFips]);
+
+  const MODE_COLOR: Record<string, string> = {
+    hsr: '#2BB8A0',
+    air: '#58B4E8',
+    maritime: '#3A7FD5',
+    energy: '#E8B84B',
+  };
+
   return (
     <div className="space-y-4">
       <KpiTiles
         items={[
-          { label: L('高铁客运站 (OSM)', 'HSR Stations'), value: `${(agg.hsr_stations ?? 0).toLocaleString()}`, sub: L('2026-01 快照', '2026-01 snapshot'), color: '#D9A73E' },
-          { label: L('覆盖六角格', 'Covered Hexes'), value: `${hexHistValues.length.toLocaleString()}`, sub: L('台湾 97 格留空', 'TW 97 hexes null') },
-          { label: L('通达高铁地市', 'Cities w/ HSR'), value: `${cityRows.length} / ${cities.length}`, sub: L('按市域内含站计', 'Stations in city hexes'), color: '#2FA4B8' },
+          {
+            label: L('2025 民航旅客', '2025 Air Pax'),
+            value: p4 ? `${(p4.airports_2025.pax_total / 1e8).toFixed(2)}${L('亿', '×10⁸')}` : '–',
+            sub: p4 ? `${p4.airports_2025.count}${L('座机场 · 41千万级', ' apts · 41 hubs')}` : '',
+            color: '#58B4E8',
+          },
+          {
+            label: L('2025 港口货物', '2025 Port Cargo'),
+            value: p4 ? `${(p4.ports_2025.national_cargo_wt / 1e4).toFixed(1)}${L('亿吨', '×10⁸t')}` : '–',
+            sub: p4 ? `${(p4.ports_2025.national_teu_w / 1e4).toFixed(2)}${L('亿 TEU', '×10⁸ TEU')}` : '',
+            color: '#3A7FD5',
+          },
+          {
+            label: L('高铁站 / 大动脉', 'HSR / Corridors'),
+            value: `${(agg.hsr_stations ?? 0).toLocaleString()} / ${p4?.corridors_count ?? 48}`,
+            sub: L('OSM 2026 + 4 模主干', 'OSM 2026 + 4 modes'),
+            color: '#2BB8A0',
+          },
         ]}
       />
 
-      <MapPickerBar
-        value={activeLensId ?? ''}
-        onChange={(v) => setLens(v === activeLensId ? null : v)}
-        options={[
-          { value: 'hsr_access', label: L('最近高铁站距离', 'Dist to HSR') },
-          { value: 'density', label: L('人口密度', 'Density') },
-        ]}
-      />
-
-      <SectionTitle title={L('全国人口按最近高铁站直线距离分布（对数直方图）', 'Population by Distance to Nearest HSR Station (Log)')} />
-      <InteractiveHistogram
-        values={hexHistValues}
-        log
-        weighted
-        domain={[5, 1000]}
-        marker={{ value: 30, label: '30 km' }}
-        fmt="km"
-        unitLabel={L('格', 'hexes')}
-        ramp="hsr"
-        onHoverRange={(hexSet) => setBrushed(hexSet)}
-      />
+      {/* Quick P4 Map Layer Toggle Strip */}
+      <div className="flex flex-wrap gap-1.5">
+        {([
+          ['corridors', L('48 大动脉', 'Corridors')],
+          ['hsrLines', L('高铁线网', 'HSR Lines')],
+          ['airports', L('268 机场', 'Airports')],
+          ['ports', L('64 港口', 'Ports')],
+        ] as const).map(([key, lbl]) => {
+          const on = mapLayers[key];
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => toggleLayer(key)}
+              className={`px-2 py-1 rounded-lg text-[10.5px] font-semibold border cursor-pointer transition ${
+                on ? 'border-[var(--brass)] bg-[var(--brass-soft)]' : 'border-[var(--border-hairline)] opacity-80 hover:opacity-100'
+              }`}
+              style={on ? { color: 'var(--brass-bright)' } : undefined}
+            >
+              {on ? '✓ ' : '+ '}{lbl}
+            </button>
+          );
+        })}
+      </div>
 
       <Segmented
-        value={viewTab}
-        onChange={(v) => setViewTab(v as 'provinces' | 'cities')}
+        value={section}
+        onChange={(v) => setSection(v as 'corridors' | 'airports' | 'ports' | 'hsr')}
         options={[
-          { value: 'provinces', label: L('省级高铁站排行', 'By Province') },
-          { value: 'cities', label: L('地市高铁枢纽榜', 'By City') },
+          { value: 'corridors', label: L('国家大动脉', 'Corridors') },
+          { value: 'airports', label: L('268 机场', 'Airports') },
+          { value: 'ports', label: L('64 港口', 'Ports') },
+          { value: 'hsr', label: L('高铁通达', 'HSR') },
         ]}
       />
 
-      {viewTab === 'provinces' ? (
-        <LinkedBarList
-          rows={provRows}
-          ranked
-          compact
-          onHover={(id) => setBrushed(id ? new Set(stateHexMap.get(id) ?? []) : null)}
-          onClick={(r) => openState(r.id)}
-        />
-      ) : (
-        <SortableTable
-          rows={cityRows}
-          defaultSort="stns"
-          searchPlaceholder={L('搜索高铁枢纽城市...', 'Search HSR cities...')}
-          searchText={(c) => `${c.name} ${c.name_en} ${c.state_abbr}`}
-          columns={[
-            { key: 'name', label: L('城市', 'City'), align: 'l', value: (c) => c.short_name, render: (c) => <span className="font-medium">{isEn ? c.name_en : c.short_name} <span className="opacity-50 text-[10px]">{c.state_abbr}</span></span> },
-            { key: 'stns', label: L('站数', 'Stns'), value: (c) => c.hsr_stations, barMax: 35, barColor: 'rgba(47,164,184,0.25)' },
-            { key: 'km', label: L('主城距站', 'Km'), value: (c) => c.hsr_km, render: (c) => (c.hsr_km != null ? `${c.hsr_km.toFixed(1)}` : '–') },
-            { key: 'pop', label: L('人口', 'Pop'), value: (c) => c.pop, render: (c) => fmtCount3(c.pop, locale) },
-          ]}
-          onHover={(c) => setBrushed(c ? new Set(c.hex_ids) : null)}
-          onClick={(c) => {
-            openCity(c.id);
-            onFlyTo(c.x, c.y, 1.2);
-          }}
-        />
+      {section === 'corridors' && (
+        <>
+          <div className="flex flex-wrap gap-1">
+            {([
+              ['all', L('全部 48', 'All 48')],
+              ['hsr', L('高铁 14', 'HSR 14')],
+              ['air', L('民航 12', 'Air 12')],
+              ['maritime', L('黄金水道 10', 'Water 10')],
+              ['energy', L('西电/西气 12', 'Energy 12')],
+            ] as const).map(([m, lbl]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setCorrFilter(m)}
+                className={`px-2 py-0.5 rounded-md text-[10px] font-semibold cursor-pointer border ${
+                  corrFilter === m ? 'border-[var(--brass)] bg-[var(--brass-soft)]' : 'border-[var(--border-hairline)] opacity-75'
+                }`}
+                style={corrFilter === m ? { color: 'var(--brass-bright)' } : undefined}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+
+          <SectionTitle title={L('多模国家大动脉总览（悬停联动地图金环高亮）', 'Multimodal Corridors (Hover to Highlight)')} />
+          <div className="space-y-1 max-h-[380px] overflow-y-auto pr-0.5">
+            {corridorItems.map((c) => {
+              const active = hoveredCorridorId === c.id;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onMouseEnter={() => {
+                    if (!mapLayers.corridors) setLayer('corridors', true);
+                    setHoveredCorridor(c.id);
+                  }}
+                  onMouseLeave={() => setHoveredCorridor(null)}
+                  onClick={() => {
+                    setLayer('corridors', true);
+                    setHoveredCorridor(c.id);
+                    onFlyTo((c.p0[0] + c.p1[0]) * 0.5, (c.p0[1] + c.p1[1]) * 0.5, 0.45);
+                  }}
+                  className={`w-full text-left px-2.5 py-1.5 rounded-lg border transition cursor-pointer ${
+                    active ? 'border-[var(--brass)] bg-[var(--brass-soft)]' : 'border-[var(--border-hairline)] bg-[var(--surface-paper-subtle)]/50 hover:bg-[var(--surface-paper-hover)]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-semibold flex items-center gap-1.5 truncate">
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ background: MODE_COLOR[c.mode] }} />
+                      {isEn ? c.name_en : c.name_zh}
+                    </span>
+                    <span className="font-mono-num text-[10px] opacity-70 shrink-0">{c.length_km.toLocaleString()} km</span>
+                  </div>
+                  <div className="text-[10px] opacity-75 font-mono-num truncate mt-0.5">
+                    {isEn ? c.metric_en : c.metric_zh}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </>
       )}
 
-      <CalloutNote>
-        {L(
-          'P4 规划：民航局（CAAC）260+ 运输机场、交通运输部沿海/长江亿吨港与 40–50 条多模国家大动脉弧线将于 P4 接入本顾问台。',
-          'P4 Roadmap: CAAC civil airports, MOT principal ports, and 40–50 interactive multimodal national corridors arrive in P4.',
-        )}
-      </CalloutNote>
+      {section === 'airports' && (
+        <>
+          <SectionTitle title={L('2025 全国 268 座民用运输机场吞吐榜（点击飞镜）', '2025 CAAC 268 Airports Ranking (Click to Fly)')} />
+          <SortableTable
+            rows={airportRows}
+            defaultSort="pax"
+            searchPlaceholder={L('搜索机场名或三字码 (PVG/CAN/PEK)...', 'Search airport or IATA...')}
+            searchText={(a) => `${a.name} ${a.iata} ${a.abbr}`}
+            columns={[
+              {
+                key: 'name',
+                label: L('机场', 'Airport'),
+                align: 'l',
+                value: (a) => a.name,
+                render: (a) => (
+                  <span className="font-medium">
+                    {a.name} <span className="opacity-55 text-[9.5px] font-mono-num">{a.iata}</span>
+                  </span>
+                ),
+              },
+              {
+                key: 'pax',
+                label: L('旅客(万)', 'Pax(10K)'),
+                value: (a) => a.pax,
+                render: (a) => (a.pax / 1e4).toFixed(1),
+                barMax: 85_000_000,
+                barColor: 'rgba(88,180,232,0.24)',
+              },
+              {
+                key: 'cargo',
+                label: L('货邮(万t)', 'Cargo(10Kt)'),
+                value: (a) => a.cargo,
+                render: (a) => (a.cargo >= 10000 ? (a.cargo / 1e4).toFixed(1) : (a.cargo / 1e4).toFixed(2)),
+              },
+              {
+                key: 'yoy',
+                label: L('同比', 'YoY'),
+                value: (a) => a.yoy,
+                render: (a) => (a.yoy != null ? `${a.yoy >= 0 ? '+' : ''}${a.yoy.toFixed(1)}%` : '–'),
+              },
+            ]}
+            onClick={(a) => {
+              setLayer('airports', true);
+              onFlyTo(a.x, a.y, 1.3);
+            }}
+          />
+        </>
+      )}
+
+      {section === 'ports' && (
+        <>
+          <div className="flex gap-1.5">
+            {([
+              ['all', L('全部 64 港', 'All 64')],
+              ['coastal', L('沿海 24 港', 'Coastal 24')],
+              ['inland', L('内河 40 港', 'Inland 40')],
+            ] as const).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setPortKind(k)}
+                className={`px-2 py-0.5 rounded-md text-[10px] font-semibold cursor-pointer border ${
+                  portKind === k ? 'border-[var(--brass)] bg-[var(--brass-soft)]' : 'border-[var(--border-hairline)] opacity-75'
+                }`}
+                style={portKind === k ? { color: 'var(--brass-bright)' } : undefined}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+          <SectionTitle title={L('2025 全国主要港口货物与集装箱吞吐榜（点击飞镜）', '2025 MOT Principal Ports Ranking')} />
+          <SortableTable
+            rows={portRows}
+            defaultSort="cargo"
+            searchPlaceholder={L('搜索港口名或省份...', 'Search port...')}
+            searchText={(p) => `${p.name} ${p.nameEn} ${p.abbr}`}
+            columns={[
+              {
+                key: 'name',
+                label: L('港口', 'Port'),
+                align: 'l',
+                value: (p) => p.name,
+                render: (p) => (
+                  <span className="font-medium">
+                    {isEn ? p.nameEn : p.name} <span className="opacity-50 text-[9.5px]">{p.abbr}</span>
+                  </span>
+                ),
+              },
+              {
+                key: 'cargo',
+                label: L('货物(亿t)', 'Cargo(100Mt)'),
+                value: (p) => p.cargo,
+                render: (p) => (p.cargo / 1e4).toFixed(2),
+                barMax: 145_000,
+                barColor: 'rgba(58,127,213,0.24)',
+              },
+              {
+                key: 'teu',
+                label: L('万TEU', '10K TEU'),
+                value: (p) => p.teu,
+                render: (p) => (p.teu != null ? p.teu.toLocaleString() : '–'),
+              },
+              {
+                key: 'yoy',
+                label: L('同比', 'YoY'),
+                value: (p) => p.cargoYoy,
+                render: (p) => (p.cargoYoy != null ? `${p.cargoYoy >= 0 ? '+' : ''}${p.cargoYoy.toFixed(1)}%` : '–'),
+              },
+            ]}
+            onClick={(p) => {
+              setLayer('ports', true);
+              onFlyTo(p.x, p.y, 1.3);
+            }}
+          />
+        </>
+      )}
+
+      {section === 'hsr' && (
+        <>
+          <MapPickerBar
+            value={activeLensId ?? ''}
+            onChange={(v) => setLens(v === activeLensId ? null : v)}
+            options={[
+              { value: 'hsr_access', label: L('最近高铁站距离', 'Dist to HSR') },
+              { value: 'density', label: L('人口密度', 'Density') },
+            ]}
+          />
+
+          <SectionTitle title={L('全国人口按最近高铁站直线距离分布（对数直方图）', 'Population by Distance to Nearest HSR Station (Log)')} />
+          <InteractiveHistogram
+            values={hexHistValues}
+            log
+            weighted
+            domain={[5, 1000]}
+            marker={{ value: 30, label: '30 km' }}
+            fmt="km"
+            unitLabel={L('格', 'hexes')}
+            ramp="hsr"
+            onHoverRange={(hexSet) => setBrushed(hexSet)}
+          />
+
+          <Segmented
+            value={hsrSub}
+            onChange={(v) => setHsrSub(v as 'provinces' | 'cities')}
+            options={[
+              { value: 'provinces', label: L('省级高铁站排行', 'By Province') },
+              { value: 'cities', label: L('地市高铁枢纽榜', 'By City') },
+            ]}
+          />
+
+          {hsrSub === 'provinces' ? (
+            <LinkedBarList
+              rows={provRows}
+              ranked
+              compact
+              onHover={(id) => setBrushed(id ? new Set(stateHexMap.get(id) ?? []) : null)}
+              onClick={(r) => openState(r.id)}
+            />
+          ) : (
+            <SortableTable
+              rows={cityRows}
+              defaultSort="stns"
+              searchPlaceholder={L('搜索高铁枢纽城市...', 'Search HSR cities...')}
+              searchText={(c) => `${c.name} ${c.name_en} ${c.state_abbr}`}
+              columns={[
+                { key: 'name', label: L('城市', 'City'), align: 'l', value: (c) => c.short_name, render: (c) => <span className="font-medium">{isEn ? c.name_en : c.short_name} <span className="opacity-50 text-[10px]">{c.state_abbr}</span></span> },
+                { key: 'stns', label: L('站数', 'Stns'), value: (c) => c.hsr_stations, barMax: 35, barColor: 'rgba(47,164,184,0.25)' },
+                { key: 'km', label: L('主城距站', 'Km'), value: (c) => c.hsr_km, render: (c) => (c.hsr_km != null ? `${c.hsr_km.toFixed(1)}` : '–') },
+                { key: 'pop', label: L('人口', 'Pop'), value: (c) => c.pop, render: (c) => fmtCount3(c.pop, locale) },
+              ]}
+              onHover={(c) => setBrushed(c ? new Set(c.hex_ids) : null)}
+              onClick={(c) => {
+                openCity(c.id);
+                onFlyTo(c.x, c.y, 1.2);
+              }}
+            />
+          )}
+        </>
+      )}
 
       <SourcesFooter
         sources={meta.sources}
-        sourceIds={['osm_rail']}
+        sourceIds={['caac_airports', 'mot_ports', 'national_corridors', 'osm_rail']}
         notes={[
-          L('高铁站从 Geofabrik 2026-01-01 中国分区抽得 1,570 座（含清单声明 3 座漏判站），台湾不在分区内留空。距离为格心平面直线距离，非通行时间。', '1,570 HSR passenger stations extracted from Geofabrik 2026-01-01 China PBF (Taiwan excluded). Straight-line distance, not travel time.'),
+          L('民航取中国民航局《2025 年全国民用运输机场生产统计公报》官方 Excel（268 座在航机场，15.29 亿人次）；港口取交通运输部 2025 官方 PDF（64 座主要港口，全国 183.38 亿吨 / 3.54 亿 TEU）；48 条国家大动脉使用真实公开工程参数。', 'Airports: CAAC 2025 official Excel (268 airports, 1.529B pax); Ports: MOT 2025 official PDF (64 major ports, 18.34B t / 354.5M TEU); 48 corridors use verified real engineering specs.'),
         ]}
       />
     </div>

@@ -248,37 +248,40 @@ sources:
     category: transport
     fetch_mode: seed_verified
     granularity: point
-    title: "中国民用航空局（CAAC）年度全国民用运输机场吞吐量生产统计公报"
-    title_en: "CAAC Annual Civil Airport Passenger & Cargo Throughput Report"
-    publisher: "中国民用航空局（CAAC）"
-    homepage: "http://www.caac.gov.cn/XXGK/XXGK/TJSJ/"
-    vintage: "2024"
-    license: "政府公开统计公报"
-    used_for: "260+ 民航枢纽跑道/客机精灵、商贸顾问机场排行、国内干线航空走廊"
+    title: "中国民用航空局（CAAC）2025 年全国民用运输机场生产统计公报与吞吐量排名"
+    title_en: "CAAC 2025 Civil Airport Passenger, Cargo & Movement Statistical Communique"
+    publisher: "中国民用航空局（CAAC） / OurAirports（Public Domain 坐标）"
+    homepage: "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/t20260226_230119.html"
+    vintage: "2025"
+    license: "政府公开统计公报 / Public Domain"
+    seed: "data_seed/p4/caac_airports/"
+    used_for: "268 座民用运输机场点位、41 座千万级枢纽、商贸顾问机场排行与国内干线航空走廊（P4）"
 
   - id: mot_ports
     category: transport
     fetch_mode: seed_verified
     granularity: point
-    title: "交通运输部全国主要港口货物与集装箱吞吐量年度统计"
-    title_en: "MOT China Principal Coastal & Inland River Ports Throughput"
-    publisher: "中华人民共和国交通运输部"
-    homepage: "https://www.mot.gov.cn/tongjishuju/"
-    vintage: "2024"
-    license: "政府公开统计公报"
-    used_for: "沿海集装箱大港与长江/内河亿吨港精灵、商贸顾问港口排行与航运走廊"
+    title: "交通运输部 2025 年全国主要港口货物、外贸与集装箱吞吐量（沿海 24 港 + 内河 40 港）"
+    title_en: "MOT 2025 Principal Coastal & Inland River Ports Throughput"
+    publisher: "中华人民共和国交通运输部综合规划司"
+    homepage: "https://xxgk.mot.gov.cn/jigou/zhghs/202601/t20260130_4199411.html"
+    vintage: "2025"
+    license: "政府公开统计资料"
+    seed: "data_seed/p4/mot_ports/"
+    used_for: "64 座沿海与内河主要港口点位（39 座亿吨大港）、商贸顾问港口排行与黄金水道（P4）"
 
   - id: national_corridors
     category: transport
     fetch_mode: seed_verified
     granularity: corridor
-    title: "中国 40–50 条多模国家大动脉数据集（高铁班次 / 民航干线 / 黄金水道 / 西电东送与西气东输）"
-    title_en: "China Multimodal National Corridors (HSR, Air, Maritime, Energy Transmission)"
-    publisher: "12306 公开时刻聚合 / CAAC / 国家电网与国家管网公开工程资料"
+    title: "中国 48 条多模国家大动脉数据集（高铁八纵八横 / 民航干线 / 黄金水道 / 西电东送与西气东输）"
+    title_en: "China 48 Multimodal National Corridors (HSR, Air, Maritime, UHVDC & Gas)"
+    publisher: "国铁集团 / CAAC 2025 / 交通运输部 2025 / 国家电网·南方电网·国家管网公开工程资料"
     homepage: "https://www.mot.gov.cn/"
-    vintage: "2024–2025"
-    license: "公开工程与时刻统计汇总"
-    used_for: "地图 Z-85 可悬停多模商路弧线（高铁/民航/水运/能源）及双城运力详情浮窗"
+    vintage: "2025"
+    license: "公开工程与官方统计汇总"
+    seed: "data_seed/p4/national_corridors/"
+    used_for: "地图 Z-85 可悬停 48 条多模商路弧线（高铁/民航/水运/能源）及双城工程参数浮窗（P4）"
 
   # ==================== 4. 能源、矿产与产业集群 (4 项) ====================
   - id: wri_power

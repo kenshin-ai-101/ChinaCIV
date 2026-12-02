@@ -45,12 +45,12 @@ import {
   sampleRamp,
 } from '../features/lenses/lensConfig';
 import { useL } from '../i18n';
-import type { LayerToggles, LensMeta, PowerPlantLayer, WorldHexData } from '../types/world';
+import type { LayerToggles, LensMeta, MapLayersData, WorldHexData } from '../types/world';
 
 interface LensDockProps {
   lenses: LensMeta[];
   world: WorldHexData;
-  powerPlants: PowerPlantLayer | null;
+  layersData: MapLayersData | null;
 }
 
 const LAYER_ITEMS: { key: keyof LayerToggles; label: string; labelEn: string; desc: string; descEn: string }[] = [
@@ -59,6 +59,12 @@ const LAYER_ITEMS: { key: keyof LayerToggles; label: string; labelEn: string; de
   { key: 'rivers', label: '江河湖泊与大运河', labelEn: 'Rivers, Lakes & Grand Canal', desc: '长江、黄河、珠江、黑龙江、雅鲁藏布江及京杭大运河', descEn: 'Major China rivers, lakes & Grand Canal' },
   { key: 'scsInset', label: '南海插图框与地名', labelEn: 'South China Sea Inset', desc: '右下角标准南海诸岛插图、九段线与三沙市', descEn: 'Bottom-right brass inset with Nine-Dash Line' },
   { key: 'huLine', label: '胡焕庸线（黑河—腾冲）', labelEn: 'Hu Huanyong Line', desc: '经典中国人口地理分界参考线', descEn: 'Heihe–Tengchong demographic divide' },
+  { key: 'corridors', label: '48 条多模国家大动脉', labelEn: '48 Multimodal Corridors', desc: '高铁干线、民航快线、沿海/长江黄金水道、特高压与西气东输（可悬停）', descEn: 'HSR, Air, Golden Waterway & UHVDC/Gas arcs (hoverable)' },
+  { key: 'hsrLines', label: '中国高铁线网（OSM 2026）', labelEn: 'HSR Network (OSM 2026)', desc: 'Geofabrik 2026-01 高速铁路主干线骨架', descEn: 'OSM 2026-01 high-speed rail mainline skeleton' },
+  { key: 'airports', label: '民航运输机场（CAAC 2025）', labelEn: 'Civil Airports (CAAC 2025)', desc: '268 座在航机场，41 座千万级金框枢纽（可悬停）', descEn: '268 CAAC airports, 41 hubs ≥10M pax (hoverable)' },
+  { key: 'ports', label: '沿海与内河大港（MOT 2025）', labelEn: 'Principal Ports (MOT 2025)', desc: '64 座主要港口（24 沿海 + 40 内河，39 亿吨港金框）', descEn: '64 MOT ports (24 coastal + 40 inland, 39 ≥100Mt)' },
+  { key: 'mines', label: '矿产点位（USGS MRDS）', labelEn: 'Mineral Sites (USGS MRDS)', desc: '1,092 处历史收录矿点，按 12 大资源组着色', descEn: '1,092 historical MRDS deposits across 12 groups' },
+  { key: 'resourceBadges', label: '省级矿产资源徽章', labelEn: 'Provincial Resource Badges', desc: '各省中心下方展示 Top 3 优势矿产资源圆徽', descEn: 'Top 3 MRDS resource medallions per province' },
   { key: 'powerPlants', label: '电厂点位（WRI 2021）', labelEn: 'Power Plants (WRI 2021)', desc: 'WRI v1.3.0 登记电厂，圆面积 ∝ 装机；风电、光伏大量漏登', descEn: 'WRI v1.3.0 plants, area ∝ capacity; wind & solar under-recorded' },
   { key: 'terrainArt', label: '手绘山河地貌与 3D 城阙', labelEn: 'Painterly Landforms & 3D Cities', desc: '雪峰、喀斯特峰林、黄土台塬、稻田与天安门/天坛', descEn: 'Snow peaks, karst, loess mesas, paddies & 3D skylines' },
 ];
@@ -91,7 +97,10 @@ const DOCK_CHIPS: Record<string, { icon: LucideIcon; label: string; labelEn: str
   clean_energy_share: { icon: Zap, label: '清洁装机', labelEn: 'Clean Power' },
 };
 
-export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }) => {
+export const LensDock: React.FC<LensDockProps> = ({ lenses, world, layersData }) => {
+  const powerPlants = layersData?.power_plants ?? null;
+  const corridors = layersData?.corridors ?? null;
+  const mines = layersData?.mines ?? null;
   const { locale, isEn, L } = useL();
   const { activeLensId, setLens, bandSlice, setBandSlice, layers, toggleLayer, setAlmanacOpen, mode } = useAppStore();
   const [mapMenuOpen, setMapMenuOpen] = useState(false);
@@ -180,31 +189,74 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }
 
   return (
     <div className={`fixed bottom-3 ${dockBoundsClass} z-20 flex flex-col items-end gap-2 pointer-events-none transition-all duration-200`}>
-      {/* Map Layers Popover */}
+      {/* Map Layers Popover — aligned self-start (left of SCS inset) in a compact 2-column grid showing all 13 toggles */}
       {mapMenuOpen && (
-        <div className="atlas-panel-brass pointer-events-auto w-76 rounded-xl p-3">
+        <div className="atlas-panel-brass pointer-events-auto self-start w-[min(460px,calc(100vw-24px))] rounded-xl p-3">
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-hairline)]">
             <span className="font-display text-xs font-bold" style={{ color: 'var(--brass-bright)' }}>
-              {L('舆图图层开关', 'Map Layers')}
+              {L('舆图图层开关（13 项）', 'Map Layers (13)')}
             </span>
             <button onClick={() => setMapMenuOpen(false)} className="opacity-65 hover:opacity-100 cursor-pointer">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
-          <div className="space-y-1">
-            {LAYER_ITEMS.filter((it) => it.key !== 'powerPlants' || powerPlants).map((it) => (
-              <label key={it.key} className="flex items-start gap-2.5 p-1.5 rounded-lg hover:bg-[var(--surface-paper-hover)] cursor-pointer">
+          <div className="grid grid-cols-2 gap-1 max-h-[60vh] overflow-y-auto pr-0.5">
+            {LAYER_ITEMS.filter((it) => {
+              if (it.key === 'powerPlants') return Boolean(powerPlants);
+              if (it.key === 'corridors') return Boolean(corridors);
+              if (it.key === 'mines') return Boolean(mines);
+              if (it.key === 'airports') return Boolean(layersData?.airports);
+              if (it.key === 'ports') return Boolean(layersData?.ports);
+              if (it.key === 'hsrLines') return Boolean(layersData?.hsr_lines?.length);
+              if (it.key === 'resourceBadges') return Boolean(layersData?.prov_resources?.length);
+              return true;
+            }).map((it) => (
+              <label key={it.key} className="flex items-start gap-2 p-1.5 rounded-lg hover:bg-[var(--surface-paper-hover)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={layers[it.key]}
                   onChange={() => toggleLayer(it.key)}
-                  className="mt-0.5 accent-[var(--brass)]"
+                  className="mt-0.5 accent-[var(--brass)] shrink-0"
                 />
-                <div className="leading-tight">
-                  <div className="text-xs font-semibold">{isEn ? it.labelEn : it.label}</div>
-                  <div className="text-[10px] opacity-65">{isEn ? it.descEn : it.desc}</div>
+                <div className="leading-tight min-w-0">
+                  <div className="text-[11px] font-semibold truncate">{isEn ? it.labelEn : it.label}</div>
+                  <div className="text-[9.5px] opacity-65 line-clamp-2">{isEn ? it.descEn : it.desc}</div>
                 </div>
               </label>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 48 条多模国家大动脉图例（self-start 避让右下角南海诸岛插图） */}
+      {layers.corridors && corridors && (
+        <div className="atlas-panel-brass pointer-events-auto self-start rounded-xl px-2.5 py-2 w-[min(360px,calc(100vw-24px))]">
+          <div className="font-display text-[11px] font-bold mb-1" style={{ color: 'var(--brass-bright)' }}>
+            {L(`国家大动脉（${corridors.count} 条 · 悬停高亮）`, `National Corridors (${corridors.count} · hover)`)}
+          </div>
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
+            {corridors.modes.map((m) => (
+              <span key={m.id} className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-3 h-0.5 rounded-full" style={{ background: m.color }} />
+                {isEn ? m.en : m.zh}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* USGS MRDS 矿产点位 / 省资源徽章图例（self-start 避让南海插图） */}
+      {(layers.mines || layers.resourceBadges) && mines && (
+        <div className="atlas-panel-brass pointer-events-auto self-start rounded-xl px-2.5 py-2 w-[min(380px,calc(100vw-24px))]">
+          <div className="font-display text-[11px] font-bold mb-1" style={{ color: 'var(--brass-bright)' }}>
+            {L('矿产资源分组（USGS MRDS · 全口径 1,092 处）', 'Mineral Groups (USGS MRDS · 1,092)')}
+          </div>
+          <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[10px]">
+            {mines.groups.filter((g) => g.code !== 'unspecified').slice(0, 10).map((g) => (
+              <span key={g.code} className="inline-flex items-center gap-1">
+                <span className="inline-block w-2.5 h-2.5 rounded-sm" style={{ background: g.color }} />
+                {g.sym} {isEn ? g.en : g.zh}
+              </span>
             ))}
           </div>
         </div>

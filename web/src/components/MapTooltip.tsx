@@ -76,6 +76,136 @@ export const MapTooltip: React.FC<MapTooltipProps> = ({ x, y, picked, world, act
         );
       })()}
 
+      {picked.kind === 'airport' && (() => {
+        const [, , pax, cargoT, mov, rank, nameZh, iata, pad, intlPax, paxYoy] = picked.pt;
+        const st = stateByFips.get(pad);
+        return (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-display text-sm font-bold" style={{ color: 'var(--brass-bright)' }}>
+                ✈ {nameZh}
+              </span>
+              <span className="text-[10px] font-mono-num font-bold px-1.5 py-0.5 rounded bg-[var(--brass-soft)] shrink-0" style={{ color: 'var(--brass-bright)' }}>
+                {iata} · #{rank}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[var(--border-hairline)] text-[11px]">
+              <div>
+                {L('2025 旅客', '2025 Pax')}{' '}
+                <b className="font-mono-num">{(pax / 1e4).toFixed(1)}{L('万', '0K')}</b>
+                {paxYoy != null && <span className="text-[10px] opacity-70 ml-1">({paxYoy >= 0 ? '+' : ''}{paxYoy}%)</span>}
+              </div>
+              <div>
+                {L('货邮', 'Cargo')}{' '}
+                <b className="font-mono-num">{cargoT >= 10000 ? `${(cargoT / 1e4).toFixed(1)}${L('万t', '0Kt')}` : `${Math.round(cargoT).toLocaleString()} t`}</b>
+              </div>
+              <div>
+                {L('起降架次', 'Movements')} <b className="font-mono-num">{(mov / 1e4).toFixed(1)}{L('万', '0K')}</b>
+              </div>
+              <div>
+                {L('归属省', 'Prov.')} <b>{st ? (isEn ? st.name_en : st.short_name) : '–'}</b>
+              </div>
+              {intlPax != null && intlPax > 0 && (
+                <div className="col-span-2 text-[10.5px] opacity-85">
+                  {L('国际航线旅客', 'Intl Pax')} <b className="font-mono-num">{(intlPax / 1e4).toFixed(1)}{L('万人次', '0K')}</b>
+                </div>
+              )}
+            </div>
+            <div className="text-[9.5px] opacity-65">{L('来源：中国民航局 2025 生产统计公报', 'Source: CAAC 2025 Airport Communique')}</div>
+          </div>
+        );
+      })()}
+
+      {picked.kind === 'port' && (() => {
+        const [, , cargoWt, foreignWt, teuW, kindIdx, nameZh, nameEn, pad, cargoYoy, teuYoy] = picked.pt;
+        const st = stateByFips.get(pad);
+        return (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-display text-sm font-bold" style={{ color: 'var(--brass-bright)' }}>
+                ⚓ {isEn ? nameEn : `${nameZh}${nameZh.endsWith('港') ? '' : '港'}`}
+              </span>
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--brass-soft)] shrink-0" style={{ color: 'var(--brass-bright)' }}>
+                {kindIdx === 0 ? L('沿海大港', 'Coastal') : L('内河港', 'Inland')} · {st ? st.abbr : ''}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[var(--border-hairline)] text-[11px]">
+              <div>
+                {L('2025 货物', '2025 Cargo')}{' '}
+                <b className="font-mono-num" style={{ color: 'var(--y-gold)' }}>
+                  {cargoWt >= 10000 ? `${(cargoWt / 10000).toFixed(2)}${L('亿吨', '00Mt')}` : `${cargoWt.toLocaleString()}${L('万吨', '0Kt')}`}
+                </b>
+                {cargoYoy != null && <span className="text-[10px] opacity-70 ml-1">({cargoYoy >= 0 ? '+' : ''}{cargoYoy}%)</span>}
+              </div>
+              <div>
+                {L('集装箱', 'TEU')}{' '}
+                <b className="font-mono-num">
+                  {teuW != null ? `${teuW.toLocaleString()}${L('万', '0K')}` : L('无观测', 'N/A')}
+                </b>
+                {teuYoy != null && <span className="text-[10px] opacity-70 ml-1">({teuYoy >= 0 ? '+' : ''}{teuYoy}%)</span>}
+              </div>
+              {foreignWt != null && (
+                <div className="col-span-2 text-[10.5px] opacity-85">
+                  {L('外贸货物吞吐量', 'Foreign Cargo')}{' '}
+                  <b className="font-mono-num">
+                    {foreignWt >= 10000 ? `${(foreignWt / 10000).toFixed(2)}${L('亿吨', '00Mt')}` : `${foreignWt.toLocaleString()}${L('万吨', '0Kt')}`}
+                  </b>
+                </div>
+              )}
+            </div>
+            <div className="text-[9.5px] opacity-65">{L('来源：交通运输部 2025 港口吞吐量公报', 'Source: MOT 2025 Port Statistics')}</div>
+          </div>
+        );
+      })()}
+
+      {picked.kind === 'corridor' && (() => {
+        const c = picked.corridor;
+        const modeLbl =
+          c.mode === 'hsr' ? L('高铁主干大动脉', 'HSR Trunk') :
+          c.mode === 'air' ? L('民航干线走廊', 'Air Corridor') :
+          c.mode === 'maritime' ? L('沿海 / 内河黄金水道', 'Golden Waterway') :
+          L('西电东送 / 西气东输', 'Strategic Energy');
+        return (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-display text-sm font-bold" style={{ color: 'var(--brass-bright)' }}>
+                {isEn ? c.name_en : c.name_zh}
+              </span>
+              <span className="text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-[var(--brass-soft)] shrink-0" style={{ color: 'var(--brass-bright)' }}>
+                {modeLbl}
+              </span>
+            </div>
+            <div className="text-[11px] font-semibold opacity-90 pt-1 border-t border-[var(--border-hairline)]">
+              {isEn ? `${c.from_en} ↔ ${c.to_en}` : `${c.from_zh} ↔ ${c.to_zh}`}
+            </div>
+            <div className="text-[11px] font-mono-num" style={{ color: 'var(--y-gold)' }}>
+              {isEn ? c.metric_en : c.metric_zh}
+            </div>
+            <div className="text-[10.5px] opacity-80 leading-snug">{isEn ? c.spec_en : c.spec_zh}</div>
+          </div>
+        );
+      })()}
+
+      {picked.kind === 'mine' && (() => {
+        const [, , , siteName, commodity, pad] = picked.pt;
+        const st = stateByFips.get(pad);
+        return (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-display text-sm font-bold truncate">{siteName || L('MRDS 矿点', 'MRDS Site')}</span>
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded shrink-0 text-white" style={{ background: picked.color }}>
+                {isEn ? picked.groupEn : picked.groupZh}
+              </span>
+            </div>
+            <div className="text-[11px] pt-1 border-t border-[var(--border-hairline)] opacity-85">
+              {L('主矿种', 'Primary')}: <b>{commodity || L('未注明', 'Unspecified')}</b>
+              {st && <> · {isEn ? st.name_en : st.short_name}</>}
+            </div>
+            <div className="text-[9.5px] opacity-65">{L('来源：USGS MRDS（2011 停更历史收录，不代表当前储量）', 'Source: USGS MRDS (historical catalog, stopped 2011)')}</div>
+          </div>
+        );
+      })()}
+
       {picked.kind === 'hex' && (() => {
         const i = picked.hexId;
         const st = stateByFips.get(world.st[i]);
