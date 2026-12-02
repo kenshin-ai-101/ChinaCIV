@@ -1,0 +1,94 @@
+{
+  "title": "第七次全国人口普查分省人口结构（年龄、城乡、性别、受教育程度）",
+  "publisher": "国家统计局（《中国人口普查年鉴—2020》、七普公报第四至六号）",
+  "homepage": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/indexch.htm",
+  "license": "政府公开统计资料",
+  "vintage": "2020-11-01 普查时点",
+  "authority": "官方",
+  "notes": "年鉴表 1-1、1-1a/b/c、1-5、3-2、1-6 的 xls 与公报网页原件全部入库。县级结构原计划用 City Population 县详情页，因其 robots.txt 对 Claude-User 禁止抓取而未用（2026-11-30 协调者确认），本来源只到省级。",
+  "originals": {
+    "A0101": {
+      "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0101.xls",
+      "file": "originals/A0101.xls",
+      "bytes": 39936,
+      "sha256": "0eb1fd5ddff58ca9086f2beed5eb7f3f099cfd4b588fef15dace1e62babb94e1",
+      "retrieved_utc": "2026-12-01T05:41:33Z"
+    },
+    "A0101a": {
+      "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0101a.xls",
+      "file": "originals/A0101a.xls",
+      "bytes": 39936,
+      "sha256": "a6194a0920039db2c295fd71b83895ab528df26caee850d7c78eb76cb068b163",
+      "retrieved_utc": "2026-12-01T05:41:34Z"
+    },
+    "A0101b": {
+      "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0101b.xls",
+      "file": "originals/A0101b.xls",
+      "bytes": 39936,
+      "sha256": "b773f9496c1c20b6966754aa2ac80b2a208a8282c68d60d2c87a2baef7f23fd9",
+      "retrieved_utc": "2026-12-01T05:41:36Z"
+    },
+    "A0101c": {
+      "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0101c.xls",
+      "file": "originals/A0101c.xls",
+      "bytes": 39424,
+      "sha256": "35e27f5b779b0ed9c032dc4987edcfd6711cf60ecc6bbbb3693d3a6138ead6e3",
+      "retrieved_utc": "2026-12-01T05:41:37Z"
+    },
+    "A0105": {
+      "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0105.xls",
+      "file": "originals/A0105.xls",
+      "bytes": 51712,
+      "sha256": "13dcf3bb23b1b8c80c0001b29d3b8e17cd8e2ee565b1aa25d8084f3d9bc76f0a",
+      "retrieved_utc": "2026-12-01T05:41:39Z"
+    },
+    "A0106": {
+      "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0106.xls",
+      "file": "originals/A0106.xls",
+      "bytes": 42496,
+      "sha256": "3b109d6477f7691a6b64295935792819ac9847ac0193baf4bae07da03e1179f8",
+      "retrieved_utc": "2026-12-01T05:41:42Z"
+    },
+    "A0302": {
+      "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0302.xls",
+      "file": "originals/A0302.xls",
+      "bytes": 36864,
+      "sha256": "d2e8f267917f2de18c7987c227579b169a602d4b7d61636de6a0a16f8aee0ea6",
+      "retrieved_utc": "2026-12-01T05:41:40Z"
+    },
+    "bulletin_4": {
+      "url": "https://www.stats.gov.cn/zt_18555/zdtjgz/zgrkpc/dqcrkpc/ggl/202302/t20230215_1904000.html",
+      "file": "originals/census7_bulletin_4_sex.html",
+      "bytes": 88794,
+      "sha256": "51cdbafe70dc3b9ae7d9f23c0e2d7326d9f14a1e1cd5098eeab9c80f4c301158",
+      "retrieved_utc": "2026-12-01T05:41:43Z"
+    },
+    "bulletin_5": {
+      "url": "https://www.stats.gov.cn/zt_18555/zdtjgz/zgrkpc/dqcrkpc/ggl/202302/t20230215_1904001.html",
+      "file": "originals/census7_bulletin_5_age.html",
+      "bytes": 126391,
+      "sha256": "4c476739b1bfb533174233c594689dd200db9d122d6c21e65d513e35db11dca6",
+      "retrieved_utc": "2026-12-01T05:41:43Z"
+    },
+    "bulletin_6": {
+      "url": "https://www.stats.gov.cn/zt_18555/zdtjgz/zgrkpc/dqcrkpc/ggl/202302/t20230215_1904002.html",
+      "file": "originals/census7_bulletin_6_education.html",
+      "bytes": 164908,
+      "sha256": "d42b21dc3a944ed3ff48fd815aaae76f00cffc36877631a1baac875ec06264d4",
+      "retrieved_utc": "2026-12-01T05:41:44Z"
+    }
+  },
+  "seed_files": {
+    "originals/A0101.xls": "0eb1fd5ddff58ca9086f2beed5eb7f3f099cfd4b588fef15dace1e62babb94e1",
+    "originals/A0101a.xls": "a6194a0920039db2c295fd71b83895ab528df26caee850d7c78eb76cb068b163",
+    "originals/A0101b.xls": "b773f9496c1c20b6966754aa2ac80b2a208a8282c68d60d2c87a2baef7f23fd9",
+    "originals/A0101c.xls": "35e27f5b779b0ed9c032dc4987edcfd6711cf60ecc6bbbb3693d3a6138ead6e3",
+    "originals/A0105.xls": "13dcf3bb23b1b8c80c0001b29d3b8e17cd8e2ee565b1aa25d8084f3d9bc76f0a",
+    "originals/A0106.xls": "3b109d6477f7691a6b64295935792819ac9847ac0193baf4bae07da03e1179f8",
+    "originals/A0302.xls": "d2e8f267917f2de18c7987c227579b169a602d4b7d61636de6a0a16f8aee0ea6",
+    "originals/census7_bulletin_4_sex.html": "51cdbafe70dc3b9ae7d9f23c0e2d7326d9f14a1e1cd5098eeab9c80f4c301158",
+    "originals/census7_bulletin_5_age.html": "4c476739b1bfb533174233c594689dd200db9d122d6c21e65d513e35db11dca6",
+    "originals/census7_bulletin_6_education.html": "d42b21dc3a944ed3ff48fd815aaae76f00cffc36877631a1baac875ec06264d4",
+    "province_structure.csv": "f74dc0d86098b0b5ddaf0a13ea7f75edf8e647c3a5c9b16f7672df317f73f68d"
+  }
+}

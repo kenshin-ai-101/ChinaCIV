@@ -1,0 +1,88 @@
+{
+  "title": "地级单元 GDP 与人均 GDP（英文维基汇编，修订 1370039454）",
+  "publisher": "Wikipedia（第三方汇编，据各省统计年鉴与中经数据）；核对用国家统计局《中国统计年鉴》2022—2024 表 3-9",
+  "homepage": "https://en.wikipedia.org/wiki/List_of_prefecture-level_divisions_of_China_by_GDP",
+  "license": "CC BY-SA 4.0（维基）；政府公开统计资料（年鉴）",
+  "vintage": "各省 2021—2023 年不一（逐省年份见种子 year 列）；直辖市 2022 年",
+  "authority": "第三方（与官方省 GDP 核对）",
+  "notes": "维基原文经 /wiki/…?action=raw&oldid= 取得（/w/api.php 在维基 robots 中对通用爬虫不开放）。年鉴 2022 年起只有图片，省级 GDP 由人工转录为 yearbook_gdp_transcribed.csv，逐行校验三次产业之和。",
+  "name_overrides": {
+    "Aksu Prefecture": "阿克苏地区",
+    "Altay Prefecture": "阿勒泰地区",
+    "Alxa League": "阿拉善盟",
+    "Bayannur": "巴彦淖尔市",
+    "Bayingolin Mongol Autonomous Prefecture": "巴音郭楞蒙古自治州",
+    "Bortala Mongol Autonomous Prefecture": "博尔塔拉蒙古自治州",
+    "Changzhi": "长治市",
+    "Chaoyang, Liaoning": "朝阳市",
+    "Dêqên Tibetan Autonomous Prefecture": "迪庆藏族自治州",
+    "Garzê Tibetan Autonomous Prefecture": "甘孜藏族自治州",
+    "Golog Tibetan Autonomous Prefecture": "果洛藏族自治州",
+    "Haixi Mongol and Tibetan Autonomous Prefecture": "海西蒙古族藏族自治州",
+    "Harbin": "哈尔滨市",
+    "Hinggan League": "兴安盟",
+    "Hohhot": "呼和浩特市",
+    "Hotan Prefecture": "和田地区",
+    "Hulunbuir": "呼伦贝尔市",
+    "Ili Kazakh Autonomous Prefecture": "伊犁哈萨克自治州",
+    "Karamay": "克拉玛依市",
+    "Kashgar Prefecture": "喀什地区",
+    "Kizilsu Kirghiz Autonomous Prefecture": "克孜勒苏柯尔克孜自治州",
+    "Lhasa (prefecture-level city)": "拉萨市",
+    "Luohe": "漯河市",
+    "Lüliang": "吕梁市",
+    "Nagqu": "那曲市",
+    "Ngari Prefecture": "阿里地区",
+    "Ngawa Tibetan and Qiang Autonomous Prefecture": "阿坝藏族羌族自治州",
+    "Nyingchi": "林芝市",
+    "Ordos City": "鄂尔多斯市",
+    "Qamdo": "昌都市",
+    "Qiqihar": "齐齐哈尔市",
+    "Turpan": "吐鲁番市",
+    "Ulanqab": "乌兰察布市",
+    "Xigazê": "日喀则市",
+    "Xilingol League": "锡林郭勒盟",
+    "Ürümqi": "乌鲁木齐市"
+  },
+  "excluded_rows": {
+    "Aksu Prefecture": "GDP 136.9 十亿元、人均 28,714 元与喀什地区完全相同，且复用喀什的引用，属抄录错误；留空"
+  },
+  "originals": {
+    "enwiki_rev1370039454": {
+      "url": "https://en.wikipedia.org/wiki/List_of_prefecture-level_divisions_of_China_by_GDP?action=raw&oldid=1370039454",
+      "file": "originals/enwiki_prefecture_gdp_rev1370039454.wiki",
+      "bytes": 90863,
+      "sha256": "170efde22da4909d4afca804394121ced33d967778c1779f69c30ae91fb865c6",
+      "retrieved_utc": "2026-12-01T05:58:14Z"
+    },
+    "yearbook2022_C03-09": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2022/html/C03-09.jpg",
+      "file": "originals/yearbook2022_C03-09.jpg",
+      "bytes": 527880,
+      "sha256": "ba2553bcf46ba5d12ce42da224d0756b5629cd3a104d122054ae7bd6c59d1236",
+      "retrieved_utc": "2026-12-01T06:01:50Z"
+    },
+    "yearbook2023_C03-09": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2023/html/C03-09.jpg",
+      "file": "originals/yearbook2023_C03-09.jpg",
+      "bytes": 627280,
+      "sha256": "ea730270172974fbb66b92a977810d74662951ced2cc69e3f8bd798b89a13139",
+      "retrieved_utc": "2026-12-01T06:01:52Z"
+    },
+    "yearbook2024_C03-09": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C03-09.jpg",
+      "file": "originals/yearbook2024_C03-09.jpg",
+      "bytes": 525706,
+      "sha256": "05bf391de9d2d9e2e54627960c387824a7b2247c3af536db2ffe59943f91666b",
+      "retrieved_utc": "2026-12-01T06:01:54Z"
+    }
+  },
+  "seed_files": {
+    "originals/enwiki_prefecture_gdp_rev1370039454.wiki": "170efde22da4909d4afca804394121ced33d967778c1779f69c30ae91fb865c6",
+    "originals/yearbook2022_C03-09.jpg": "ba2553bcf46ba5d12ce42da224d0756b5629cd3a104d122054ae7bd6c59d1236",
+    "originals/yearbook2023_C03-09.jpg": "ea730270172974fbb66b92a977810d74662951ced2cc69e3f8bd798b89a13139",
+    "originals/yearbook2024_C03-09.jpg": "05bf391de9d2d9e2e54627960c387824a7b2247c3af536db2ffe59943f91666b",
+    "prefecture_gdp.csv": "658ff3a55aebdd4b5f551c7ff01bb9ba6fb0df26a0927a97c4f704de265e6343",
+    "yearbook_gdp_transcribed.csv": "da6d548f1baabd0509c7292407d0a9037d42598e50625a6c0de7489e57380ce6"
+  }
+}

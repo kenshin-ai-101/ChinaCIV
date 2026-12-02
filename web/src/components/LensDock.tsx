@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 store/useAppStore 的视角、切片与图层状态，依赖 features/lenses/lensConfig 的 LENS_GROUPS、色带与格式化
- * [OUTPUT]: 对外提供 LensDock 组件（右下角视角坞、分组视角菜单、40 柱直方图图例、图层开关、电厂点位图例）
+ * [OUTPUT]: 对外提供 LensDock 组件（右下角视角坞、分组视角菜单、40 柱直方图图例（含省级/地市级口径徽章与注记）、图层开关、电厂点位图例）
  * [POS]: components 中视角交互的唯一入口，被 App 渲染；视角按钮完全由 meta.lenses 与 LENS_GROUPS 驱动，
  *        每组一个按钮，视角增多不会加长坞站
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,7 +8,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
+  BookOpen,
   Building2,
+  Coins,
+  Factory,
+  FlaskConical,
+  Hourglass,
+  Landmark,
+  Scale,
+  Wallet,
+  Zap,
   ChevronUp,
   CloudRain,
   Layers,
@@ -27,6 +36,7 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import {
+  GRANULARITY_LABEL,
   LENS_GROUPS,
   formatMetric,
   lensDomain,
@@ -70,6 +80,15 @@ const DOCK_CHIPS: Record<string, { icon: LucideIcon; label: string; labelEn: str
   seismic_risk: { icon: Activity, label: '地震', labelEn: 'Quakes' },
   typhoon_freq: { icon: Tornado, label: '台风', labelEn: 'Typhoons' },
   hsr_access: { icon: TrainFront, label: '高铁站距离', labelEn: 'HSR Dist.' },
+  aging_65: { icon: Hourglass, label: '老龄化', labelEn: 'Age 65+' },
+  sex_ratio: { icon: Scale, label: '性别比', labelEn: 'Sex Ratio' },
+  urbanization: { icon: Landmark, label: '城镇化', labelEn: 'Urban' },
+  college_pct: { icon: BookOpen, label: '大专+', labelEn: 'College+' },
+  rd_intensity: { icon: FlaskConical, label: 'R&D', labelEn: 'R&D' },
+  income: { icon: Wallet, label: '收入', labelEn: 'Income' },
+  fiscal_per_cap: { icon: Coins, label: '人均财政', labelEn: 'Fiscal/Cap' },
+  gdp_per_cap: { icon: Factory, label: '人均 GDP', labelEn: 'GDP/Cap' },
+  clean_energy_share: { icon: Zap, label: '清洁装机', labelEn: 'Clean Power' },
 };
 
 export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }) => {
@@ -208,8 +227,18 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }
               <div className="font-display text-sm font-bold flex items-center flex-wrap gap-1.5" style={{ color: 'var(--brass-bright)' }}>
                 <span>{isEn ? activeLens.name_en : activeLens.name}</span>
                 {!isEn && <span className="text-[10px] font-normal opacity-60 font-sans">({activeLens.name_en})</span>}
+                {activeLens.granularity && activeLens.granularity !== 'hex' && (
+                  <span className="text-[9.5px] font-sans font-semibold px-1.5 py-px rounded bg-[var(--brass-soft)]">
+                    {L(...(GRANULARITY_LABEL[activeLens.granularity] ?? GRANULARITY_LABEL.hex))}
+                  </span>
+                )}
               </div>
               <p className="text-[10.5px] opacity-75 m-0 mt-0.5 line-clamp-2 leading-snug">{activeLens.description}</p>
+              {(activeLens.note_zh || activeLens.note_en) && (
+                <p className="text-[10px] opacity-70 m-0 mt-0.5 leading-snug" style={{ color: 'var(--brass-bright)' }}>
+                  {isEn ? activeLens.note_en : activeLens.note_zh}
+                </p>
+              )}
             </div>
             <button
               onClick={() => setLens(null)}

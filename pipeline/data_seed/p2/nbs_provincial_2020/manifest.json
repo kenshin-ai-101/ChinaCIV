@@ -1,0 +1,46 @@
+{
+  "title": "2020 年分省地区生产总值、居民人均可支配收入、一般公共预算收入与 R&D 经费",
+  "publisher": "国家统计局（《中国统计年鉴—2021》表 3-9、6-18、7-5；国家统计局 科技部 财政部《2020 年全国科技经费投入统计公报》）",
+  "homepage": "https://www.stats.gov.cn/sj/ndsj/2021/indexch.htm",
+  "license": "政府公开统计资料",
+  "vintage": "2020 年",
+  "authority": "官方",
+  "notes": "data.stats.gov.cn 接口返回 403，改抓年鉴与公报网页（B 类），原件入库。人均财政的分母为七普常住人口。",
+  "originals": {
+    "rd_bulletin_2020": {
+      "url": "https://www.stats.gov.cn/sj/tjgb/rdpcgb/qgkjjftrtjgb/202302/t20230206_1902130.html",
+      "file": "originals/rd_bulletin_2020.html",
+      "bytes": 392083,
+      "sha256": "a2da1e71874c757013c429b2ee29f7d8b9a7355b1c5584cae97364255c11daf0",
+      "retrieved_utc": "2026-12-01T05:41:56Z"
+    },
+    "yearbook2021_C03-09": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C03-09.xls",
+      "file": "originals/yearbook2021_C03-09.xls",
+      "bytes": 36352,
+      "sha256": "9173ce6e71f738135ddfe9fd15254c0e00643999e5d48f5d024dc69ad62b8153",
+      "retrieved_utc": "2026-12-01T05:41:51Z"
+    },
+    "yearbook2021_C06-18": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C06-18.xls",
+      "file": "originals/yearbook2021_C06-18.xls",
+      "bytes": 30208,
+      "sha256": "f2e2f00085169e5761e1294eec4188620ab06a0e16ce871d96cb3b7d4a0928b0",
+      "retrieved_utc": "2026-12-01T05:41:53Z"
+    },
+    "yearbook2021_C07-05": {
+      "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C07-05.xls",
+      "file": "originals/yearbook2021_C07-05.xls",
+      "bytes": 46592,
+      "sha256": "0189f02b609c2aadb0a5df26ea3a31a1324188f96e99f57514344122124000c2",
+      "retrieved_utc": "2026-12-01T05:41:54Z"
+    }
+  },
+  "seed_files": {
+    "originals/rd_bulletin_2020.html": "a2da1e71874c757013c429b2ee29f7d8b9a7355b1c5584cae97364255c11daf0",
+    "originals/yearbook2021_C03-09.xls": "9173ce6e71f738135ddfe9fd15254c0e00643999e5d48f5d024dc69ad62b8153",
+    "originals/yearbook2021_C06-18.xls": "f2e2f00085169e5761e1294eec4188620ab06a0e16ce871d96cb3b7d4a0928b0",
+    "originals/yearbook2021_C07-05.xls": "0189f02b609c2aadb0a5df26ea3a31a1324188f96e99f57514344122124000c2",
+    "province_economy_2020.csv": "0ed3571965780a6abc1f1a9c67018b4a8a389168756b92cd923a3504e4dc2722"
+  }
+}

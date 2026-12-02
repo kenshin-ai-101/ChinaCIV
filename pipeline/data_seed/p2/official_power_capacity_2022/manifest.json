@@ -1,0 +1,196 @@
+{
+  "title": "2022 年分省发电装机容量（各省统计公报）",
+  "publisher": "各省（区、市）统计局与国家统计局调查总队年度统计公报；装机数多注明来自省电力公司",
+  "homepage": "https://www.stats.gov.cn/",
+  "license": "政府公开统计资料",
+  "vintage": "2022 年末",
+  "authority": "官方（覆盖 6 省完整、2 省部分，未发布）",
+  "notes": "福建取省政府网站对公报的转述，甘肃取高台县政府转载，宁夏取自治区贸促会转载，贵州取省机关事务局转载，其余为统计局原页。中电联 cec.org.cn robots.txt 全站禁止，未用。国家能源局只发布分省光伏、风电，缺总装机分母，未入库。",
+  "province_status": {
+    "110000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "120000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "130000": {
+      "status": "missing",
+      "reason": "统计局只给栏目列表，本次未定位到公报正文页"
+    },
+    "140000": {
+      "status": "full"
+    },
+    "150000": {
+      "status": "missing",
+      "reason": "统计局公报页返回 JS 校验页（56 字节），未绕过"
+    },
+    "210000": {
+      "status": "missing",
+      "reason": "统计局只给栏目列表，本次未定位到公报正文页"
+    },
+    "220000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "230000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "310000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "320000": {
+      "status": "missing",
+      "reason": "统计局公报页 HTTP 403（WAF），未绕过"
+    },
+    "330000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "340000": {
+      "status": "partial"
+    },
+    "350000": {
+      "status": "full"
+    },
+    "360000": {
+      "status": "missing",
+      "reason": "省政府页只挂 PDF 附件，本次未取得正文"
+    },
+    "370000": {
+      "status": "partial"
+    },
+    "410000": {
+      "status": "full"
+    },
+    "420000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "430000": {
+      "status": "missing",
+      "reason": "公报网页未写发电装机（装机见省发改委《湖南省能源发展报告2022》，非公报）"
+    },
+    "440000": {
+      "status": "missing",
+      "reason": "公报只写当年新增骨干电源装机，无年末总装机"
+    },
+    "450000": {
+      "status": "missing",
+      "reason": "统计局公报页 HTTP 404"
+    },
+    "460000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "500000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "510000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    },
+    "520000": {
+      "status": "full"
+    },
+    "530000": {
+      "status": "missing",
+      "reason": "省政府公报页 HTTP 404"
+    },
+    "540000": {
+      "status": "missing",
+      "reason": "公报未写发电装机（装机见计划执行报告，非公报）"
+    },
+    "610000": {
+      "status": "missing",
+      "reason": "公报未写发电装机（装机见统计局《2022年陕西省能源产业运行情况》，非公报）"
+    },
+    "620000": {
+      "status": "full"
+    },
+    "630000": {
+      "status": "missing",
+      "reason": "统计局官网未取得公报正文（装机见省能源局《清洁能源发展报告2022》，非公报）"
+    },
+    "640000": {
+      "status": "full"
+    },
+    "650000": {
+      "status": "missing",
+      "reason": "公报未写发电装机"
+    }
+  },
+  "originals": {
+    "bulletin_140000": {
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202303/t20230323_8207321.shtml",
+      "file": "originals/bulletin2022_140000.html",
+      "bytes": 87431,
+      "sha256": "ad98eaa4c1743ce40d41d0f7bcec0e0544836c1029b0364e938e0759319a500d",
+      "retrieved_utc": "2026-12-01T06:39:50Z"
+    },
+    "bulletin_340000": {
+      "url": "http://tjj.ah.gov.cn/ssah/qwfbjd/tjgb/sjtjgb/147903181.html",
+      "file": "originals/bulletin2022_340000.html",
+      "bytes": 369260,
+      "sha256": "cba397304dc88b5ea8d4b756f834af816c23680bfb799a12279fa3ddfe7c7c3b",
+      "retrieved_utc": "2026-12-01T06:39:52Z"
+    },
+    "bulletin_350000": {
+      "url": "https://www.fujian.gov.cn/xwdt/fjyw/202303/t20230323_6135347.htm",
+      "file": "originals/bulletin2022_350000.html",
+      "bytes": 307557,
+      "sha256": "76a4fced5772b117f56aa1c2dfcec5522dc29b450ebef13802e789cdeb3451f9",
+      "retrieved_utc": "2026-12-01T06:39:53Z"
+    },
+    "bulletin_370000": {
+      "url": "http://tjj.shandong.gov.cn/art/2023/3/2/art_6196_10303466.html",
+      "file": "originals/bulletin2022_370000.html",
+      "bytes": 45811,
+      "sha256": "c28782ee3a70496da21059e434e1a3f415f2f80522ce7d47d829f74beb64fff6",
+      "retrieved_utc": "2026-12-01T06:39:54Z"
+    },
+    "bulletin_410000": {
+      "url": "https://tjj.henan.gov.cn/2023/03-22/2711851.html",
+      "file": "originals/bulletin2022_410000.html",
+      "bytes": 56179,
+      "sha256": "a0a41668f1a9c7ddf03d758224b8b397bf21ef26a1ebc71395069a2438d0f152",
+      "retrieved_utc": "2026-12-01T06:39:56Z"
+    },
+    "bulletin_520000": {
+      "url": "https://jdglj.guizhou.gov.cn/zwgk/zfxxgk/fdzdgknr/tzgg/202305/t20230519_79808448.html",
+      "file": "originals/bulletin2022_520000.html",
+      "bytes": 366042,
+      "sha256": "519f8e71f3138a91c6f2c021b0ae7e269745330c04f88b78944de6df18a8672f",
+      "retrieved_utc": "2026-12-01T06:39:58Z"
+    },
+    "bulletin_620000": {
+      "url": "http://www.gsht.gov.cn/zfxxgk/fdzdgknr/tjxx/TJGB/art/2023/art_953949851ba342558db65c1aa0a26436.html",
+      "file": "originals/bulletin2022_620000.html",
+      "bytes": 34137,
+      "sha256": "31051488211eddf42a13c31cc0172bf168e91b388cf2cc4e6a0bbca0b403c93e",
+      "retrieved_utc": "2026-12-01T06:39:59Z"
+    },
+    "bulletin_640000": {
+      "url": "https://nxccpit.nx.gov.cn/xwzx/zzqxx/202304/t20230426_4047068.html",
+      "file": "originals/bulletin2022_640000.html",
+      "bytes": 130086,
+      "sha256": "f7098ebe0ed020e141988fce7b1e5d8b4adda96d81a0418b30d2124f38433d0a",
+      "retrieved_utc": "2026-12-01T06:40:01Z"
+    }
+  },
+  "seed_files": {
+    "originals/bulletin2022_140000.html": "ad98eaa4c1743ce40d41d0f7bcec0e0544836c1029b0364e938e0759319a500d",
+    "originals/bulletin2022_340000.html": "cba397304dc88b5ea8d4b756f834af816c23680bfb799a12279fa3ddfe7c7c3b",
+    "originals/bulletin2022_350000.html": "76a4fced5772b117f56aa1c2dfcec5522dc29b450ebef13802e789cdeb3451f9",
+    "originals/bulletin2022_370000.html": "c28782ee3a70496da21059e434e1a3f415f2f80522ce7d47d829f74beb64fff6",
+    "originals/bulletin2022_410000.html": "a0a41668f1a9c7ddf03d758224b8b397bf21ef26a1ebc71395069a2438d0f152",
+    "originals/bulletin2022_520000.html": "519f8e71f3138a91c6f2c021b0ae7e269745330c04f88b78944de6df18a8672f",
+    "originals/bulletin2022_620000.html": "31051488211eddf42a13c31cc0172bf168e91b388cf2cc4e6a0bbca0b403c93e",
+    "originals/bulletin2022_640000.html": "f7098ebe0ed020e141988fce7b1e5d8b4adda96d81a0418b30d2124f38433d0a",
+    "province_capacity_2022.csv": "df579c338cf97e41b872f43552485bfe39d22e7f6da6beeb8033711ebaec0b91"
+  }
+}

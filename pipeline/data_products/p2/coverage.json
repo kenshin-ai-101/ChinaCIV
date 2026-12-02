@@ -1,0 +1,1007 @@
+{
+  "grid_input_digest": "8603ca99b2ade0e2b4083ecd118a8711c2aee29b34db85e2d43f4809cfa1c9f1",
+  "seed_files": {
+    "nbs_census7_structure": {
+      "originals/A0101.xls": "0eb1fd5ddff58ca9086f2beed5eb7f3f099cfd4b588fef15dace1e62babb94e1",
+      "originals/A0101a.xls": "a6194a0920039db2c295fd71b83895ab528df26caee850d7c78eb76cb068b163",
+      "originals/A0101b.xls": "b773f9496c1c20b6966754aa2ac80b2a208a8282c68d60d2c87a2baef7f23fd9",
+      "originals/A0101c.xls": "35e27f5b779b0ed9c032dc4987edcfd6711cf60ecc6bbbb3693d3a6138ead6e3",
+      "originals/A0105.xls": "13dcf3bb23b1b8c80c0001b29d3b8e17cd8e2ee565b1aa25d8084f3d9bc76f0a",
+      "originals/A0106.xls": "3b109d6477f7691a6b64295935792819ac9847ac0193baf4bae07da03e1179f8",
+      "originals/A0302.xls": "d2e8f267917f2de18c7987c227579b169a602d4b7d61636de6a0a16f8aee0ea6",
+      "originals/census7_bulletin_4_sex.html": "51cdbafe70dc3b9ae7d9f23c0e2d7326d9f14a1e1cd5098eeab9c80f4c301158",
+      "originals/census7_bulletin_5_age.html": "4c476739b1bfb533174233c594689dd200db9d122d6c21e65d513e35db11dca6",
+      "originals/census7_bulletin_6_education.html": "d42b21dc3a944ed3ff48fd815aaae76f00cffc36877631a1baac875ec06264d4",
+      "province_structure.csv": "f74dc0d86098b0b5ddaf0a13ea7f75edf8e647c3a5c9b16f7672df317f73f68d"
+    },
+    "nbs_provincial_2020": {
+      "originals/rd_bulletin_2020.html": "a2da1e71874c757013c429b2ee29f7d8b9a7355b1c5584cae97364255c11daf0",
+      "originals/yearbook2021_C03-09.xls": "9173ce6e71f738135ddfe9fd15254c0e00643999e5d48f5d024dc69ad62b8153",
+      "originals/yearbook2021_C06-18.xls": "f2e2f00085169e5761e1294eec4188620ab06a0e16ce871d96cb3b7d4a0928b0",
+      "originals/yearbook2021_C07-05.xls": "0189f02b609c2aadb0a5df26ea3a31a1324188f96e99f57514344122124000c2",
+      "province_economy_2020.csv": "0ed3571965780a6abc1f1a9c67018b4a8a389168756b92cd923a3504e4dc2722"
+    },
+    "wiki_prefecture_gdp": {
+      "originals/enwiki_prefecture_gdp_rev1370039454.wiki": "170efde22da4909d4afca804394121ced33d967778c1779f69c30ae91fb865c6",
+      "originals/yearbook2022_C03-09.jpg": "ba2553bcf46ba5d12ce42da224d0756b5629cd3a104d122054ae7bd6c59d1236",
+      "originals/yearbook2023_C03-09.jpg": "ea730270172974fbb66b92a977810d74662951ced2cc69e3f8bd798b89a13139",
+      "originals/yearbook2024_C03-09.jpg": "05bf391de9d2d9e2e54627960c387824a7b2247c3af536db2ffe59943f91666b",
+      "prefecture_gdp.csv": "658ff3a55aebdd4b5f551c7ff01bb9ba6fb0df26a0927a97c4f704de265e6343",
+      "yearbook_gdp_transcribed.csv": "da6d548f1baabd0509c7292407d0a9037d42598e50625a6c0de7489e57380ce6"
+    },
+    "official_power_capacity_2022": {
+      "originals/bulletin2022_140000.html": "ad98eaa4c1743ce40d41d0f7bcec0e0544836c1029b0364e938e0759319a500d",
+      "originals/bulletin2022_340000.html": "cba397304dc88b5ea8d4b756f834af816c23680bfb799a12279fa3ddfe7c7c3b",
+      "originals/bulletin2022_350000.html": "76a4fced5772b117f56aa1c2dfcec5522dc29b450ebef13802e789cdeb3451f9",
+      "originals/bulletin2022_370000.html": "c28782ee3a70496da21059e434e1a3f415f2f80522ce7d47d829f74beb64fff6",
+      "originals/bulletin2022_410000.html": "a0a41668f1a9c7ddf03d758224b8b397bf21ef26a1ebc71395069a2438d0f152",
+      "originals/bulletin2022_520000.html": "519f8e71f3138a91c6f2c021b0ae7e269745330c04f88b78944de6df18a8672f",
+      "originals/bulletin2022_620000.html": "31051488211eddf42a13c31cc0172bf168e91b388cf2cc4e6a0bbca0b403c93e",
+      "originals/bulletin2022_640000.html": "f7098ebe0ed020e141988fce7b1e5d8b4adda96d81a0418b30d2124f38433d0a",
+      "province_capacity_2022.csv": "df579c338cf97e41b872f43552485bfe39d22e7f6da6beeb8033711ebaec0b91"
+    }
+  },
+  "parquet_sha256": {
+    "hex_lenses": "6c62172edd97c559bea763d742cbfa9db7763be039ac7480daef3ef16a5c907f"
+  },
+  "lenses": {
+    "aging_65": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 0.057,
+      "p05": 0.057,
+      "p50": 0.122,
+      "p95": 0.169,
+      "p98": 0.171,
+      "min": 0.057,
+      "max": 0.174
+    },
+    "urbanization": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 0.357,
+      "p05": 0.357,
+      "p50": 0.583,
+      "p95": 0.721,
+      "p98": 0.741,
+      "min": 0.357,
+      "max": 0.893
+    },
+    "sex_ratio": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 99.695,
+      "p05": 100.345,
+      "p50": 104.973,
+      "p95": 110.324,
+      "p98": 113.079,
+      "min": 99.695,
+      "max": 113.079
+    },
+    "college_pct": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 0.108,
+      "p05": 0.11,
+      "p50": 0.149,
+      "p95": 0.187,
+      "p98": 0.187,
+      "min": 0.108,
+      "max": 0.42
+    },
+    "income": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 20335.0,
+      "p05": 21744.0,
+      "p50": 24810.0,
+      "p95": 37202.0,
+      "p98": 43390.0,
+      "min": 20335.0,
+      "max": 72232.0
+    },
+    "fiscal_per_cap": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 3425.193,
+      "p05": 3495.427,
+      "p50": 5714.066,
+      "p95": 8529.198,
+      "p98": 10689.324,
+      "min": 3425.193,
+      "max": 28331.51
+    },
+    "rd_intensity": {
+      "hexes": 18256,
+      "no_data": 105,
+      "zero": 0,
+      "p02": 0.002,
+      "p05": 0.002,
+      "p50": 0.009,
+      "p95": 0.024,
+      "p98": 0.031,
+      "min": 0.002,
+      "max": 0.064
+    },
+    "gdp_per_cap": {
+      "hexes": 17755,
+      "no_data": 606,
+      "zero": 0,
+      "p02": 16997.0,
+      "p05": 23548.0,
+      "p50": 61876.0,
+      "p95": 179907.0,
+      "p98": 179949.0,
+      "min": 16997.0,
+      "max": 256908.0
+    }
+  },
+  "sources": {
+    "nbs_census7_structure": {
+      "checks": {
+        "provinces": 31,
+        "residents": 1409778724,
+        "residents_equal_m2_county_seed": true,
+        "aging_65_equal_bulletin_5_2": true,
+        "sex_ratio_equal_bulletin_4_1": true,
+        "college_per_100k_equal_bulletin_6_1": true
+      },
+      "province_values": {
+        "110000": {
+          "aging_65": 0.133013,
+          "urbanization": 0.875456,
+          "sex_ratio": 104.65226,
+          "college_pct": 0.419803
+        },
+        "120000": {
+          "aging_65": 0.147533,
+          "urbanization": 0.846995,
+          "sex_ratio": 106.306877,
+          "college_pct": 0.269403
+        },
+        "130000": {
+          "aging_65": 0.139229,
+          "urbanization": 0.600675,
+          "sex_ratio": 102.024766,
+          "college_pct": 0.124177
+        },
+        "140000": {
+          "aging_65": 0.129016,
+          "urbanization": 0.625264,
+          "sex_ratio": 104.059971,
+          "college_pct": 0.173575
+        },
+        "150000": {
+          "aging_65": 0.130521,
+          "urbanization": 0.674763,
+          "sex_ratio": 104.258519,
+          "college_pct": 0.18688
+        },
+        "210000": {
+          "aging_65": 0.174154,
+          "urbanization": 0.721413,
+          "sex_ratio": 99.698287,
+          "college_pct": 0.182157
+        },
+        "220000": {
+          "aging_65": 0.156073,
+          "urbanization": 0.626375,
+          "sex_ratio": 99.694611,
+          "college_pct": 0.167383
+        },
+        "230000": {
+          "aging_65": 0.156134,
+          "urbanization": 0.656127,
+          "sex_ratio": 100.345008,
+          "college_pct": 0.147926
+        },
+        "310000": {
+          "aging_65": 0.162801,
+          "urbanization": 0.892987,
+          "sex_ratio": 107.332029,
+          "college_pct": 0.338718
+        },
+        "320000": {
+          "aging_65": 0.161969,
+          "urbanization": 0.734441,
+          "sex_ratio": 103.152609,
+          "college_pct": 0.186633
+        },
+        "330000": {
+          "aging_65": 0.132673,
+          "urbanization": 0.721701,
+          "sex_ratio": 109.040618,
+          "college_pct": 0.169904
+        },
+        "340000": {
+          "aging_65": 0.150087,
+          "urbanization": 0.583266,
+          "sex_ratio": 103.942073,
+          "college_pct": 0.132804
+        },
+        "350000": {
+          "aging_65": 0.110977,
+          "urbanization": 0.687462,
+          "sex_ratio": 106.941689,
+          "college_pct": 0.14148
+        },
+        "360000": {
+          "aging_65": 0.118858,
+          "urbanization": 0.604369,
+          "sex_ratio": 106.622882,
+          "college_pct": 0.118966
+        },
+        "370000": {
+          "aging_65": 0.151329,
+          "urbanization": 0.630512,
+          "sex_ratio": 102.671767,
+          "college_pct": 0.143838
+        },
+        "410000": {
+          "aging_65": 0.134875,
+          "urbanization": 0.554302,
+          "sex_ratio": 100.603997,
+          "college_pct": 0.117444
+        },
+        "420000": {
+          "aging_65": 0.14587,
+          "urbanization": 0.628896,
+          "sex_ratio": 105.833945,
+          "college_pct": 0.155016
+        },
+        "430000": {
+          "aging_65": 0.148124,
+          "urbanization": 0.587648,
+          "sex_ratio": 104.765857,
+          "college_pct": 0.122391
+        },
+        "440000": {
+          "aging_65": 0.085809,
+          "urbanization": 0.741483,
+          "sex_ratio": 113.079017,
+          "college_pct": 0.156992
+        },
+        "450000": {
+          "aging_65": 0.121973,
+          "urbanization": 0.542044,
+          "sex_ratio": 107.044565,
+          "college_pct": 0.108057
+        },
+        "460000": {
+          "aging_65": 0.104303,
+          "urbanization": 0.602702,
+          "sex_ratio": 112.857065,
+          "college_pct": 0.139189
+        },
+        "500000": {
+          "aging_65": 0.170761,
+          "urbanization": 0.694575,
+          "sex_ratio": 102.208595,
+          "college_pct": 0.154121
+        },
+        "510000": {
+          "aging_65": 0.169317,
+          "urbanization": 0.567266,
+          "sex_ratio": 102.185736,
+          "college_pct": 0.132666
+        },
+        "520000": {
+          "aging_65": 0.115566,
+          "urbanization": 0.531504,
+          "sex_ratio": 104.499361,
+          "college_pct": 0.109519
+        },
+        "530000": {
+          "aging_65": 0.107463,
+          "urbanization": 0.500507,
+          "sex_ratio": 107.164059,
+          "college_pct": 0.11601
+        },
+        "540000": {
+          "aging_65": 0.056732,
+          "urbanization": 0.357294,
+          "sex_ratio": 110.324287,
+          "college_pct": 0.110189
+        },
+        "610000": {
+          "aging_65": 0.133234,
+          "urbanization": 0.626622,
+          "sex_ratio": 104.786844,
+          "college_pct": 0.183967
+        },
+        "620000": {
+          "aging_65": 0.125813,
+          "urbanization": 0.522279,
+          "sex_ratio": 103.101458,
+          "college_pct": 0.145059
+        },
+        "630000": {
+          "aging_65": 0.086782,
+          "urbanization": 0.600842,
+          "sex_ratio": 104.973338,
+          "college_pct": 0.148802
+        },
+        "640000": {
+          "aging_65": 0.09619,
+          "urbanization": 0.649574,
+          "sex_ratio": 103.826623,
+          "college_pct": 0.1734
+        },
+        "650000": {
+          "aging_65": 0.07759,
+          "urbanization": 0.565273,
+          "sex_ratio": 106.852436,
+          "college_pct": 0.165355
+        }
+      }
+    },
+    "nbs_provincial_2020": {
+      "checks": {
+        "year": 2020,
+        "fiscal_revenue_sum_yi": 100143.18,
+        "fiscal_revenue_local_total_yi": 100143.1638,
+        "rd_sum_yi": 24393.2,
+        "rd_national_yi": 24393.1,
+        "rd_over_yearbook_gdp_minus_bulletin_pp": {
+          "110000": 0.004,
+          "120000": 0.004,
+          "130000": 0.002,
+          "140000": -0.004,
+          "150000": -0.002,
+          "210000": -0.004,
+          "220000": -0.004,
+          "230000": 0.004,
+          "310000": 0.005,
+          "320000": -0.004,
+          "330000": -0.001,
+          "340000": 0.003,
+          "350000": -0.001,
+          "360000": -0.004,
+          "370000": -0.0,
+          "410000": -0.001,
+          "420000": 0.004,
+          "430000": 0.001,
+          "440000": 0.002,
+          "450000": 0.002,
+          "460000": 0.002,
+          "500000": -0.003,
+          "510000": 0.001,
+          "520000": -0.003,
+          "530000": 0.003,
+          "540000": 0.001,
+          "610000": -0.005,
+          "620000": -0.004,
+          "630000": -0.001,
+          "640000": 0.0,
+          "650000": -0.004
+        }
+      },
+      "province_values": {
+        "110000": {
+          "income": 69434.0,
+          "fiscal_per_cap": 25048.491317,
+          "rd_intensity": 0.0644
+        },
+        "120000": {
+          "income": 43854.0,
+          "fiscal_per_cap": 13869.239519,
+          "rd_intensity": 0.0344
+        },
+        "130000": {
+          "income": 27136.0,
+          "fiscal_per_cap": 5128.599313,
+          "rd_intensity": 0.0175
+        },
+        "140000": {
+          "income": 25214.0,
+          "fiscal_per_cap": 6577.486704,
+          "rd_intensity": 0.012
+        },
+        "150000": {
+          "income": 31497.0,
+          "fiscal_per_cap": 8529.197803,
+          "rd_intensity": 0.0093
+        },
+        "210000": {
+          "income": 32738.0,
+          "fiscal_per_cap": 6235.412697,
+          "rd_intensity": 0.0219
+        },
+        "220000": {
+          "income": 25751.0,
+          "fiscal_per_cap": 4507.122431,
+          "rd_intensity": 0.013
+        },
+        "230000": {
+          "income": 24902.0,
+          "fiscal_per_cap": 3618.545732,
+          "rd_intensity": 0.0126
+        },
+        "310000": {
+          "income": 72232.0,
+          "fiscal_per_cap": 28331.509582,
+          "rd_intensity": 0.0417
+        },
+        "320000": {
+          "income": 43390.0,
+          "fiscal_per_cap": 10689.323984,
+          "rd_intensity": 0.0293
+        },
+        "330000": {
+          "income": 52397.0,
+          "fiscal_per_cap": 11225.81813,
+          "rd_intensity": 0.0288
+        },
+        "340000": {
+          "income": 28103.0,
+          "fiscal_per_cap": 5269.800234,
+          "rd_intensity": 0.0228
+        },
+        "350000": {
+          "income": 37202.0,
+          "fiscal_per_cap": 7412.213831,
+          "rd_intensity": 0.0192
+        },
+        "360000": {
+          "income": 28017.0,
+          "fiscal_per_cap": 5549.05011,
+          "rd_intensity": 0.0168
+        },
+        "370000": {
+          "income": 32886.0,
+          "fiscal_per_cap": 6461.237632,
+          "rd_intensity": 0.023
+        },
+        "410000": {
+          "income": 24810.0,
+          "fiscal_per_cap": 4195.459393,
+          "rd_intensity": 0.0164
+        },
+        "420000": {
+          "income": 27881.0,
+          "fiscal_per_cap": 4348.794461,
+          "rd_intensity": 0.0231
+        },
+        "430000": {
+          "income": 29380.0,
+          "fiscal_per_cap": 4528.05502,
+          "rd_intensity": 0.0215
+        },
+        "440000": {
+          "income": 41029.0,
+          "fiscal_per_cap": 10256.005535,
+          "rd_intensity": 0.0314
+        },
+        "450000": {
+          "income": 24562.0,
+          "fiscal_per_cap": 3425.193435,
+          "rd_intensity": 0.0078
+        },
+        "460000": {
+          "income": 27904.0,
+          "fiscal_per_cap": 8094.843964,
+          "rd_intensity": 0.0066
+        },
+        "500000": {
+          "income": 30824.0,
+          "fiscal_per_cap": 6535.345382,
+          "rd_intensity": 0.0211
+        },
+        "510000": {
+          "income": 26522.0,
+          "fiscal_per_cap": 5092.198176,
+          "rd_intensity": 0.0217
+        },
+        "520000": {
+          "income": 21795.0,
+          "fiscal_per_cap": 4633.559313,
+          "rd_intensity": 0.0091
+        },
+        "530000": {
+          "income": 23295.0,
+          "fiscal_per_cap": 4483.631469,
+          "rd_intensity": 0.01
+        },
+        "540000": {
+          "income": 21744.0,
+          "fiscal_per_cap": 6057.673858,
+          "rd_intensity": 0.0023
+        },
+        "610000": {
+          "income": 26226.0,
+          "fiscal_per_cap": 5710.516474,
+          "rd_intensity": 0.0242
+        },
+        "620000": {
+          "income": 20335.0,
+          "fiscal_per_cap": 3495.427287,
+          "rd_intensity": 0.0122
+        },
+        "630000": {
+          "income": 24037.0,
+          "fiscal_per_cap": 5030.252583,
+          "rd_intensity": 0.0071
+        },
+        "640000": {
+          "income": 25735.0,
+          "fiscal_per_cap": 5823.408982,
+          "rd_intensity": 0.0152
+        },
+        "650000": {
+          "income": 23845.0,
+          "fiscal_per_cap": 5714.065784,
+          "rd_intensity": 0.0045
+        }
+      }
+    },
+    "wiki_prefecture_gdp": {
+      "rows": 336,
+      "wiki_revision": 1370039454,
+      "years": {
+        "2019": 1,
+        "2021": 35,
+        "2022": 276,
+        "2023": 24
+      },
+      "excluded": {
+        "阿克苏地区": "GDP 136.9 十亿元、人均 28,714 元与喀什地区完全相同，且复用喀什的引用，属抄录错误；留空"
+      },
+      "prefectures_without_value": [
+        "三沙市",
+        "阿克苏地区"
+      ],
+      "province_checks": {
+        "130000": {
+          "province": "河北",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 11,
+          "excluded": [],
+          "sum_gdp_yi": 42722.0,
+          "official_gdp_yi": 42370.4,
+          "gap_yi": 351.6,
+          "gap_pct": 0.83
+        },
+        "140000": {
+          "province": "山西",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 11,
+          "excluded": [],
+          "sum_gdp_yi": 25634.0,
+          "official_gdp_yi": 25642.6,
+          "gap_yi": -8.6,
+          "gap_pct": -0.03
+        },
+        "150000": {
+          "province": "内蒙古",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 12,
+          "excluded": [],
+          "sum_gdp_yi": 23082.0,
+          "official_gdp_yi": 23158.6,
+          "gap_yi": -76.6,
+          "gap_pct": -0.33
+        },
+        "210000": {
+          "province": "辽宁",
+          "years": [
+            "2023"
+          ],
+          "prefectures": 14,
+          "excluded": [],
+          "sum_gdp_yi": 30066.0,
+          "official_gdp_yi": 30209.4,
+          "gap_yi": -143.4,
+          "gap_pct": -0.47
+        },
+        "220000": {
+          "province": "吉林",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 9,
+          "excluded": [],
+          "sum_gdp_yi": 12766.0,
+          "official_gdp_yi": 13070.2,
+          "gap_yi": -304.2,
+          "gap_pct": -2.33
+        },
+        "230000": {
+          "province": "黑龙江",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 13,
+          "excluded": [],
+          "sum_gdp_yi": 15901.0,
+          "official_gdp_yi": 15901.0,
+          "gap_yi": 0.0,
+          "gap_pct": 0.0
+        },
+        "320000": {
+          "province": "江苏",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 13,
+          "excluded": [],
+          "sum_gdp_yi": 123568.0,
+          "official_gdp_yi": 122875.6,
+          "gap_yi": 692.4,
+          "gap_pct": 0.56
+        },
+        "330000": {
+          "province": "浙江",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 11,
+          "excluded": [],
+          "sum_gdp_yi": 77815.0,
+          "official_gdp_yi": 77715.4,
+          "gap_yi": 99.6,
+          "gap_pct": 0.13
+        },
+        "340000": {
+          "province": "安徽",
+          "years": [
+            "2021"
+          ],
+          "prefectures": 16,
+          "excluded": [],
+          "sum_gdp_yi": 42939.0,
+          "official_gdp_yi": 42959.2,
+          "gap_yi": -20.2,
+          "gap_pct": -0.05
+        },
+        "350000": {
+          "province": "福建",
+          "years": [
+            "2022",
+            "2023"
+          ],
+          "prefectures": 9,
+          "excluded": [],
+          "subtotals_by_year": {
+            "2022": 16241.0,
+            "2023": 37953.0
+          },
+          "not_comparable": "省内年份不一"
+        },
+        "360000": {
+          "province": "江西",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 11,
+          "excluded": [],
+          "sum_gdp_yi": 32076.0,
+          "official_gdp_yi": 32074.7,
+          "gap_yi": 1.3,
+          "gap_pct": 0.0
+        },
+        "370000": {
+          "province": "山东",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 16,
+          "excluded": [],
+          "sum_gdp_yi": 87435.0,
+          "official_gdp_yi": 87435.1,
+          "gap_yi": -0.1,
+          "gap_pct": -0.0
+        },
+        "410000": {
+          "province": "河南",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 17,
+          "excluded": [],
+          "sum_gdp_yi": 59409.0,
+          "official_gdp_yi": 61345.1,
+          "gap_yi": -1936.1,
+          "gap_pct": -3.16
+        },
+        "420000": {
+          "province": "湖北",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 13,
+          "excluded": [],
+          "sum_gdp_yi": 51151.0,
+          "official_gdp_yi": 53734.9,
+          "gap_yi": -2583.9,
+          "gap_pct": -4.81
+        },
+        "430000": {
+          "province": "湖南",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 14,
+          "excluded": [],
+          "sum_gdp_yi": 48673.0,
+          "official_gdp_yi": 48670.4,
+          "gap_yi": 2.6,
+          "gap_pct": 0.01
+        },
+        "440000": {
+          "province": "广东",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 21,
+          "excluded": [],
+          "sum_gdp_yi": 129117.0,
+          "official_gdp_yi": 129118.6,
+          "gap_yi": -1.6,
+          "gap_pct": -0.0
+        },
+        "450000": {
+          "province": "广西",
+          "years": [
+            "2021"
+          ],
+          "prefectures": 14,
+          "excluded": [],
+          "sum_gdp_yi": 24741.0,
+          "official_gdp_yi": 24740.9,
+          "gap_yi": 0.1,
+          "gap_pct": 0.0
+        },
+        "460000": {
+          "province": "海南",
+          "years": [
+            "2021"
+          ],
+          "prefectures": 3,
+          "excluded": [],
+          "sum_gdp_yi": 3724.0,
+          "official_gdp_yi": 6475.2,
+          "gap_yi": -2751.2,
+          "gap_pct": -42.49
+        },
+        "510000": {
+          "province": "四川",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 21,
+          "excluded": [],
+          "sum_gdp_yi": 56752.0,
+          "official_gdp_yi": 56749.8,
+          "gap_yi": 2.2,
+          "gap_pct": 0.0
+        },
+        "520000": {
+          "province": "贵州",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 9,
+          "excluded": [],
+          "sum_gdp_yi": 20165.0,
+          "official_gdp_yi": 20164.6,
+          "gap_yi": 0.4,
+          "gap_pct": 0.0
+        },
+        "530000": {
+          "province": "云南",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 16,
+          "excluded": [],
+          "sum_gdp_yi": 28950.0,
+          "official_gdp_yi": 28954.2,
+          "gap_yi": -4.2,
+          "gap_pct": -0.01
+        },
+        "540000": {
+          "province": "西藏",
+          "years": [
+            "2021",
+            "2022",
+            "2023"
+          ],
+          "prefectures": 7,
+          "excluded": [],
+          "subtotals_by_year": {
+            "2021": 81.0,
+            "2022": 1759.0,
+            "2023": 334.0
+          },
+          "not_comparable": "省内年份不一"
+        },
+        "610000": {
+          "province": "陕西",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 10,
+          "excluded": [],
+          "sum_gdp_yi": 32608.0,
+          "official_gdp_yi": 32772.7,
+          "gap_yi": -164.7,
+          "gap_pct": -0.5
+        },
+        "620000": {
+          "province": "甘肃",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 14,
+          "excluded": [],
+          "sum_gdp_yi": 11203.0,
+          "official_gdp_yi": 11201.6,
+          "gap_yi": 1.4,
+          "gap_pct": 0.01
+        },
+        "630000": {
+          "province": "青海",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 8,
+          "excluded": [],
+          "sum_gdp_yi": 3588.0,
+          "official_gdp_yi": 3610.1,
+          "gap_yi": -22.1,
+          "gap_pct": -0.61
+        },
+        "640000": {
+          "province": "宁夏",
+          "years": [
+            "2022"
+          ],
+          "prefectures": 5,
+          "excluded": [],
+          "sum_gdp_yi": 5070.0,
+          "official_gdp_yi": 5069.6,
+          "gap_yi": 0.4,
+          "gap_pct": 0.01
+        },
+        "650000": {
+          "province": "新疆",
+          "years": [
+            "2019",
+            "2021",
+            "2022",
+            "2023"
+          ],
+          "prefectures": 14,
+          "excluded": [
+            "Aksu Prefecture"
+          ],
+          "subtotals_by_year": {
+            "2019": 1191.0,
+            "2021": 448.0,
+            "2022": 6430.0,
+            "2023": 8626.0
+          },
+          "not_comparable": "省内年份不一"
+        }
+      }
+    },
+    "official_power_capacity_2022": {
+      "year": 2022,
+      "full": 6,
+      "partial": 2,
+      "missing": 23,
+      "published": false,
+      "missing_reasons": {
+        "北京": "公报未写发电装机",
+        "天津": "公报未写发电装机",
+        "河北": "统计局只给栏目列表，本次未定位到公报正文页",
+        "内蒙古": "统计局公报页返回 JS 校验页（56 字节），未绕过",
+        "辽宁": "统计局只给栏目列表，本次未定位到公报正文页",
+        "吉林": "公报未写发电装机",
+        "黑龙江": "公报未写发电装机",
+        "上海": "公报未写发电装机",
+        "江苏": "统计局公报页 HTTP 403（WAF），未绕过",
+        "浙江": "公报未写发电装机",
+        "江西": "省政府页只挂 PDF 附件，本次未取得正文",
+        "湖北": "公报未写发电装机",
+        "湖南": "公报网页未写发电装机（装机见省发改委《湖南省能源发展报告2022》，非公报）",
+        "广东": "公报只写当年新增骨干电源装机，无年末总装机",
+        "广西": "统计局公报页 HTTP 404",
+        "海南": "公报未写发电装机",
+        "重庆": "公报未写发电装机",
+        "四川": "公报未写发电装机",
+        "云南": "省政府公报页 HTTP 404",
+        "西藏": "公报未写发电装机（装机见计划执行报告，非公报）",
+        "陕西": "公报未写发电装机（装机见统计局《2022年陕西省能源产业运行情况》，非公报）",
+        "青海": "统计局官网未取得公报正文（装机见省能源局《清洁能源发展报告2022》，非公报）",
+        "新疆": "公报未写发电装机"
+      },
+      "official_vs_wri": {
+        "140000": {
+          "province": "山西",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 120795.0,
+          "official_2022_clean_share": 0.3508,
+          "wri_total_mw": 68526.0,
+          "wri_clean_share": 0.0835
+        },
+        "340000": {
+          "province": "安徽",
+          "status": "partial",
+          "basis": "新能源和可再生能源/总装机（火电只给燃煤口径）",
+          "official_2022_total_mw": 92190.0,
+          "official_2022_clean_share": 0.3917,
+          "wri_total_mw": 53053.2,
+          "wri_clean_share": 0.0816
+        },
+        "350000": {
+          "province": "福建",
+          "status": "full",
+          "basis": "(水+核+风+光)/总装机",
+          "official_2022_total_mw": 75310.0,
+          "official_2022_clean_share": 0.5107,
+          "wri_total_mw": 44007.5,
+          "wri_clean_share": 0.3334
+        },
+        "370000": {
+          "province": "山东",
+          "status": "partial",
+          "basis": "可再生能源占比（公报原值，不含核电）",
+          "official_2022_total_mw": null,
+          "official_2022_clean_share": 0.38,
+          "wri_total_mw": 86734.5,
+          "wri_clean_share": 0.0641
+        },
+        "410000": {
+          "province": "河南",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 119466.6,
+          "official_2022_clean_share": 0.3913,
+          "wri_total_mw": 64824.4,
+          "wri_clean_share": 0.0789
+        },
+        "520000": {
+          "province": "贵州",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 80872.7,
+          "official_2022_clean_share": 0.531,
+          "wri_total_mw": 44022.0,
+          "wri_clean_share": 0.3194
+        },
+        "620000": {
+          "province": "甘肃",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 67808.0,
+          "official_2022_clean_share": 0.6589,
+          "wri_total_mw": 41767.6,
+          "wri_clean_share": 0.5034
+        },
+        "640000": {
+          "province": "宁夏",
+          "status": "full",
+          "basis": "1−火电/总装机",
+          "official_2022_total_mw": 64745.0,
+          "official_2022_clean_share": 0.4897,
+          "wri_total_mw": 30676.6,
+          "wri_clean_share": 0.2834
+        }
+      }
+    }
+  }
+}

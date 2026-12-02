@@ -1,6 +1,12 @@
+/**
+ * [INPUT]: 依赖 engine/picking 的 PickedItem，依赖 features/lenses/lensConfig 的格式化与 GRANULARITY_LABEL，依赖 i18n
+ * [OUTPUT]: 对外提供 MapTooltip 组件（城市与六边形悬停框）
+ * [POS]: components 的悬停信息卡，被 App 渲染；当前视角值旁显示口径徽章，地市 GDP 等逐省年份不一的视角显示该省年份
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import React from 'react';
 import type { PickedItem } from '../engine/picking';
-import { formatGdpCny, formatMetric, formatPopZh } from '../features/lenses/lensConfig';
+import { GRANULARITY_LABEL, formatGdpCny, formatMetric, formatPopZh } from '../features/lenses/lensConfig';
 import { BIOME_NAMES, RELIEF_NAMES, useL } from '../i18n';
 import type { LensMeta, StateRecord, WorldHexData } from '../types/world';
 
@@ -105,11 +111,19 @@ export const MapTooltip: React.FC<MapTooltipProps> = ({ x, y, picked, world, act
             )}
 
             {activeLens && (
-              <div className="px-2 py-1 rounded-lg bg-[var(--brass-soft)] flex items-center justify-between gap-2">
-                <span className="text-[11px] font-medium truncate">{isEn ? activeLens.name_en : activeLens.name}</span>
-                <span className="font-mono-num font-bold text-xs shrink-0" style={{ color: 'var(--brass-bright)' }}>
-                  {formatMetric(lensVal, activeLens.format, locale)}
-                </span>
+              <div className="px-2 py-1 rounded-lg bg-[var(--brass-soft)]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-medium truncate">{isEn ? activeLens.name_en : activeLens.name}</span>
+                  <span className="font-mono-num font-bold text-xs shrink-0" style={{ color: 'var(--brass-bright)' }}>
+                    {formatMetric(lensVal, activeLens.format, locale)}
+                  </span>
+                </div>
+                {activeLens.granularity && activeLens.granularity !== 'hex' && activeLens.granularity !== 'county' && (
+                  <div className="text-[9.5px] opacity-75 mt-0.5">
+                    {L(...(GRANULARITY_LABEL[activeLens.granularity] ?? GRANULARITY_LABEL.hex))}
+                    {activeLens.vintage_by_prov?.[world.st[i]] ? ` · ${activeLens.vintage_by_prov[world.st[i]]}` : ''}
+                  </div>
+                )}
               </div>
             )}
 

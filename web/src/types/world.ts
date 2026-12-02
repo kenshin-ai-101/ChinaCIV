@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: 无运行时依赖
+ * [OUTPUT]: 对外提供 ThemeMode、Locale、LensMeta、WorldMeta、WorldHexData、StateRecord、CityRecord、PowerPlantLayer 等前端数据类型
+ * [POS]: web 的数据契约层，字段与 pipeline/build_all.py 导出的五份 JSON 一一对应
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 export type ThemeMode = 'ink_gold' | 'celadon_scroll';
 
 export type Locale = 'zh' | 'en';
@@ -73,6 +79,11 @@ export interface LensMeta {
   median: number;
   categorical?: boolean;
   categories?: LensCategory[];
+  /** 口径注记（省级、地市级视角由 pipeline 的 LENS_EXTRA 写入），图例与悬停框显示 */
+  note_zh?: string;
+  note_en?: string;
+  /** 逐省数据年份（地市 GDP 各省年份不一），键为省 adcode */
+  vintage_by_prov?: Record<string, string>;
 }
 
 export interface ScopeAggregate {

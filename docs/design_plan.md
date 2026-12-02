@@ -140,19 +140,20 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **人口结构** | `density` | 人口密度（胡焕庸线） | Population Density | `log [1, 2500]` 人/km² | 县/格 | `census7_county` + `worldpop` |
 | | `pop_growth` | 十年人口增速（六普→七普） | 10-Yr Pop Growth | `linear [-20%, +25%]`（红蓝发散） | 县 | `census7_county` |
-| | `aging_65` | 老龄化率（65岁+） | Age 65+ Share | `linear [8%, 26%]` | 县 | `census7_county` |
-| **经济与财力** | `gdp_per_cap` | 人均真实 GDP | Real GDP per Capita | `log [¥30K, ¥220K]` | 县/市 | `stats_gdp` |
-| | `nightlight` | 夜间灯光经济密度 | Nighttime Lights | `log [0.2, 45]` nW/cm²/sr | 格 | `viirs_ntl` |
-| | `fiscal_per_cap` | 人均一般公共预算 | Fiscal Revenue / Cap | `log [¥1.5K, ¥25K]` | 县/市 | `stats_fiscal` |
-| **民生与住房** | `income` | 人均可支配收入 | Disposable Income | `linear [¥18K, ¥78K]` | 县/市 | `stats_income` |
+| | `aging_65` | 老龄化率（65岁+）（P2 暂为省级） | Age 65+ Share | `linear [5%, 18%]`（P2 31 省外扩） | 省（P2） | `nbs_census7_structure` |
+| | `sex_ratio` | 性别比（P2 新增，男/女×100） | Sex Ratio | `linear [98, 114]` | 省（P2） | `nbs_census7_structure` |
+| **经济与财力** | `gdp_per_cap` | 人均 GDP（P2：地市级，2021–2023 各省年份不一） | GDP per Capita | `log [¥15K, ¥260K]` | 市（P2） | `wiki_prefecture_gdp` + 年鉴表 3-9 |
+| | `nightlight` | 夜间灯光经济密度（跳过，需账号） | Nighttime Lights | `log [0.2, 45]` nW/cm²/sr | 格 | `viirs_ntl` |
+| | `fiscal_per_cap` | 人均一般公共预算收入（P2：2020 省级） | Fiscal Revenue / Cap | `log [¥3K, ¥30K]` | 省（P2） | `nbs_provincial_2020` |
+| **民生与住房** | `income` | 人均可支配收入（P2：2020 省级） | Disposable Income | `linear [¥20K, ¥75K]` | 省（P2） | `nbs_provincial_2020` |
 | | `home_price` | 住宅均价 | Median Home Price | `log [¥4K, ¥55K]` /m² | 市 | `city_housing`（市级） |
 | | `affordability` | 房价收入比 | Price-to-Income Ratio | `linear [4×, 22×]` | 市 | `city_housing`（市级） |
-| **科教与基建** | `college_pct` | 大专及以上学历 | College+ Share | `linear [6%, 35%]` | 县 | `census7_county` |
+| **科教与基建** | `college_pct` | 大专及以上学历（P2：2020 省级） | College+ Share | `linear [10%, 42%]` | 省（P2） | `nbs_census7_structure` |
 | | `hsr_access` | 最近高铁站距离（P1 改口径：直线距离，非通行时间） | Distance to HSR Station | `log [5, 1000]` km（越低越优） | 格 | `osm_rail` |
-| | `rd_intensity` | R&D 研发投入强度 | R&D % of GDP | `linear [0.6%, 5.5%]` | 省/市 | `most_rd`（**省级/市级**） |
-| **文化与方言** | `dialect` | **汉语方言与民族语系** | **Chinese Dialects & Languages** | 分类着色（12 大方言/语系） | 县 | `china_dialects` |
+| | `rd_intensity` | R&D 研发投入强度（P2：2020 省级） | R&D % of GDP | `linear [0%, 6.5%]` | 省（P2） | `nbs_provincial_2020` |
+| **文化与方言** | `dialect` | **汉语方言与民族语系**（延后） | **Chinese Dialects & Languages** | 分类着色（12 大方言/语系） | 县 | `china_dialects` |
 | | `heritage_density` | 文脉密度（国保与遗产） | Heritage Density | `log [0.5, 25]` 处/万km² | 县/市 | `ncha_heritage` |
-| | `urbanization` | 常住人口城镇化率 | Urbanization Rate | `linear [30%, 95%]` | 县 | `census7_county` |
+| | `urbanization` | 常住人口城镇化率（P2：2020 省级） | Urbanization Rate | `linear [35%, 90%]` | 省（P2） | `nbs_census7_structure` |
 | **气候与环境** | `precip` | 年均降水量（秦岭淮河线） | Annual Precipitation | `linear [100, 1900]` mm | 格 | `worldclim`（1970—2000 常年值） |
 | | `temp_mean` | 年均气温 | Mean Temperature | `linear [-8°C, +26°C]` | 格 | `worldclim`（1970—2000 常年值） |
 | | `pm25` | 年均 PM2.5 空气质量 | Annual PM2.5 | `linear [10, 60]` µg/m³（越低越优，2023） | 格 | `acag_pm25` |
@@ -161,7 +162,7 @@
 | | `builtup` | 城镇建设用地 | Built-Up Intensity | `linear [0%, 30%]` | 格 | `whu_clcd` |
 | **灾害与重器** | `seismic_risk` | 地震频次（P1：仅频次，不含烈度） | Earthquakes M4.5+ (1920–2025) | `log [1, 50]` 次（M≥4.5，格心 50 km 内） | 格 | `usgs_eq` |
 | | `typhoon_freq` | 台风影响频次 | Typhoon Exposure (1950–2025) | `linear [0, 2]` 个/年（CMA 热带风暴及以上，格心 200 km 内） | 格 | `ibtracs` |
-| | `clean_energy_share` | 省域清洁能源装机占比（P1 未发布：WRI 风光漏登，P2 改用官方分省装机） | Clean Power Share | `linear [15%, 95%]` | 省 | 国家能源局/各省统计（**省级**，P2） |
+| | `clean_energy_share` | 省域清洁能源装机占比（P1 WRI 漏登未发；P2 2022 省公报仅 6 省完整，未达 20 省门槛不发布） | Clean Power Share | `linear [15%, 95%]` | 省 | `official_power_capacity_2022`（仅入库） |
 
 ---
 

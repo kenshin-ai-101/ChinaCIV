@@ -2,9 +2,10 @@
 End-to-end Milestone 1 ETL builder for Terra Sinica (坤舆九州志) -> compact frontend JSON bundles.
 
 [INPUT]: 依赖 data_raw 的 M1 原件（DataV 边界、ETOPO、EarthEnv、WorldPop、HydroSHEDS），依赖 grid/hex_grid 的格网缓存，
-         依赖 pop_growth.published_hex_rates 的 M2 增速、p1.publish.published_p1 的 P1 视角与电厂图层
+         依赖 pop_growth.published_hex_rates 的 M2 增速、p1.publish.published_p1 的 P1 视角与电厂图层、
+         p1.publish.published + seed_p2.SEEDERS 的 P2 省级与地市级视角（含 LENS_EXTRA 口径注记）
 [OUTPUT]: web/public/data 下 meta、world_hex、states、cities、layers 五份 JSON；对外提供 PIPELINE_ROOT/RAW_DIR/WORK_DIR/WEB_DATA_DIR
-[POS]: 全部前端产物的唯一发布入口。M2、P1 产物须先由 build_census7、build_p1 生成，且格网摘要一致才会追加
+[POS]: 全部前端产物的唯一发布入口。M2、P1、P2 产物须先由 build_census7、build_p1、build_p2 生成，且格网摘要一致才会追加
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 """
 from __future__ import annotations
@@ -21,7 +22,7 @@ from .grid.hex_grid import CRS_CHINA, UNIFIED_MUNICIPALITIES, build_hex_grid_and
 from .pop_growth import published_hex_rates, symmetric_domain
 from .manifest import SOURCES_M1
 from .provinces_seed import HISTORICAL_CAPITALS, PROVINCE_BY_ADCODE, PROVINCES_34, TAIWAN_CITIES_SEED
-from .p1.publish import published_p1
+from .p1.publish import published, published_p1
 from .spatial.geo_layers import build_vector_art_layers, sample_etopo, sample_landcover, sample_worldpop
 
 PIPELINE_ROOT = Path(__file__).resolve().parents[2]
@@ -331,12 +332,22 @@ def run_build():
             "2010—2020 年两次普查间的常住人口总增长率。按七普交片人数加权显示县域增速；含未普查或不可比县的格子留空。",
             "linear", symmetric_domain(rates), "county",
         ))
-    p1 = published_p1(PIPELINE_ROOT / "data_products/p1", grid_meta["input_digest"], hex_df, grid_meta["insets"])
-    if p1 is not None:
-        p1_arrays, p1_specs, p1_sources, p1_layers = p1
-        lens_arrays.update(p1_arrays)
-        specs.extend(p1_specs)
-        art_layers.update(p1_layers)
+    from .p2.originals import SEED_ROOT as P2_SEED
+    from .seed_p2 import SEEDERS as P2_SEEDERS
+    phase_sources, lens_extras = [], {}
+    for phase in (
+        published_p1(PIPELINE_ROOT / "data_products/p1", grid_meta["input_digest"], hex_df, grid_meta["insets"]),
+        published(PIPELINE_ROOT / "data_products/p2", grid_meta["input_digest"], hex_df, grid_meta["insets"],
+                  P2_SEEDERS, P2_SEED, "p2"),
+    ):
+        if phase is None:
+            continue
+        ph_arrays, ph_specs, ph_sources, ph_layers, ph_extras = phase
+        lens_arrays.update(ph_arrays)
+        specs.extend(ph_specs)
+        art_layers.update(ph_layers)
+        phase_sources.extend(ph_sources)
+        lens_extras.update(ph_extras)
     lenses_meta = []
     for spec in specs:
         lid, name, name_en, grp, unit, fmt, ramp, higher_is, src_id, desc, scale, domain, gran = spec
@@ -361,6 +372,7 @@ def run_build():
             "min": round(float(np.min(arr)), 4),
             "max": round(float(np.max(arr)), 4),
             "median": round(float(np.median(arr)), 4),
+            **lens_extras.get(lid, {}),
         })
 
     # 4. Build 34 Provinces summary records
@@ -531,8 +543,7 @@ def run_build():
             "vintage": "2010 / 2020", "used_for": "县级十年常住人口增速", "files_count": 2,
         })
 
-    if p1 is not None:
-        meta_json["sources"].extend(p1_sources)
+    meta_json["sources"].extend(phase_sources)
 
     def write_compact_json(name: str, payload: object):
         path = WEB_DATA_DIR / name
