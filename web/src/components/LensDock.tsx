@@ -167,10 +167,19 @@ export const LensDock: React.FC<LensDockProps> = ({ lenses, world, powerPlants }
     });
   }, [activeLens, locale]);
 
-  const shiftLeft = mode === 'city' || mode === 'state' ? 'right-[396px]' : 'right-3';
+  const dockBoundsClass =
+    mode === 'showdown'
+      ? 'right-[492px] max-w-[calc(100vw-740px)]'
+      : mode === 'state'
+        ? 'right-[454px] max-w-[calc(100vw-702px)]'
+        : mode === 'city'
+          ? 'right-[414px] max-w-[calc(100vw-662px)]'
+          : mode === 'advisor' || mode === 'explorer'
+            ? 'right-3 max-w-[calc(100vw-500px)]'
+            : 'right-3 max-w-[calc(100vw-256px)]';
 
   return (
-    <div className={`fixed bottom-3 ${shiftLeft} z-20 flex flex-col items-end gap-2 max-w-[calc(100vw-24px)] pointer-events-none transition-all duration-200`}>
+    <div className={`fixed bottom-3 ${dockBoundsClass} z-20 flex flex-col items-end gap-2 pointer-events-none transition-all duration-200`}>
       {/* Map Layers Popover */}
       {mapMenuOpen && (
         <div className="atlas-panel-brass pointer-events-auto w-76 rounded-xl p-3">

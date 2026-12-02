@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 无运行时依赖
- * [OUTPUT]: 对外提供 ThemeMode、Locale、LensMeta、WorldMeta、WorldHexData、StateRecord、CityRecord、PowerPlantLayer 等前端数据类型
- * [POS]: web 的数据契约层，字段与 pipeline/build_all.py 导出的五份 JSON 一一对应
+ * [OUTPUT]: 对外提供 ThemeMode、Locale、LensMeta、WorldMeta、WorldHexData、StateRecord、CityRecord、CountyRow、CountiesDataset、PowerPlantLayer 等前端数据类型
+ * [POS]: web 的数据契约层，字段与 pipeline/build_all.py + p3_export.py 导出的六份 JSON 一一对应
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 export type ThemeMode = 'ink_gold' | 'celadon_scroll';
@@ -10,7 +10,7 @@ export type Locale = 'zh' | 'en';
 
 export type StatScope = 'mainland_31' | 'all_34';
 
-export type MapMode = 'explore' | 'city' | 'state';
+export type MapMode = 'explore' | 'city' | 'state' | 'advisor' | 'explorer' | 'showdown';
 
 export interface ScsAnchor {
   id: string;
@@ -86,6 +86,27 @@ export interface LensMeta {
   vintage_by_prov?: Record<string, string>;
 }
 
+export interface PowerFuelSummary {
+  fuel: string;
+  zh: string;
+  en: string;
+  color: string;
+  mw: number;
+}
+
+export interface TopPowerPlant {
+  id: string;
+  name: string;
+  fuel: string;
+  fuel_zh: string;
+  mw: number;
+  prov: string;
+  prov_abbr: string;
+  year: number | null;
+  x: number;
+  y: number;
+}
+
 export interface ScopeAggregate {
   provinces: number;
   population: number;
@@ -93,6 +114,26 @@ export interface ScopeAggregate {
   gdp_per_cap_cny: number;
   land_km2: number;
   cities: number;
+  counties?: number;
+  comparable_counties?: number;
+  primary_yi?: number;
+  secondary_yi?: number;
+  tertiary_yi?: number;
+  rd_yi?: number;
+  fiscal_yi?: number;
+  pop_2020?: number;
+  pop_2010?: number;
+  pop_growth_10yr?: number | null;
+  aging_65_pct?: number | null;
+  urbanization_pct?: number | null;
+  college_pct?: number | null;
+  college_pop?: number;
+  income_weighted_cny?: number | null;
+  power_wri_mw?: number;
+  power_wri_plants?: number;
+  power_by_fuel?: PowerFuelSummary[];
+  hsr_stations?: number;
+  mines_count?: number;
 }
 
 export interface NationSummary {
@@ -104,6 +145,9 @@ export interface NationSummary {
   hex_spacing_km: number;
   compliance_note_zh: string;
   compliance_note_en: string;
+  top_power_plants?: TopPowerPlant[];
+  hsr_stations_total?: number;
+  mines_total?: number;
 }
 
 export interface WorldMeta {
@@ -150,6 +194,22 @@ export interface WorldHexData {
   lenses: Record<string, (number | null)[]>;
 }
 
+export interface YieldSet {
+  food: number | null;
+  prod: number | null;
+  gold: number | null;
+  sci: number | null;
+  cul: number | null;
+  edu: number | null;
+}
+
+export interface OfficialPower2022 {
+  status: 'full' | 'partial';
+  total_mw: number | null;
+  clean_share: number | null;
+  basis: string;
+}
+
 export interface CityRecord {
   id: string;
   name: string;
@@ -166,6 +226,24 @@ export interface CityRecord {
   anchor_hex_id: number;
   pop: number;
   gdp_yi_cny: number | null;
+  gdp_per_cap_cny?: number | null;
+  gdp_year?: string | null;
+  land_km2?: number;
+  density?: number;
+  elev_mean_m?: number | null;
+  forest_pct?: number | null;
+  crop_pct?: number | null;
+  builtup_pct?: number | null;
+  pop_growth_pct?: number | null;
+  precip_mm?: number | null;
+  temp_c?: number | null;
+  pm25?: number | null;
+  seismic_m45?: number | null;
+  typhoon_yr?: number | null;
+  hsr_km?: number | null;
+  hsr_stations?: number | null;
+  power_mw?: number;
+  power_plants?: number;
   hex_ids: number[];
 }
 
@@ -193,6 +271,78 @@ export interface StateRecord {
   gdp_per_cap_cny: number;
   land_cover: Record<string, number>;
   top_cities: string[];
+  // P3 enriched M2/P1/P2 verified fields (null when unavailable for HK/MO/TW)
+  pop_2020?: number | null;
+  pop_2010?: number | null;
+  pop_growth_pct?: number | null;
+  aging_65?: number | null;
+  age_0_14_pct?: number | null;
+  age_15_64_pct?: number | null;
+  urbanization?: number | null;
+  sex_ratio?: number | null;
+  college_pct?: number | null;
+  college_pop?: number | null;
+  edu_breakdown?: { college: number; bachelor: number; master: number; doctor: number } | null;
+  income_cny?: number | null;
+  fiscal_yi?: number | null;
+  fiscal_per_cap?: number | null;
+  rd_yi?: number | null;
+  rd_intensity?: number | null;
+  gdp_2023_yi?: number | null;
+  primary_yi?: number | null;
+  secondary_yi?: number | null;
+  tertiary_yi?: number | null;
+  power_mw_by_fuel?: Record<string, number>;
+  power_total_mw?: number;
+  power_plants_count?: number;
+  official_power_2022?: OfficialPower2022 | null;
+  mines_by_group?: Record<string, number>;
+  mines_count?: number;
+  hsr_stations?: number | null;
+  precip_mm?: number | null;
+  temp_c?: number | null;
+  pm25?: number | null;
+  seismic_max?: number | null;
+  seismic_mean?: number | null;
+  typhoon_max?: number | null;
+  typhoon_mean?: number | null;
+  hsr_km_median?: number | null;
+  yields?: YieldSet;
+}
+
+export interface CountyRow {
+  code: string;
+  name: string;
+  prov: string;
+  prov_abbr: string;
+  region: string;
+  pop20: number;
+  pop10: number | null;
+  growth: number | null;
+  basis: string | null;
+  area: number;
+  density: number | null;
+  x: number;
+  y: number;
+  hex_ids: number[];
+  elev: number | null;
+  forest: number | null;
+  crop: number | null;
+  builtup: number | null;
+  precip: number | null;
+  temp: number | null;
+  pm25: number | null;
+  seismic: number | null;
+  typhoon: number | null;
+  hsr_km: number | null;
+}
+
+export interface CountiesDataset {
+  count: number;
+  comparable_count: number;
+  total_pop20: number;
+  vintage: string;
+  rows: CountyRow[];
 }
 
 export interface MapLayersData {

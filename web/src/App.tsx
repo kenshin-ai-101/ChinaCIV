@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: 依赖 public/data 六份 JSON（meta/world_hex/states/cities/layers/counties）、WebGL2 HexRenderer、Canvas2D OverlayRenderer 与 P3 全部面板模块
+ * [OUTPUT]: 默认导出 App 主应用外壳
+ * [POS]: 整站顶层调度器：数据加载、三层画布渲染循环、键盘/指针交互、双向刷选高亮、URL 哈希同步与六模式面板挂载
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MapCamera } from './engine/camera';
 import { HexRenderer } from './engine/webgl/HexRenderer';
@@ -17,7 +23,11 @@ import { MapTooltip } from './components/MapTooltip';
 import { Minimap } from './components/Minimap';
 import { DetailDrawer } from './components/DetailDrawer';
 import { AlmanacModal, HelpModal } from './components/AlmanacModal';
-import type { CityRecord, MapLayersData, StateRecord, WorldHexData, WorldMeta } from './types/world';
+import { StatePanel } from './features/city/StatePanel';
+import { AdvisorsPanel } from './features/advisors/AdvisorsPanel';
+import { CountyExplorerPanel } from './features/explorer/CountyExplorerPanel';
+import { ShowdownPanel } from './features/showdown/ShowdownPanel';
+import type { CityRecord, CountiesDataset, MapLayersData, StateRecord, WorldHexData, WorldMeta } from './types/world';
 
 export default function App() {
   const { locale, L } = useL();
@@ -28,18 +38,29 @@ export default function App() {
     bandSlice,
     selectedCityId,
     selectedStateFips,
+    activeAdvisorId,
+    showdownKind,
+    showdownA,
+    showdownB,
     hoveredHexId,
+    brushedHexIds,
+    advisorDimTerrain,
     almanacOpen,
     helpOpen,
+    activeTopMetric,
     layers: toggles,
     setLens,
     toggleTheme,
     openCity,
     openState,
+    openAdvisor,
+    openExplorer,
+    openShowdown,
     closeSidePanel,
     setHoveredHex,
     setAlmanacOpen,
     setHelpOpen,
+    setActiveTopMetric,
   } = useAppStore();
 
   const [meta, setMeta] = useState<WorldMeta | null>(null);
@@ -47,6 +68,7 @@ export default function App() {
   const [cities, setCities] = useState<CityRecord[]>([]);
   const [states, setStates] = useState<StateRecord[]>([]);
   const [layersData, setLayersData] = useState<MapLayersData | null>(null);
+  const [countiesData, setCountiesData] = useState<CountiesDataset | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [hoverInfo, setHoverInfo] = useState<{ x: number; y: number; picked: PickedItem | null }>({
     x: 0,
@@ -79,27 +101,29 @@ export default function App() {
   const initialHashRef = useRef(window.location.hash);
   const hashHydratedRef = useRef(false);
 
-  // Load M1 JSON bundles
+  // Load JSON bundles (core 5 + optional counties.json)
   useEffect(() => {
     let cancelled = false;
     async function load() {
       try {
-        const [mRes, wRes, cRes, sRes, lRes] = await Promise.all([
+        const [mRes, wRes, cRes, sRes, lRes, cntyRes] = await Promise.all([
           fetch('/data/meta.json'),
           fetch('/data/world_hex.json'),
           fetch('/data/cities.json'),
           fetch('/data/states.json'),
           fetch('/data/layers.json'),
+          fetch('/data/counties.json').catch(() => null),
         ]);
         if (!mRes.ok || !wRes.ok || !cRes.ok || !sRes.ok || !lRes.ok) {
           throw new Error('Failed to load /data/*.json bundles. Run `uv run python -m chinaciv_etl.build_all` first.');
         }
-        const [m, w, c, s, l] = await Promise.all([
+        const [m, w, c, s, l, cnty] = await Promise.all([
           mRes.json(),
           wRes.json(),
           cRes.json(),
           sRes.json(),
           lRes.json(),
+          cntyRes && cntyRes.ok ? cntyRes.json() : Promise.resolve(null),
         ]);
         if (cancelled) return;
         setMeta(m);
@@ -107,11 +131,17 @@ export default function App() {
         setCities(c);
         setStates(s);
         setLayersData(l);
+        setCountiesData(cnty);
         hexIndexRef.current = new HexSpatialIndex(w);
 
         const hash = new URLSearchParams(initialHashRef.current.replace(/^#/, ''));
         if (hash.get('lens')) useAppStore.getState().setLens(hash.get('lens'));
-        if (hash.get('city')) useAppStore.getState().openCity(hash.get('city')!);
+        if (hash.get('advisor')) useAppStore.getState().openAdvisor(hash.get('advisor')!);
+        else if (hash.get('explorer') === '1') useAppStore.getState().openExplorer();
+        else if (hash.get('showdown')) {
+          const [k, a, b] = hash.get('showdown')!.split(':');
+          useAppStore.getState().openShowdown(k === 'state' ? 'state' : 'city', a || null, b || null);
+        } else if (hash.get('city')) useAppStore.getState().openCity(hash.get('city')!);
         else if (hash.get('state')) useAppStore.getState().openState(hash.get('state')!);
         hashHydratedRef.current = true;
       } catch (err) {
@@ -131,9 +161,18 @@ export default function App() {
     if (activeLensId) p.set('lens', activeLensId);
     if (mode === 'city' && selectedCityId) p.set('city', selectedCityId);
     else if (mode === 'state' && selectedStateFips) p.set('state', selectedStateFips);
+    else if (mode === 'advisor') p.set('advisor', activeAdvisorId);
+    else if (mode === 'explorer') p.set('explorer', '1');
+    else if (mode === 'showdown') p.set('showdown', `${showdownKind}:${showdownA ?? ''}:${showdownB ?? ''}`);
     const s = p.toString();
     window.history.replaceState(null, '', s ? `#${s}` : window.location.pathname);
-  }, [locale, theme, activeLensId, mode, selectedCityId, selectedStateFips]);
+  }, [locale, theme, activeLensId, mode, selectedCityId, selectedStateFips, activeAdvisorId, showdownKind, showdownA, showdownB]);
+
+  // Clear stale map tooltip whenever user switches panels or opens a city/state via search (fixes M2 QA note)
+  useEffect(() => {
+    setHoverInfo((h) => (h.picked ? { ...h, picked: null } : h));
+    setHoveredHex(-1);
+  }, [mode, selectedCityId, selectedStateFips, activeTopMetric, setHoveredHex]);
 
   const activeLens = useMemo(
     () => (meta && activeLensId ? meta.lenses.find((l) => l.id === activeLensId) ?? null : null),
@@ -151,6 +190,7 @@ export default function App() {
 
   const highlightHexSet = useMemo<Set<number> | null>(() => {
     if (!world) return null;
+    if (brushedHexIds && brushedHexIds.size > 0) return brushedHexIds;
     if (selectedCity) return new Set(selectedCity.hex_ids);
     if (selectedState) {
       const s = new Set<number>();
@@ -158,18 +198,24 @@ export default function App() {
       return s;
     }
     return null;
-  }, [world, selectedCity, selectedState]);
+  }, [world, brushedHexIds, selectedCity, selectedState]);
 
   const requestDraw = useCallback(() => {
     rafDirtyRef.current = true;
   }, []);
 
+  const flyTo = useCallback((x: number, y: number, scale: number) => {
+    cameraRef.current.flyTo(x, y, scale, 480);
+    requestDraw();
+  }, [requestDraw]);
+
   const resetView = useCallback(() => {
     if (!meta) return;
     closeSidePanel();
+    setActiveTopMetric(null);
     cameraRef.current.fitBounds(meta.bounds_km, { padTop: 58, padBottom: 74, animate: true });
     requestDraw();
-  }, [meta, closeSidePanel, requestDraw]);
+  }, [meta, closeSidePanel, setActiveTopMetric, requestDraw]);
 
   // Initialize WebGL2 HexRenderer & Camera
   useEffect(() => {
@@ -220,14 +266,14 @@ export default function App() {
     const wide = window.innerWidth >= 960;
     if (selectedCity) {
       const box = computeHexBounds(selectedCity.hex_ids, world);
-      cameraRef.current.fitBounds(box, { padLeft: 44, padRight: wide ? 410 : 24, padTop: 64, padBottom: 88, animate: true });
+      cameraRef.current.fitBounds(box, { padLeft: 44, padRight: wide ? 440 : 24, padTop: 64, padBottom: 88, animate: true });
       requestDraw();
     } else if (selectedState) {
       const hids: number[] = [];
       for (let i = 0; i < world.n; i++) if (world.st[i] === selectedState.fips && world.reg[i] === 0) hids.push(i);
       if (hids.length > 0) {
         const box = computeHexBounds(hids, world);
-        cameraRef.current.fitBounds(box, { padLeft: 44, padRight: wide ? 410 : 24, padTop: 64, padBottom: 88, animate: true });
+        cameraRef.current.fitBounds(box, { padLeft: 44, padRight: wide ? 450 : 24, padTop: 64, padBottom: 88, animate: true });
         requestDraw();
       }
     }
@@ -235,9 +281,9 @@ export default function App() {
 
   useEffect(() => {
     requestDraw();
-  }, [layersData, toggles, theme, locale, activeLens, requestDraw]);
+  }, [layersData, toggles, theme, locale, activeLens, advisorDimTerrain, requestDraw]);
 
-  // Triple-canvas RAF loop (Backdrop Sea + WebGL2 Hexes + Foreground Chinese Art/Borders/Banners)
+  // Triple-canvas RAF loop
   useEffect(() => {
     if (!meta || !world) return;
     let rafId = 0;
@@ -264,7 +310,7 @@ export default function App() {
         }
       }
 
-      rendererRef.current?.render(cam, theme, dpr, false);
+      rendererRef.current?.render(cam, theme, dpr, advisorDimTerrain);
 
       if (fgCanvasRef.current) {
         const fg = fgCanvasRef.current;
@@ -298,16 +344,16 @@ export default function App() {
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [meta, world, cities, states, layersData, toggles, theme, locale, activeLens, selectedCity, selectedState, hoveredHexId]);
+  }, [meta, world, cities, states, layersData, toggles, theme, locale, activeLens, selectedCity, selectedState, hoveredHexId, advisorDimTerrain]);
 
-  // Keyboard pan, zoom, theme (T), lens cycle (L), help (?), Esc
+  // Keyboard pan, zoom, theme (T), lens cycle (L), Advisors (A), Explorer (E), Showdown (V), help (?), Esc
   useEffect(() => {
     const PAN_SPEED = 750;
     const PAN_KEYS: Record<string, [number, number]> = {
-      ArrowLeft: [-1, 0], a: [-1, 0],
-      ArrowRight: [1, 0], d: [1, 0],
-      ArrowUp: [0, -1], w: [0, -1],
-      ArrowDown: [0, 1], s: [0, 1],
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
     };
     const held = new Set<string>();
     const updatePan = () => {
@@ -328,6 +374,7 @@ export default function App() {
 
       if (k === 'Escape') {
         if (isTyping(e.target)) { (e.target as HTMLElement).blur(); return; }
+        if (st.activeTopMetric) { setActiveTopMetric(null); return; }
         if (st.helpOpen) { setHelpOpen(false); return; }
         if (st.almanacOpen) { setAlmanacOpen(false); return; }
         if (st.mode !== 'explore') {
@@ -362,6 +409,12 @@ export default function App() {
         setLens(ids[(curIdx + (e.shiftKey ? -1 : 1) + ids.length) % ids.length]);
       } else if (k === 't') {
         toggleTheme();
+      } else if (k === 'a') {
+        st.mode === 'advisor' ? closeSidePanel() : openAdvisor('council');
+      } else if (k === 'e') {
+        st.mode === 'explorer' ? closeSidePanel() : openExplorer();
+      } else if (k === 'v') {
+        st.mode === 'showdown' ? closeSidePanel() : openShowdown('city');
       }
     };
 
@@ -380,10 +433,11 @@ export default function App() {
       window.removeEventListener('blur', onBlur);
       cameraRef.current.setPanVelocity(0, 0);
     };
-  }, [meta, closeSidePanel, toggleTheme, setLens, setAlmanacOpen, setHelpOpen, requestDraw]);
+  }, [meta, closeSidePanel, toggleTheme, setLens, setAlmanacOpen, setHelpOpen, setActiveTopMetric, openAdvisor, openExplorer, openShowdown, requestDraw]);
 
   // Pointer pan, pinch-zoom, double-click zoom, click picking
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (useAppStore.getState().activeTopMetric) setActiveTopMetric(null);
     e.currentTarget.setPointerCapture(e.pointerId);
     const rect = e.currentTarget.getBoundingClientRect();
     const sx = e.clientX - rect.left;
@@ -530,13 +584,12 @@ export default function App() {
     );
   }
 
+  const leftPanelOpen = mode === 'advisor' || mode === 'explorer';
+
   return (
     <div className="relative w-full h-full overflow-hidden select-none">
-      {/* Layer 1: Backdrop Sea, Wave Patterns, DataV-Clipped Neighbor Land & Coastal Halo */}
       <canvas ref={bgCanvasRef} className="fixed inset-0 w-full h-full pointer-events-none" />
-      {/* Layer 2: WebGL2 25 km Flat Equal-Area Hex Terrain & Data Lenses */}
       <canvas ref={glCanvasRef} className="fixed inset-0 w-full h-full pointer-events-none" />
-      {/* Layer 3: Interactive Canvas2D Overlay (Chinese Landforms, Rivers, 34 Province Ribbons, 3D Cities, SCS Inset, Banners) */}
       <canvas
         ref={fgCanvasRef}
         onPointerDown={onPointerDown}
@@ -553,35 +606,63 @@ export default function App() {
 
       <TopBar meta={meta} cities={cities} states={states} onResetView={resetView} />
 
-      <Minimap
-        world={world}
-        meta={meta}
-        activeLens={activeLens}
-        cameraRef={cameraRef}
-        camTick={camTick}
-        onJump={(wx, wy, immediate) => {
-          if (immediate) cameraRef.current.jumpToWorld(wx, wy);
-          else cameraRef.current.flyTo(wx, wy, cameraRef.current.scale, 320);
-          requestDraw();
-        }}
-      />
+      {!leftPanelOpen && (
+        <Minimap
+          world={world}
+          meta={meta}
+          activeLens={activeLens}
+          cameraRef={cameraRef}
+          camTick={camTick}
+          onJump={(wx, wy, immediate) => {
+            if (immediate) cameraRef.current.jumpToWorld(wx, wy);
+            else cameraRef.current.flyTo(wx, wy, cameraRef.current.scale, 320);
+            requestDraw();
+          }}
+        />
+      )}
 
       <LensDock lenses={meta.lenses} world={world} powerPlants={layersData?.power_plants ?? null} />
 
-      <DetailDrawer
-        selectedCity={selectedCity}
-        selectedState={selectedState}
-        world={world}
-        cities={cities}
-        stateByFips={stateByFips}
-        onSelectCity={openCity}
-        onSelectState={openState}
-        onFlyClose={(x, y) => {
-          cameraRef.current.flyTo(x, y, 2.2, 520);
-          requestDraw();
-        }}
-        onClose={closeSidePanel}
-      />
+      {/* Left Panels: 9 Advisors & 2,847-County Full Explorer */}
+      {mode === 'advisor' && (
+        <AdvisorsPanel
+          meta={meta}
+          world={world}
+          cities={cities}
+          states={states}
+          layers={layersData}
+          counties={countiesData}
+          onFlyTo={flyTo}
+        />
+      )}
+      {mode === 'explorer' && (
+        <CountyExplorerPanel
+          meta={meta}
+          dataset={countiesData}
+          cities={cities}
+          states={states}
+          world={world}
+          onFlyTo={flyTo}
+        />
+      )}
+
+      {/* Right Panels: Upgraded Provincial Overview, City Drawer & Dual Showdown */}
+      {mode === 'state' && selectedState && (
+        <StatePanel state={selectedState} cities={cities} />
+      )}
+      {mode === 'city' && selectedCity && (
+        <DetailDrawer
+          selectedCity={selectedCity}
+          world={world}
+          stateByFips={stateByFips}
+          onSelectState={openState}
+          onFlyClose={(x, y) => flyTo(x, y, 2.2)}
+          onClose={closeSidePanel}
+        />
+      )}
+      {mode === 'showdown' && (
+        <ShowdownPanel cities={cities} states={states} />
+      )}
 
       <MapTooltip
         x={hoverInfo.x}

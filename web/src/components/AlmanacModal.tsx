@@ -76,8 +76,9 @@ export const AlmanacModal: React.FC<{ meta: WorldMeta; onClose: () => void }> = 
 export const HelpModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const { L } = useL();
   const rows: [string, string][] = [
-    ['WASD / ↑↓←→', L('平滑平移全国地图', 'Smoothly pan the map')],
+    ['↑ ↓ ← →', L('平滑平移全国地图', 'Smoothly pan the map')],
     ['+ / - / 滚轮 / 双击', L('平滑缩放地图视角（双击锚点拉近）', 'Zoom in / out smoothly (double-click to zoom)')],
+    ['A / E / V', L('打开内阁顾问 / 县域探索器 / 双城双省 PK', 'Toggle Advisors / County Explorer / Showdown PK')],
     ['T', L('一键切换「墨青鎏金暗夜海图」与「千里江山·青绿宣纸舆图」', 'Toggle Ink & Gold vs Celadon Scroll theme')],
     ['L / Shift+L', L('循环切换山河地形与全部真实数据视角', 'Cycle through Terrain & all Data Lenses')],
     ['/ 或 Cmd+K', L('快速聚焦 省市模糊搜索', 'Focus fuzzy search across provinces and cities')],

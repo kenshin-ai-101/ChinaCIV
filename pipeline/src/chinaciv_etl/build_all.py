@@ -3,8 +3,9 @@ End-to-end Milestone 1 ETL builder for Terra Sinica (坤舆九州志) -> compact
 
 [INPUT]: 依赖 data_raw 的 M1 原件（DataV 边界、ETOPO、EarthEnv、WorldPop、HydroSHEDS），依赖 grid/hex_grid 的格网缓存，
          依赖 pop_growth.published_hex_rates 的 M2 增速、p1.publish.published_p1 的 P1 视角与电厂图层、
-         p1.publish.published + seed_p2.SEEDERS 的 P2 省级与地市级视角（含 LENS_EXTRA 口径注记）
-[OUTPUT]: web/public/data 下 meta、world_hex、states、cities、layers 五份 JSON；对外提供 PIPELINE_ROOT/RAW_DIR/WORK_DIR/WEB_DATA_DIR
+         p1.publish.published + seed_p2.SEEDERS 的 P2 省级与地市级视角（含 LENS_EXTRA 口径注记）、
+         p3_export 的省/市/县汇总与六大产出导出
+[OUTPUT]: web/public/data 下 meta、world_hex、states、cities、layers、counties 六份 JSON；对外提供 PIPELINE_ROOT/RAW_DIR/WORK_DIR/WEB_DATA_DIR
 [POS]: 全部前端产物的唯一发布入口。M2、P1、P2 产物须先由 build_census7、build_p1、build_p2 生成，且格网摘要一致才会追加
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 """
@@ -23,6 +24,7 @@ from .pop_growth import published_hex_rates, symmetric_domain
 from .manifest import SOURCES_M1
 from .provinces_seed import HISTORICAL_CAPITALS, PROVINCE_BY_ADCODE, PROVINCES_34, TAIWAN_CITIES_SEED
 from .p1.publish import published, published_p1
+from .p3_export import build_counties_payload, enrich_cities, enrich_nation_summary, enrich_states
 from .spatial.geo_layers import build_vector_art_layers, sample_etopo, sample_landcover, sample_worldpop
 
 PIPELINE_ROOT = Path(__file__).resolve().parents[2]
@@ -445,6 +447,11 @@ def run_build():
             "top_cities": top_c,
         })
 
+    # 4.5 Enrich states, cities, counties & nation macro summary with verified M2/P1/P2 metrics (P3)
+    p3_shared = enrich_states(states_out, hex_df, lens_arrays, PIPELINE_ROOT, grid_meta["input_digest"])
+    enrich_cities(cities, hex_df, lens_arrays, PIPELINE_ROOT, p3_shared)
+    counties_payload = build_counties_payload(hex_df, lens_arrays, PIPELINE_ROOT, grid_meta["input_digest"])
+
     # 5. Compute national summaries for BOTH statistical scopes (Mainland 31 vs All 34 incl. HK/MO/TW)
     def agg_scope(items: list[dict]) -> dict:
         pop_s = sum(s["pop"] for s in items)
@@ -470,6 +477,7 @@ def run_build():
         "compliance_note_zh": "本地学习版使用阿里云 DataV.GeoAtlas areas_v3 行政边界与南海断续线。来源页标注数据更新于 2021 年 5 月，仅供学习交流；底图署名 © 2026 AutoNavi，来源页审图号 GS(2025)5996号。本项目经过重投影、六边形概化与插图重绘，成图的公开发布授权与审图号尚待核验。",
         "compliance_note_en": "This local study edition uses DataV.GeoAtlas areas_v3 boundaries and maritime dashes. The source lists May 2021 data for study and exchange, © 2026 AutoNavi, source map approval GS(2025)5996. Public distribution rights and approval for this reprojected hex map remain unverified.",
     }
+    enrich_nation_summary(nation_summary, states_out, counties_payload, p3_shared)
 
     # 6. Export compact frontend JSON bundles
     # world_hex.json (compact columnar arrays matching HexRenderer & hexTopology!)
@@ -556,7 +564,9 @@ def run_build():
     write_compact_json("states.json", states_out)
     write_compact_json("cities.json", cities)
     write_compact_json("layers.json", art_layers)
-    print(f"[build_all] Milestone 1 bundle build complete! ({n_hex:,} hexes, {len(states_out)} provinces, {len(cities)} cities)")
+    if counties_payload is not None:
+        write_compact_json("counties.json", counties_payload)
+    print(f"[build_all] Bundle build complete! ({n_hex:,} hexes, {len(states_out)} provinces, {len(cities)} cities, {counties_payload['count'] if counties_payload else 0:,} counties)")
 
 
 if __name__ == "__main__":
